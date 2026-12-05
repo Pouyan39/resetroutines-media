@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F5233">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meal Planner">
+<title>Meal Planner &amp; Grocery List</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#2F5233;--green:#3C8D5A;--mint:#E7F3EA;--bg:#F6F5F0;--ink:#1f2a22;--mute:#69756c;--line:#e4e6df;--red:#c0392b;--yel:#FFF6D5;--acc:#E07A3F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;font-weight:800} header small{opacity:.8;font-size:12px}
+main{max-width:560px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{background:none;border:0;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;font-weight:600}
+nav button svg{width:24px;height:24px} nav button.on{color:var(--green)}
+.badge{background:var(--acc);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;margin-left:2px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--navy)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:10px} .row:last-child{border-bottom:0}
+.muted{color:var(--mute);font-size:13px}
+.info{background:var(--yel);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:var(--green);color:#fff;width:100%;margin-top:8px}
+.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)} .btn.del{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btns{display:flex;gap:8px} .btns .btn{flex:1}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+.mnav{display:flex;align-items:center;justify-content:space-between} .mnav button{border:0;background:#eceee6;border-radius:10px;width:42px;height:42px;font-size:20px;font-weight:800;color:var(--navy)}
+.mnav .t{text-align:center} .mnav .t b{display:block;font-size:18px}
+.day h2{display:flex;justify-content:space-between;align-items:center}
+.slot{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px;margin:6px 0}
+.slot span{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.slot select{padding:9px 10px;font-size:15px}
+.slot select.set{border-color:#bfe0c9;background:var(--mint);font-weight:600}
+.aisle{font-size:12px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin:14px 0 2px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item .nm{flex:1} .item .q{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk{width:24px;height:24px;accent-color:var(--green);flex:none}
+.done .nm,.done .q{opacity:.4;text-decoration:line-through}
+.have{border:0;background:#eceee6;color:var(--mute);font-size:11px;font-weight:700;border-radius:8px;padding:6px 8px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--mint);color:var(--green)}
+.rec{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} .rec:last-child{border-bottom:0}
+.ingrow{display:grid;grid-template-columns:1fr 64px 78px 30px;gap:6px;margin-bottom:6px} .ingrow input,.ingrow select{padding:8px;font-size:15px}
+.x{border:0;background:none;color:var(--red);font-size:20px;font-weight:800}
+.prog{height:8px;background:#eceee6;border-radius:8px;overflow:hidden;margin-top:6px} .prog i{display:block;height:100%;background:var(--green)}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:18px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9}
+</style>
+</head>
+<body>
+<header><h1>Meal Planner</h1><small id="hsub"></small></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const SEED = {"aisles": ["Produce", "Meat & Fish", "Dairy & Eggs", "Bakery & Bread", "Pantry & Dry Goods", "Canned & Jarred", "Spices & Oils", "Frozen", "Other"], "ing": {"Onion": ["whole", "Produce"], "Garlic": ["clove", "Produce"], "Carrot": ["whole", "Produce"], "Celery": ["stalk", "Produce"], "Bell pepper": ["whole", "Produce"], "Tomato": ["whole", "Produce"], "Potato": ["whole", "Produce"], "Sweet potato": ["whole", "Produce"], "Broccoli": ["head", "Produce"], "Zucchini": ["whole", "Produce"], "Spinach": ["cup", "Produce"], "Lettuce": ["head", "Produce"], "Cucumber": ["whole", "Produce"], "Avocado": ["whole", "Produce"], "Lemon": ["whole", "Produce"], "Lime": ["whole", "Produce"], "Banana": ["whole", "Produce"], "Berries": ["cup", "Produce"], "Apple": ["whole", "Produce"], "Green onion": ["stalk", "Produce"], "Cilantro": ["bunch", "Produce"], "Fresh ginger": ["tbsp", "Produce"], "Mushrooms": ["cup", "Produce"], "Green beans": ["cup", "Produce"], "Chicken breast": ["lb", "Meat & Fish"], "Chicken thighs": ["lb", "Meat & Fish"], "Ground beef": ["lb", "Meat & Fish"], "Salmon fillet": ["lb", "Meat & Fish"], "Bacon": ["slice", "Meat & Fish"], "Deli turkey": ["slice", "Meat & Fish"], "Eggs": ["whole", "Dairy & Eggs"], "Milk": ["cup", "Dairy & Eggs"], "Butter": ["tbsp", "Dairy & Eggs"], "Cheddar cheese": ["cup", "Dairy & Eggs"], "Mozzarella cheese": ["cup", "Dairy & Eggs"], "Parmesan cheese": ["cup", "Dairy & Eggs"], "Greek yogurt": ["cup", "Dairy & Eggs"], "Sour cream": ["cup", "Dairy & Eggs"], "Feta cheese": ["cup", "Dairy & Eggs"], "Bread": ["slice", "Bakery & Bread"], "Tortillas": ["whole", "Bakery & Bread"], "Hamburger buns": ["whole", "Bakery & Bread"], "Pita bread": ["whole", "Bakery & Bread"], "Rolled oats": ["cup", "Pantry & Dry Goods"], "Rice": ["cup", "Pantry & Dry Goods"], "Spaghetti": ["lb", "Pantry & Dry Goods"], "Penne pasta": ["lb", "Pantry & Dry Goods"], "Flour": ["cup", "Pantry & Dry Goods"], "Sugar": ["tbsp", "Pantry & Dry Goods"], "Baking powder": ["tsp", "Pantry & Dry Goods"], "Maple syrup": ["tbsp", "Pantry & Dry Goods"], "Honey": ["tbsp", "Pantry & Dry Goods"], "Peanut butter": ["tbsp", "Pantry & Dry Goods"], "Chicken broth": ["cup", "Pantry & Dry Goods"], "Granola": ["cup", "Pantry & Dry Goods"], "Taco seasoning": ["tbsp", "Spices & Oils"], "Canned diced tomatoes": ["can", "Canned & Jarred"], "Tomato sauce": ["cup", "Canned & Jarred"], "Marinara sauce": ["cup", "Canned & Jarred"], "Black beans": ["can", "Canned & Jarred"], "Chickpeas": ["can", "Canned & Jarred"], "Canned tuna": ["can", "Canned & Jarred"], "Mayonnaise": ["tbsp", "Canned & Jarred"], "Salsa": ["cup", "Canned & Jarred"], "Soy sauce": ["tbsp", "Canned & Jarred"], "Coconut milk": ["can", "Canned & Jarred"], "Curry paste": ["tbsp", "Canned & Jarred"], "Dijon mustard": ["tsp", "Canned & Jarred"], "Olive oil": ["tbsp", "Spices & Oils"], "Vegetable oil": ["tbsp", "Spices & Oils"], "Salt": ["tsp", "Spices & Oils"], "Black pepper": ["tsp", "Spices & Oils"], "Paprika": ["tsp", "Spices & Oils"], "Cumin": ["tsp", "Spices & Oils"], "Dried oregano": ["tsp", "Spices & Oils"], "Italian seasoning": ["tsp", "Spices & Oils"], "Cinnamon": ["tsp", "Spices & Oils"], "Chili powder": ["tsp", "Spices & Oils"], "Sesame oil": ["tsp", "Spices & Oils"], "Vanilla extract": ["tsp", "Spices & Oils"], "Frozen peas": ["cup", "Frozen"], "Frozen mixed vegetables": ["cup", "Frozen"]}, "recipes": [{"name": "Overnight Oats", "type": "Breakfast", "serves": 2, "ings": [["Rolled oats", 1], ["Milk", 1], ["Greek yogurt", 0.5], ["Maple syrup", 1], ["Berries", 1]], "steps": "Mix oats, milk, yogurt and syrup in a jar. Refrigerate overnight. Top with berries."}, {"name": "Scrambled Eggs & Toast", "type": "Breakfast", "serves": 2, "ings": [["Eggs", 4], ["Milk", 0.125], ["Butter", 1], ["Bread", 4], ["Salt", 0.25], ["Black pepper", 0.125]], "steps": "Whisk eggs with a splash of milk, salt and pepper. Cook gently in butter, stirring. Serve with toast."}, {"name": "Banana Pancakes", "type": "Breakfast", "serves": 4, "ings": [["Flour", 1.5], ["Baking powder", 3], ["Sugar", 1], ["Salt", 0.25], ["Milk", 1.25], ["Eggs", 1], ["Butter", 3], ["Banana", 2]], "steps": "Mix dry ingredients. Whisk milk, egg and melted butter; stir into dry. Fold in sliced banana. Cook on a hot greased pan until bubbles form, then flip."}, {"name": "Yogurt Parfait", "type": "Breakfast", "serves": 2, "ings": [["Greek yogurt", 1.5], ["Granola", 0.5], ["Berries", 1], ["Honey", 1]], "steps": "Layer yogurt, berries and granola in two glasses. Drizzle with honey."}, {"name": "Avocado Toast with Egg", "type": "Breakfast", "serves": 2, "ings": [["Bread", 2], ["Avocado", 1], ["Eggs", 2], ["Lemon", 0.25], ["Salt", 0.25], ["Black pepper", 0.125]], "steps": "Toast bread. Mash avocado with lemon juice, salt and pepper; spread on toast. Top each with a fried or poached egg."}, {"name": "Veggie Egg Muffins", "type": "Breakfast", "serves": 6, "ings": [["Eggs", 8], ["Milk", 0.25], ["Bell pepper", 1], ["Spinach", 1], ["Cheddar cheese", 0.5], ["Salt", 0.5]], "steps": "Heat oven to 350°F (175°C). Whisk eggs, milk and salt. Divide chopped pepper, spinach and cheese into a greased 12-cup muffin tin; pour egg over. Bake 20–25 minutes until set."}, {"name": "Turkey Wraps", "type": "Lunch", "serves": 2, "ings": [["Tortillas", 2], ["Deli turkey", 6], ["Lettuce", 0.25], ["Tomato", 1], ["Cheddar cheese", 0.25], ["Mayonnaise", 1]], "steps": "Spread tortillas with mayo. Layer turkey, lettuce, sliced tomato and cheese. Roll up tightly and slice in half."}, {"name": "Tuna Salad Sandwich", "type": "Lunch", "serves": 2, "ings": [["Canned tuna", 1], ["Mayonnaise", 2], ["Celery", 1], ["Lemon", 0.25], ["Bread", 4], ["Lettuce", 0.25]], "steps": "Mix drained tuna, mayo, diced celery and a squeeze of lemon. Spread on bread with lettuce."}, {"name": "Chickpea Greek Salad", "type": "Lunch", "serves": 4, "ings": [["Chickpeas", 1], ["Cucumber", 1], ["Tomato", 2], ["Feta cheese", 0.5], ["Olive oil", 3], ["Lemon", 1], ["Dried oregano", 1]], "steps": "Rinse chickpeas. Chop cucumber and tomatoes. Toss with feta, olive oil, lemon juice and oregano."}, {"name": "Quesadillas", "type": "Lunch", "serves": 2, "ings": [["Tortillas", 4], ["Cheddar cheese", 1], ["Black beans", 0.5], ["Salsa", 0.25], ["Sour cream", 0.25]], "steps": "Fill tortillas with cheese and rinsed beans, fold, and cook in a dry pan until golden on both sides. Serve with salsa and sour cream."}, {"name": "Chicken Caesar-Style Pita", "type": "Lunch", "serves": 2, "ings": [["Pita bread", 2], ["Chicken breast", 0.5], ["Lettuce", 0.5], ["Parmesan cheese", 0.25], ["Mayonnaise", 2], ["Lemon", 0.5]], "steps": "Cook and slice chicken. Mix mayo, lemon juice and parmesan. Toss with chopped lettuce and chicken, and stuff into pitas."}, {"name": "Tomato Soup & Grilled Cheese", "type": "Lunch", "serves": 2, "ings": [["Canned diced tomatoes", 1], ["Chicken broth", 1], ["Onion", 0.5], ["Butter", 3], ["Bread", 4], ["Cheddar cheese", 0.5]], "steps": "Soften chopped onion in 1 tbsp butter, add tomatoes and broth, simmer 10 minutes and blend. Make grilled cheese sandwiches with the remaining butter, bread and cheese."}, {"name": "Spaghetti Bolognese", "type": "Dinner", "serves": 4, "ings": [["Spaghetti", 1], ["Ground beef", 1], ["Onion", 1], ["Garlic", 2], ["Carrot", 1], ["Marinara sauce", 3], ["Olive oil", 1], ["Parmesan cheese", 0.25]], "steps": "Cook spaghetti. Brown beef with chopped onion, carrot and garlic in oil. Add marinara and simmer 15 minutes. Serve over pasta with parmesan."}, {"name": "Sheet-Pan Chicken & Veggies", "type": "Dinner", "serves": 4, "ings": [["Chicken thighs", 1.5], ["Potato", 4], ["Broccoli", 1], ["Olive oil", 3], ["Paprika", 2], ["Garlic", 3], ["Salt", 1]], "steps": "Heat oven to 425°F (220°C). Toss chicken, cubed potatoes and broccoli with oil, paprika, minced garlic and salt. Roast on a sheet pan about 30–35 minutes, until chicken is cooked through (165°F / 74°C)."}, {"name": "Beef Tacos", "type": "Dinner", "serves": 4, "ings": [["Ground beef", 1], ["Taco seasoning", 2], ["Tortillas", 8], ["Lettuce", 0.5], ["Tomato", 2], ["Cheddar cheese", 1], ["Sour cream", 0.5], ["Salsa", 0.5]], "steps": "Brown beef, drain, and stir in taco seasoning with a splash of water. Fill tortillas with beef and toppings."}, {"name": "Baked Salmon with Rice", "type": "Dinner", "serves": 4, "ings": [["Salmon fillet", 1.5], ["Rice", 1.5], ["Lemon", 1], ["Butter", 2], ["Garlic", 2], ["Green beans", 3], ["Salt", 0.5]], "steps": "Cook rice. Heat oven to 400°F (200°C). Top salmon with melted butter, garlic, lemon slices and salt; bake 12–15 minutes. Steam green beans and serve together."}, {"name": "Chicken Stir-Fry", "type": "Dinner", "serves": 4, "ings": [["Chicken breast", 1.5], ["Bell pepper", 2], ["Broccoli", 1], ["Carrot", 2], ["Soy sauce", 4], ["Honey", 1], ["Fresh ginger", 1], ["Garlic", 2], ["Vegetable oil", 2], ["Rice", 1.5]], "steps": "Cook rice. Stir-fry sliced chicken in oil until cooked, set aside. Stir-fry vegetables with garlic and ginger, return chicken, add soy sauce and honey and toss."}, {"name": "Creamy Tomato Penne", "type": "Dinner", "serves": 4, "ings": [["Penne pasta", 1], ["Marinara sauce", 2], ["Milk", 0.5], ["Spinach", 2], ["Garlic", 2], ["Olive oil", 1], ["Parmesan cheese", 0.5]], "steps": "Cook penne. Sauté garlic in oil, add marinara and milk and simmer. Stir in spinach until wilted, then pasta and parmesan."}, {"name": "Chicken Curry", "type": "Dinner", "serves": 4, "ings": [["Chicken thighs", 1.5], ["Coconut milk", 1], ["Curry paste", 2], ["Onion", 1], ["Garlic", 2], ["Fresh ginger", 1], ["Vegetable oil", 1], ["Frozen peas", 1], ["Rice", 1.5]], "steps": "Cook rice. Soften onion, garlic and ginger in oil, add curry paste for 1 minute. Add chicken pieces and coconut milk and simmer 20 minutes; add peas for the last 3 minutes."}, {"name": "Homemade Burgers", "type": "Dinner", "serves": 4, "ings": [["Ground beef", 1.5], ["Hamburger buns", 4], ["Lettuce", 0.25], ["Tomato", 1], ["Onion", 0.5], ["Cheddar cheese", 0.5], ["Salt", 1], ["Black pepper", 0.5]], "steps": "Season beef with salt and pepper, shape into 4 patties and cook to 160°F (71°C). Serve in buns with cheese and toppings."}, {"name": "Black Bean Chili", "type": "Dinner", "serves": 6, "ings": [["Black beans", 2], ["Canned diced tomatoes", 2], ["Onion", 1], ["Bell pepper", 1], ["Garlic", 3], ["Chili powder", 3], ["Cumin", 2], ["Olive oil", 1], ["Cheddar cheese", 0.5]], "steps": "Soften onion, pepper and garlic in oil. Add spices, then beans and tomatoes. Simmer 25 minutes. Top with cheese."}, {"name": "Veggie Fried Rice", "type": "Dinner", "serves": 4, "ings": [["Rice", 1.5], ["Eggs", 3], ["Frozen mixed vegetables", 2], ["Green onion", 3], ["Soy sauce", 3], ["Sesame oil", 2], ["Vegetable oil", 2]], "steps": "Use cooked, cooled rice. Scramble eggs in oil and set aside. Stir-fry vegetables, add rice, soy sauce and sesame oil, then eggs and green onion."}, {"name": "Chicken Fajitas", "type": "Dinner", "serves": 4, "ings": [["Chicken breast", 1.5], ["Bell pepper", 3], ["Onion", 1], ["Chili powder", 2], ["Cumin", 1], ["Lime", 1], ["Vegetable oil", 2], ["Tortillas", 8], ["Sour cream", 0.5]], "steps": "Slice chicken, peppers and onion. Season with spices, cook in oil until chicken is done, finish with lime juice. Serve in warm tortillas."}, {"name": "Baked Potato Bar", "type": "Dinner", "serves": 4, "ings": [["Potato", 4], ["Cheddar cheese", 1], ["Sour cream", 0.5], ["Bacon", 6], ["Green onion", 3], ["Broccoli", 1], ["Butter", 4]], "steps": "Bake potatoes at 400°F (200°C) for about 50–60 minutes until tender. Serve with cooked bacon, steamed broccoli and toppings."}]};
+const KEY = "rr_meal_planner_v1";
+const COUNT_UNITS = ["whole","clove","slice","can","head","stalk","bunch","pack","bag","jar","bottle","box"];
+const UNITS = ["whole","cup","tbsp","tsp","lb","oz","g","kg","ml","l","clove","slice","can","head","stalk","bunch","pack","bag","jar","bottle","box"];
+const TYPES = ["Breakfast","Lunch","Dinner","Snack"];
+const MEALS = [["B","Breakfast"],["L","Lunch"],["D","Dinner"]];
+const DAYN = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+function addDays(s, n) { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+const dLabel = s => { const d = parse(s); return MON[d.getMonth()] + " " + d.getDate(); };
+
+function seedState() {
+  const recipes = SEED.recipes.map((r, i) => ({id: "r" + (i+1), name: r.name, type: r.type, serves: r.serves, steps: r.steps,
+    ings: r.ings.map(([n, q]) => ({n, q, u: SEED.ing[n][0], a: SEED.ing[n][1]}))}));
+  const byName = n => recipes.find(r => r.name === n).id;
+  const wk = iso(monday(new Date()));
+  const ex = [["Overnight Oats","Turkey Wraps","Spaghetti Bolognese"],["Scrambled Eggs & Toast","Chickpea Greek Salad","Sheet-Pan Chicken & Veggies"],
+    ["Yogurt Parfait","","Beef Tacos"],["Overnight Oats","Tuna Salad Sandwich","Chicken Stir-Fry"],["Avocado Toast with Egg","Quesadillas","Homemade Burgers"],
+    ["Banana Pancakes","Tomato Soup & Grilled Cheese","Baked Salmon with Rice"],["Veggie Egg Muffins","","Black Bean Chili"]];
+  const p = {}; ex.forEach((day, i) => day.forEach((n, j) => { if (n) p[i + "-" + MEALS[j][0]] = byName(n); }));
+  return {people: 4, recipes, plans: {[wk]: p}, have: {}, checked: {}, extras: {}, example: true, nextId: recipes.length + 1};
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !S.recipes) S = seedState();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let tab = "week", week = iso(monday(new Date())), view = null, q = "";
+const rec = id => S.recipes.find(r => r.id === id);
+
+function fmt(x) {
+  if (x === 0) return "0";
+  const w = Math.floor(x + 1e-9), f = x - w, fr = [[0.25,"¼"],[0.5,"½"],[0.75,"¾"],[1/3,"⅓"],[2/3,"⅔"]];
+  for (const [v, s] of fr) if (Math.abs(f - v) < 0.01) return (w ? w : "") + s;
+  if (f < 0.01) return String(w);
+  return String(Math.round(x * 100) / 100);
+}
+function roundBuy(x, u) { return COUNT_UNITS.includes(u) ? Math.ceil(x - 1e-9) : Math.ceil(x * 4 - 1e-9) / 4; }
+const key = (n, u) => n.trim().toLowerCase() + "|" + u;
+
+function grocery(wk) {
+  const plan = S.plans[wk] || {}, map = {};
+  Object.values(plan).forEach(id => { const r = rec(id); if (!r) return; const f = S.people / (r.serves || 1);
+    r.ings.forEach(g => { if (!g.n || !(+g.q)) return; const k = key(g.n, g.u);
+      if (!map[k]) map[k] = {n: g.n.trim(), u: g.u, a: g.a || "Other", q: 0, from: new Set()};
+      map[k].q += g.q * f; map[k].from.add(r.name); }); });
+  (S.extras[wk] || []).forEach((e, i) => { const k = "extra" + i + "|" + e.n; map[k] = {n: e.n, u: e.u || "", a: e.a || "Other", q: +e.q || 0, extra: i, from: new Set(["added by you"])}; });
+  const items = Object.entries(map).map(([k, v]) => ({k, ...v, buy: v.extra !== undefined ? v.q : roundBuy(v.q, v.u)}));
+  const order = SEED.aisles;
+  items.sort((a, b) => (order.indexOf(a.a) + 99 * (order.indexOf(a.a) < 0)) - (order.indexOf(b.a) + 99 * (order.indexOf(b.a) < 0)) || a.n.localeCompare(b.n));
+  return items;
+}
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+
+const ICONS = {
+  week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h1M5 12h1M5 17h1M10 7h9M10 12h9M10 17h9"/></svg>',
+  recipes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
+function renderNav() {
+  const left = grocery(week).filter(i => !S.have[key(i.n, i.u)] && !((S.checked[week] || {})[i.k])).length;
+  document.getElementById("nav").innerHTML = [["week","Week"],["list","Grocery List"],["recipes","Recipes"],["settings","Settings"]].map(([k, t]) =>
+    `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')">${ICONS[k]}<span>${t}${k === "list" && left ? ` <span class="badge">${left}</span>` : ""}</span></button>`).join("");
+}
+function go(t) { tab = t; view = null; render(); window.scrollTo(0, 0); }
+function render() {
+  document.getElementById("hsub").textContent = `Cooking for ${S.people} · week of ${dLabel(week)}`;
+  const A = document.getElementById("app");
+  A.innerHTML = tab === "week" ? vWeek() : tab === "list" ? vList() : tab === "recipes" ? (view ? vRecipe(view) : vRecipes()) : vSettings();
+  renderNav();
+}
+const exBanner = () => S.example ? `<div class="info"><b>Example week shown.</b> Change any meal, or tap <b>Clear week</b> below to start fresh. Set how many people you cook for in <a href="#" onclick="go('settings');return false">Settings</a>.</div>` : "";
+function weekNav() {
+  return `<div class="card mnav"><button onclick="week=addDays(week,-7);render()">‹</button><div class="t"><span class="muted">WEEK OF</span><b>${dLabel(week)} – ${dLabel(addDays(week, 6))}</b></div><button onclick="week=addDays(week,7);render()">›</button></div>`;
+}
+function recOptions(sel, type) {
+  const groups = TYPES.map(t => { const rs = S.recipes.filter(r => r.type === t).sort((a, b) => a.name.localeCompare(b.name));
+    return rs.length ? `<optgroup label="${t}">${rs.map(r => `<option value="${r.id}" ${r.id === sel ? "selected" : ""}>${esc(r.name)}</option>`).join("")}</optgroup>` : ""; });
+  const first = TYPES.indexOf(type); const g2 = [groups[first], ...groups.filter((_, i) => i !== first)];
+  return `<option value="">— nothing planned —</option>` + g2.join("");
+}
+function vWeek() {
+  const plan = S.plans[week] || {};
+  const n = Object.keys(plan).length;
+  let h = exBanner() + weekNav();
+  h += `<div class="card"><div class="row"><span><b>${n}</b> meals planned</span><button class="btn sm" onclick="go('list')">Grocery list →</button></div></div>`;
+  for (let d = 0; d < 7; d++) {
+    h += `<div class="card day"><h2>${DAYN[d]} <span class="muted">${dLabel(addDays(week, d))}</span></h2>`;
+    for (const [m, t] of MEALS) { const id = plan[d + "-" + m] || "";
+      h += `<div class="slot"><span>${t}</span><select class="${id ? "set" : ""}" onchange="setMeal('${d}-${m}',this.value)">${recOptions(id, t)}</select></div>`; }
+    h += `</div>`;
+  }
+  h += `<div class="btns"><button class="btn sec" onclick="copyLast()">Copy last week</button><button class="btn del" onclick="clearWeek()">Clear week</button></div>`;
+  return h + `<div class="foot">Your plans are saved on this phone only.</div>`;
+}
+function setMeal(slot, id) { S.example = false; S.plans[week] = S.plans[week] || {}; if (id) S.plans[week][slot] = id; else delete S.plans[week][slot]; save(); render(); }
+function copyLast() { const p = S.plans[addDays(week, -7)]; if (!p || !Object.keys(p).length) { toast("Last week is empty"); return; }
+  if (Object.keys(S.plans[week] || {}).length && !confirm("Replace this week's meals with last week's?")) return;
+  S.plans[week] = clone(p); save(); render(); toast("Copied last week"); }
+function clearWeek() { if (!confirm("Clear all meals for this week?")) return; S.plans[week] = {}; S.checked[week] = {}; S.example = false; save(); render(); }
+
+function vList() {
+  const items = grocery(week), ck = S.checked[week] || {};
+  const need = items.filter(i => !S.have[key(i.n, i.u)]), have = items.filter(i => S.have[key(i.n, i.u)]);
+  const done = need.filter(i => ck[i.k]).length;
+  let h = weekNav();
+  if (!items.length) return h + `<div class="card"><h2>Your list is empty</h2><p class="muted">Plan some meals on the Week tab and your grocery list builds itself here.</p><button class="btn" onclick="go('week')">Plan meals</button></div>` + addForm();
+  h += `<div class="card"><div class="row"><span><b>${need.length - done}</b> left to buy · ${done} in cart</span><button class="btn sm" onclick="share()">Share list</button></div><div class="prog"><i style="width:${need.length ? done / need.length * 100 : 0}%"></i></div>
+    <p class="muted" style="margin:8px 0 0">Amounts are for ${S.people} people, added up across all your meals and rounded up.</p></div>`;
+  let lastA = "", body = "";
+  need.sort((a, b) => (ck[a.k] ? 1 : 0) - (ck[b.k] ? 1 : 0));
+  window._L = need.concat(have); const ix = i => window._L.indexOf(i);
+  need.forEach(i => { const done = ck[i.k];
+    if (!done && i.a !== lastA) { body += `<div class="aisle">${esc(i.a)}</div>`; lastA = i.a; }
+    if (done && lastA !== "__done") { body += `<div class="aisle" style="color:var(--mute)">In my cart</div>`; lastA = "__done"; }
+    body += `<div class="item ${done ? "done" : ""}"><input type="checkbox" class="chk" ${done ? "checked" : ""} onchange="tick(_L[${ix(i)}].k,this.checked)">
+      <div class="nm">${esc(i.n)}<div class="muted">${esc([...i.from].slice(0, 3).join(", "))}${i.from.size > 3 ? "…" : ""}</div></div><div class="q">${fmt(i.buy)} ${esc(i.u)}</div>
+      ${i.extra !== undefined ? `<button class="have" onclick="delExtra(${i.extra})">Remove</button>` : `<button class="have" onclick="haveIt(key(_L[${ix(i)}].n,_L[${ix(i)}].u),true)">Have it</button>`}</div>`; });
+  h += `<div class="card">${body}</div>`;
+  if (have.length) h += `<div class="card"><h2>Already at home</h2><p class="muted" style="margin-top:0">Not on your list. Tap to add back.</p>${have.map(i => `<div class="item"><div class="nm">${esc(i.n)}</div><div class="q muted">${fmt(i.buy)} ${esc(i.u)}</div><button class="have" onclick="haveIt(key(_L[${ix(i)}].n,_L[${ix(i)}].u),false)">Add back</button></div>`).join("")}</div>`;
+  h += addForm();
+  if (done) h += `<button class="btn sec" onclick="S.checked[week]={};save();render()">Untick everything</button>`;
+  return h;
+}
+function addForm() {
+  return `<div class="card"><h2>Add something else</h2><input id="xn" placeholder="e.g. Paper towels"><div class="btns" style="margin-top:6px"><input id="xq" type="number" inputmode="decimal" placeholder="Qty" style="flex:1">
+  <select id="xa" style="flex:2">${SEED.aisles.map(a => `<option ${a === "Other" ? "selected" : ""}>${a}</option>`).join("")}</select></div><button class="btn" onclick="addExtra()">Add to list</button></div>`;
+}
+function tick(k, on) { S.checked[week] = S.checked[week] || {}; if (on) S.checked[week][k] = 1; else delete S.checked[week][k]; save(); render(); }
+function haveIt(k, on) { if (on) S.have[k] = 1; else delete S.have[k]; save(); render(); }
+function addExtra() { const n = document.getElementById("xn").value.trim(); if (!n) return; S.extras[week] = S.extras[week] || [];
+  S.extras[week].push({n, q: +document.getElementById("xq").value || 1, u: "", a: document.getElementById("xa").value}); save(); render(); }
+function delExtra(i) { S.extras[week].splice(i, 1); save(); render(); }
+function share() {
+  const ck = S.checked[week] || {}; const items = grocery(week).filter(i => !S.have[key(i.n, i.u)] && !ck[i.k]);
+  let t = `Grocery list – week of ${dLabel(week)}\n`, a = "";
+  items.forEach(i => { if (i.a !== a) { t += `\n${i.a.toUpperCase()}\n`; a = i.a; } t += `☐ ${i.n} – ${fmt(i.buy)} ${i.u}\n`; });
+  if (navigator.share) navigator.share({title: "Grocery list", text: t}).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("List copied – paste it in a message"));
+  else prompt("Copy your list:", t);
+}
+
+function vRecipes() {
+  const ql = q.toLowerCase();
+  let h = `<div class="card"><input placeholder="Search recipes or ingredients" value="${esc(q)}" oninput="q=this.value;renderRecipeList()"></div><div id="rl">${recipeList(ql)}</div>`;
+  return h + `<button class="btn" onclick="view='new';render()">+ Add my own recipe</button>`;
+}
+function recipeList(ql) {
+  return TYPES.map(t => { const rs = S.recipes.filter(r => r.type === t && (!ql || r.name.toLowerCase().includes(ql) || r.ings.some(g => g.n.toLowerCase().includes(ql)))).sort((a, b) => a.name.localeCompare(b.name));
+    return rs.length ? `<div class="card"><h2>${t}</h2>${rs.map(r => `<div class="rec" onclick="view='${r.id}';render()"><div><b>${esc(r.name)}</b><div class="muted">${r.ings.length} ingredients · serves ${r.serves}</div></div><span style="font-size:22px;color:var(--mute)">›</span></div>`).join("")}</div>` : ""; }).join("") || `<div class="card muted">No recipes match.</div>`;
+}
+function renderRecipeList() { document.getElementById("rl").innerHTML = recipeList(q.toLowerCase()); }
+function vRecipe(id) {
+  if (id === "new" || id.startsWith("edit:")) return vEdit(id === "new" ? null : id.slice(5));
+  const r = rec(id); if (!r) { view = null; return vRecipes(); }
+  const f = S.people / r.serves;
+  return `<button class="btn sec sm" onclick="view=null;render()">‹ All recipes</button><div class="card" style="margin-top:10px"><span class="pill">${r.type}</span><h2 style="font-size:20px;margin-top:8px">${esc(r.name)}</h2>
+    <p class="muted">Recipe serves ${r.serves}. Amounts below are for <b>${S.people}</b> people.</p>
+    ${r.ings.map(g => `<div class="row"><span>${esc(g.n)}</span><b>${fmt(Math.round(g.q * f * 100) / 100)} ${esc(g.u)}</b></div>`).join("")}</div>
+    <div class="card"><h2>How to make it</h2><p style="line-height:1.5;margin:0">${esc(r.steps) || '<span class="muted">No steps added.</span>'}</p></div>
+    <div class="btns"><button class="btn sec" onclick="view='edit:${r.id}';render()">Edit</button><button class="btn del" onclick="delRecipe('${r.id}')">Delete</button></div>`;
+}
+let draft = null;
+function vEdit(id) {
+  if (!draft || draft._for !== (id || "new")) draft = id ? {...clone(rec(id)), _for: id} : {name: "", type: "Dinner", serves: 4, steps: "", ings: [{n: "", q: "", u: "whole", a: "Produce"}], _for: "new"};
+  const known = Object.keys(SEED.ing).concat(S.recipes.flatMap(r => r.ings.map(g => g.n)));
+  return `<button class="btn sec sm" onclick="draft=null;view=${id ? `'${id}'` : "null"};render()">‹ Cancel</button>
+  <div class="card" style="margin-top:10px"><h2>${id ? "Edit recipe" : "New recipe"}</h2>
+  <label>Recipe name</label><input id="en" value="${esc(draft.name)}">
+  <div class="btns"><div style="flex:2"><label>Meal</label><select id="et">${TYPES.map(t => `<option ${t === draft.type ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+  <div style="flex:1"><label>Serves</label><input id="es" type="number" inputmode="numeric" min="1" value="${draft.serves}"></div></div>
+  <label>Ingredients (amount for the recipe as written)</label>
+  <datalist id="known">${[...new Set(known)].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+  <div id="ings">${draft.ings.map((g, i) => `<div class="ingrow"><input list="known" placeholder="Ingredient" value="${esc(g.n)}" onchange="ingName(${i},this.value)" oninput="draft.ings[${i}].n=this.value">
+   <input type="number" inputmode="decimal" placeholder="Qty" value="${g.q}" oninput="draft.ings[${i}].q=this.value">
+   <select onchange="draft.ings[${i}].u=this.value">${UNITS.map(u => `<option ${u === g.u ? "selected" : ""}>${u}</option>`).join("")}</select>
+   <button class="x" onclick="keep();draft.ings.splice(${i},1);render()">×</button></div>`).join("")}</div>
+  <button class="btn sec sm" onclick="keep();draft.ings.push({n:'',q:'',u:'whole',a:'Other'});render()">+ Ingredient</button>
+  <p class="muted">Tip: use the same name and unit as other recipes (for example “Onion · whole”) so your grocery list adds them together.</p>
+  <label>How to make it</label><textarea id="ep" rows="5">${esc(draft.steps)}</textarea>
+  <button class="btn" onclick="saveRecipe()">Save recipe</button></div>`;
+}
+function keep() { draft.name = document.getElementById("en").value; draft.type = document.getElementById("et").value; draft.serves = +document.getElementById("es").value || 1; draft.steps = document.getElementById("ep").value; }
+function ingName(i, v) { const g = draft.ings[i]; g.n = v; const s = SEED.ing[v]; let u = null, a = null;
+  if (s) { u = s[0]; a = s[1]; } else { for (const r of S.recipes) { const m = r.ings.find(x => x.n.toLowerCase() === v.toLowerCase()); if (m) { u = m.u; a = m.a; break; } } }
+  if (u) { g.u = u; g.a = a; keep(); render(); } else { g.a = g.a || "Other"; } }
+function saveRecipe() { keep(); const d = draft; if (!d.name.trim()) { alert("Please give the recipe a name."); return; }
+  const ings = d.ings.filter(g => g.n.trim() && +g.q > 0).map(g => ({n: g.n.trim(), q: +g.q, u: g.u, a: g.a || (SEED.ing[g.n.trim()] || [0, "Other"])[1]}));
+  const r = {name: d.name.trim(), type: d.type, serves: d.serves, steps: d.steps, ings};
+  if (d._for === "new") { r.id = "u" + (S.nextId++); S.recipes.push(r); } else Object.assign(rec(d._for), r);
+  const id = d._for === "new" ? r.id : d._for; draft = null; save(); view = id; render(); toast("Recipe saved"); }
+function delRecipe(id) { if (!confirm("Delete this recipe? It will also be removed from your plans.")) return;
+  S.recipes = S.recipes.filter(r => r.id !== id); Object.values(S.plans).forEach(p => Object.keys(p).forEach(k => { if (p[k] === id) delete p[k]; }));
+  save(); view = null; render(); }
+
+function vSettings() {
+  return `<div class="card"><h2>People I cook for</h2><p class="muted" style="margin-top:0">All recipe amounts and your grocery list are scaled to this number.</p>
+   <div class="mnav"><button onclick="setP(-1)">−</button><div class="t"><b style="font-size:28px">${S.people}</b><span class="muted">people</span></div><button onclick="setP(1)">+</button></div></div>
+  <div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Everything is saved only on this phone. Save a backup file now and then, or to move to a new phone.</p>
+   <button class="btn sec" onclick="backup()">Save a backup file</button><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></div>
+  <div class="card"><h2>Add to your home screen</h2><p style="margin:0;line-height:1.5"><b>iPhone:</b> in Safari tap Share (it may be inside the ≡ or ••• menu) → View More → Add to Home Screen.<br><b>Android:</b> in Chrome tap ⋮ → Install app or Add to Home screen.</p></div>
+  <div class="card"><h2>Start over</h2><button class="btn del" onclick="resetAll()">Delete my data and restore the examples</button></div>
+  <div class="foot">Meal Planner by ResetRoutines · Recipes are simple home-cooking guides. Check allergies and cook meat to safe temperatures.</div>`;
+}
+function setP(d) { S.people = Math.max(1, Math.min(20, S.people + d)); save(); render(); }
+function backup() { const b = new Blob([JSON.stringify(S)], {type: "application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "meal-planner-backup-" + iso(new Date()) + ".json"; a.click(); }
+function restore(f) { if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.recipes) throw 0; S = d; save(); toast("Backup restored"); go("week"); } catch (e) { alert("That file is not a Meal Planner backup."); } }; r.readAsText(f); }
+function resetAll() { if (!confirm("Delete all your recipes, plans and lists on this phone?")) return; S = seedState(); save(); go("week"); }
+
+render();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
