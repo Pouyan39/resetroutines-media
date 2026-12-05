@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5B3FA8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chore Chart">
+<title>Chore &amp; Reward Chart</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--pur:#5B3FA8;--ink:#231b3a;--mute:#6c6585;--bg:#F6F3FC;--line:#e7e2f3;--gold:#F5B700;--red:#c0392b;--yel:#FFF6D5;--green:#2E9D5B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{background:var(--pur);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;font-weight:800} header small{opacity:.85;font-size:12px}
+main{max-width:600px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{background:none;border:0;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;font-weight:600}
+nav button svg{width:24px;height:24px} nav button.on{color:var(--pur)}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--pur)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:10px} .row:last-child{border-bottom:0}
+.muted{color:var(--mute);font-size:13px}
+.info{background:var(--yel);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:var(--pur);color:#fff;width:100%;margin-top:8px}
+.btn.sec{background:#fff;color:var(--pur);border:1.5px solid var(--pur)} .btn.del{background:#fff;color:var(--red);border:1.5px solid var(--red)} .btn.gold{background:var(--gold);color:#231b3a}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btns{display:flex;gap:8px} .btns>*{flex:1}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font-size:16px;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.kids{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.kid{flex:none;border:3px solid transparent;border-radius:18px;padding:10px 14px;background:#fff;display:flex;flex-direction:column;align-items:center;min-width:92px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kid.on{border-color:var(--pur)} .av{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;font-weight:800}
+.kid b{margin-top:6px;font-size:15px} .kid span{font-size:13px;color:var(--mute)}
+.chore{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#fff;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:2px solid transparent}
+.chore .ic{width:48px;height:48px;border-radius:14px;background:#efeafb;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.chore .nm{flex:1;font-size:18px;font-weight:700} .chore .pt{font-weight:800;color:var(--gold);font-size:16px;white-space:nowrap}
+.chore.done{border-color:#bfe8cf;background:#f1fbf5} .chore.done .nm{text-decoration:line-through;opacity:.6}
+.tick{width:44px;height:44px;border-radius:50%;border:3px solid #cfc6ea;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:none}
+.chore.done .tick{background:var(--green);border-color:var(--green)}
+.big{font-size:36px;font-weight:900;color:var(--pur)} .star{color:var(--gold)}
+.grid{width:100%;border-collapse:collapse;font-size:14px} .grid th,.grid td{padding:7px 3px;text-align:center;border-bottom:1px solid var(--line)} .grid td:first-child,.grid th:first-child{text-align:left}
+.grid .y{color:var(--green);font-weight:900} .grid .n{color:#d6d0e6}
+.rw{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)} .rw:last-child{border-bottom:0} .rw .nm{flex:1;font-weight:700}
+.prog{height:8px;background:#eee8fa;border-radius:8px;overflow:hidden;margin-top:5px} .prog i{display:block;height:100%;background:var(--gold)}
+.days{display:flex;gap:4px;flex-wrap:wrap} .days label{margin:0;display:flex;align-items:center;gap:3px;font-size:13px;color:var(--ink);background:#f1edfa;border-radius:8px;padding:6px 8px}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:18px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#231b3a;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;display:flex;gap:12px;align-items:center}
+.toast button{background:none;border:0;color:var(--gold);font-weight:800}
+.burst{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:90px;z-index:10;animation:pop .9s ease-out forwards;pointer-events:none}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+</style>
+</head>
+<body>
+<header><h1>Chore &amp; Reward Chart</h1><small id="hsub"></small></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const KEY = "rr_chore_chart_v1";
+const COLORS = ["#5B3FA8","#E0567A","#2E9D5B","#E58A1F","#2D7DD2","#8D6E63"];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const ICONS_LIST = ["🛏️","🧸","🧺","🍽️","🐶","🪴","🧹","🗑️","🦷","📚","👕","🥪","🚿","🧽","🌱","🎒","⭐"];
+const IDEAS = [
+ ["Ages 2–3", [["Put toys in the toy box","🧸"],["Put dirty clothes in the hamper","🧺"],["Help wipe up spills","🧽"],["Put books back on the shelf","📚"]]],
+ ["Ages 4–5", [["Make bed (with help)","🛏️"],["Feed the pet","🐶"],["Set the table","🍽️"],["Water plants","🪴"],["Match socks","👕"]]],
+ ["Ages 6–8", [["Make bed","🛏️"],["Put away clean clothes","👕"],["Empty the dishwasher (no sharp items)","🍽️"],["Sweep the floor","🧹"],["Pack school bag","🎒"],["Brush teeth morning and night","🦷"]]],
+ ["Ages 9–12", [["Vacuum a room","🧹"],["Take out the trash","🗑️"],["Load the dishwasher","🍽️"],["Make a simple lunch","🥪"],["Clean the bathroom sink","🚿"],["Homework / reading time","📚"]]],
+ ["Ages 13+", [["Do a load of laundry","🧺"],["Cook a simple meal (with an adult nearby)","🥪"],["Clean the bathroom","🚿"],["Yard work","🌱"],["Wash the dishes","🍽️"]]]];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+function addDays(s, n) { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dl = s => { const d = parse(s); return MON[d.getMonth()] + " " + d.getDate(); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const todayIdx = () => (new Date().getDay() + 6) % 7;
+
+function example() {
+  const a = "k1", b = "k2", all = [0,1,2,3,4,5,6];
+  return {example: true, pin: "", kids: [{id: a, name: "Emma", color: COLORS[1]}, {id: b, name: "Noah", color: COLORS[4]}],
+    chores: [{id: "c1", name: "Make bed", icon: "🛏️", pts: 1, kids: [a, b], days: all}, {id: "c2", name: "Brush teeth morning and night", icon: "🦷", pts: 1, kids: [a, b], days: all},
+      {id: "c3", name: "Feed the dog", icon: "🐶", pts: 2, kids: [a], days: all}, {id: "c4", name: "Set the table", icon: "🍽️", pts: 2, kids: [b], days: [0,1,2,3,4]},
+      {id: "c5", name: "Tidy bedroom", icon: "🧸", pts: 3, kids: [a, b], days: [5]}, {id: "c6", name: "Reading time", icon: "📚", pts: 2, kids: [a, b], days: [0,1,2,3]}],
+    rewards: [{id: "r1", name: "Pick the movie on Friday", cost: 10, icon: "🎬"}, {id: "r2", name: "30 extra minutes of screen time", cost: 15, icon: "📱"}, {id: "r3", name: "Ice cream trip", cost: 25, icon: "🍦"}, {id: "r4", name: "Stay up 30 minutes later", cost: 20, icon: "🌙"}],
+    done: {}, bonus: [], spent: []};
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !S.kids) { S = example(); const w = iso(monday(new Date())); S.done[w] = {}; for (let d = 0; d < todayIdx(); d++) ["c1","c2","c3"].forEach(c => ["k1","k2"].forEach(k => { const ch = S.chores.find(x => x.id === c); if (ch.kids.includes(k) && Math.random() < .8) S.done[w][c + "|" + k + "|" + d] = 1; })); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let tab = "today", kidSel = S.kids[0] && S.kids[0].id, week = iso(monday(new Date())), day = todayIdx(), unlocked = false, editC = null, editR = null;
+const kid = id => S.kids.find(k => k.id === id);
+const choresFor = (k, d) => S.chores.filter(c => c.kids.includes(k) && c.days.includes(d));
+const isDone = (w, c, k, d) => !!(S.done[w] || {})[c + "|" + k + "|" + d];
+function earned(k) { let p = 0; for (const w in S.done) for (const key in S.done[w]) { const [c, kk] = key.split("|"); if (kk === k) { const ch = S.chores.find(x => x.id === c); p += ch ? +ch.pts : 0; } } return p; }
+const bonusOf = k => S.bonus.filter(b => b.kid === k).reduce((s, b) => s + +b.pts, 0);
+const spentOf = k => S.spent.filter(b => b.kid === k).reduce((s, b) => s + +b.cost, 0);
+const balance = k => earned(k) + bonusOf(k) - spentOf(k);
+function weekPts(w, k) { let p = 0; for (const key in (S.done[w] || {})) { const [c, kk] = key.split("|"); if (kk === k) { const ch = S.chores.find(x => x.id === c); p += ch ? +ch.pts : 0; } } return p; }
+
+let tt; function toast(t, undo) { document.querySelectorAll(".toast").forEach(x => x.remove()); clearTimeout(tt); const d = document.createElement("div"); d.className = "toast"; d.innerHTML = `<span>${esc(t)}</span>` + (undo ? "<button>Undo</button>" : "");
+  if (undo) d.querySelector("button").onclick = () => { undo(); d.remove(); }; document.body.appendChild(d); tt = setTimeout(() => d.remove(), 3000); }
+function burst(e) { const d = document.createElement("div"); d.className = "burst"; d.textContent = e; document.body.appendChild(d); setTimeout(() => d.remove(), 950); }
+const avatar = (k, size = 54) => `<div class="av" style="background:${k.color};width:${size}px;height:${size}px;font-size:${size * .5}px">${esc(k.name[0] || "?")}</div>`;
+
+const ICO = {today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>',
+ week: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
+ rewards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ setup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
+function go(t) { tab = t; editC = editR = null; render(); window.scrollTo(0, 0); }
+function render() {
+  const k = kid(kidSel);
+  document.getElementById("hsub").textContent = k ? `${k.name} · ${balance(k.id)} ⭐ to spend` : "Add a child in Parents";
+  document.getElementById("app").innerHTML = tab === "today" ? vToday() : tab === "week" ? vWeek() : tab === "rewards" ? vRewards() : vSetup();
+  document.getElementById("nav").innerHTML = [["today","Today"],["week","Week"],["rewards","Rewards"],["setup","Parents"]].map(([x, t]) => `<button class="${tab === x ? "on" : ""}" onclick="go('${x}')">${ICO[x]}<span>${t}</span></button>`).join("");
+}
+const kidBar = () => `<div class="kids">${S.kids.map(k => `<button class="kid ${k.id === kidSel ? "on" : ""}" onclick="kidSel='${k.id}';render()">${avatar(k)}<b>${esc(k.name)}</b><span>${balance(k.id)} ⭐</span></button>`).join("")}</div>`;
+const ex = () => S.example ? `<div class="info"><b>Example family shown.</b> Grown-ups: set up your own kids, chores and rewards in <a href="#" onclick="go('setup');return false">Parents</a>.</div>` : "";
+function vToday() {
+  if (!S.kids.length) return `<div class="card"><h2>Welcome!</h2><p>Add your children in Parents to start.</p><button class="btn" onclick="go('setup')">Go to Parents</button></div>`;
+  const cs = choresFor(kidSel, day), n = cs.filter(c => isDone(week, c.id, kidSel, day)).length;
+  const isToday = week === iso(monday(new Date())) && day === todayIdx();
+  let h = ex() + kidBar();
+  h += `<div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><button class="btn sec sm" onclick="shiftDay(-1)">‹</button><div style="text-align:center"><b style="font-size:18px">${isToday ? "Today" : DAYS[day]}</b><div class="muted">${dl(addDays(week, day))} · ${n} of ${cs.length} done</div></div><button class="btn sec sm" onclick="shiftDay(1)">›</button></div>`;
+  if (!cs.length) h += `<div class="card muted">No chores on this day. 🎉</div>`;
+  cs.forEach(c => { const d = isDone(week, c.id, kidSel, day);
+    h += `<div class="chore ${d ? "done" : ""}" onclick="toggle('${c.id}')"><div class="ic">${c.icon || "⭐"}</div><div class="nm">${esc(c.name)}</div><div class="pt">+${c.pts} ⭐</div><div class="tick">${d ? "✓" : ""}</div></div>`; });
+  if (cs.length && n === cs.length) h += `<div class="card" style="text-align:center"><div style="font-size:40px">🏆</div><b>All done! Great job!</b></div>`;
+  return h;
+}
+function shiftDay(d) { day += d; if (day < 0) { day = 6; week = addDays(week, -7); } if (day > 6) { day = 0; week = addDays(week, 7); } render(); }
+function toggle(c) { S.done[week] = S.done[week] || {}; const key = c + "|" + kidSel + "|" + day;
+  if (S.done[week][key]) delete S.done[week][key]; else { S.done[week][key] = 1; burst("⭐"); }
+  save(); render(); }
+function vWeek() {
+  if (!S.kids.length) return vToday();
+  let h = kidBar() + `<div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><button class="btn sec sm" onclick="week=addDays(week,-7);render()">‹</button><div style="text-align:center"><b>Week of ${dl(week)}</b><div class="muted">${weekPts(week, kidSel)} ⭐ earned this week</div></div><button class="btn sec sm" onclick="week=addDays(week,7);render()">›</button></div>`;
+  const cs = S.chores.filter(c => c.kids.includes(kidSel));
+  h += `<div class="card"><table class="grid"><tr><th>Chore</th>${DAYS.map(d => `<th>${d[0]}</th>`).join("")}</tr>${cs.map(c => `<tr><td>${c.icon || ""} ${esc(c.name)}</td>${DAYS.map((_, d) => c.days.includes(d) ? `<td class="${isDone(week, c.id, kidSel, d) ? "y" : "n"}">${isDone(week, c.id, kidSel, d) ? "✓" : "○"}</td>` : "<td></td>").join("")}</tr>`).join("")}</table></div>`;
+  const tot = cs.reduce((s, c) => s + c.days.length, 0), dn = cs.reduce((s, c) => s + c.days.filter(d => isDone(week, c.id, kidSel, d)).length, 0);
+  h += `<div class="card"><div class="row"><span>Chores done this week</span><b>${dn} of ${tot}</b></div><div class="prog"><i style="width:${tot ? dn / tot * 100 : 0}%"></i></div></div>`;
+  return h;
+}
+function vRewards() {
+  if (!S.kids.length) return vToday();
+  const b = balance(kidSel);
+  let h = kidBar() + `<div class="card" style="margin-top:12px;text-align:center"><div class="muted">STARS TO SPEND</div><div class="big">${b} <span class="star">⭐</span></div></div>`;
+  h += `<div class="card"><h2>Rewards</h2>${S.rewards.map(r => `<div class="rw"><div style="font-size:28px">${r.icon || "🎁"}</div><div class="nm">${esc(r.name)}<div class="prog"><i style="width:${Math.min(100, b / r.cost * 100)}%"></i></div><div class="muted">${b >= r.cost ? "Ready to get!" : (r.cost - b) + " more ⭐ to go"}</div></div><button class="btn ${b >= r.cost ? "gold" : "sec"} sm" onclick="redeem('${r.id}')">${r.cost} ⭐</button></div>`).join("") || '<p class="muted">Grown-ups can add rewards in Parents.</p>'}</div>`;
+  const hist = S.spent.filter(x => x.kid === kidSel).slice(-5).reverse();
+  if (hist.length) h += `<div class="card"><h2>Recently got</h2>${hist.map(x => `<div class="row"><span>${esc(x.name)}</span><span class="muted">${dl(x.date)} · −${x.cost} ⭐</span></div>`).join("")}</div>`;
+  return h;
+}
+function askPin() { if (!S.pin || unlocked) return true; const p = prompt("Grown-up PIN"); if (p === S.pin) { unlocked = true; return true; } if (p !== null) alert("That PIN is not right."); return false; }
+function redeem(id) { const r = S.rewards.find(x => x.id === id), b = balance(kidSel);
+  if (b < r.cost) { toast(`${r.cost - b} more ⭐ needed`); return; }
+  if (!askPin()) return; if (!confirm(`Spend ${r.cost} stars on “${r.name}”?`)) return;
+  const e = {id: uid(), kid: kidSel, name: r.name, cost: r.cost, date: iso(new Date())}; S.spent.push(e); save(); burst("🎉"); render();
+  toast("Reward unlocked!", () => { S.spent = S.spent.filter(x => x.id !== e.id); save(); render(); }); }
+
+function vSetup() {
+  if (!askPinView()) return `<div class="card"><h2>For grown-ups</h2><p class="muted">This area has a PIN.</p><button class="btn" onclick="if(askPin())render()">Enter PIN</button></div>`;
+  if (editC) return vEditChore(); if (editR) return vEditReward();
+  let h = ex();
+  h += `<div class="card"><h2>Children</h2>${S.kids.map((k, i) => `<div class="row">${avatar(k, 36)}<input value="${esc(k.name)}" onchange="S.kids[${i}].name=this.value.trim()||S.kids[${i}].name;save();render()" style="flex:1"><button class="btn sec sm" onclick="bonus('${k.id}')">+ Bonus</button><button class="btn del sm" onclick="delKid(${i})">×</button></div>`).join("")}
+   <button class="btn sec" onclick="addKid()">+ Add a child</button></div>`;
+  h += `<div class="card"><h2>Chores</h2>${S.chores.map(c => `<div class="row" onclick="editC='${c.id}';render()"><span>${c.icon || "⭐"} ${esc(c.name)}<div class="muted">${c.pts} ⭐ · ${c.days.length === 7 ? "every day" : c.days.map(d => DAYS[d]).join(", ")} · ${c.kids.map(k => kid(k) ? kid(k).name : "").join(", ")}</div></span><span style="font-size:22px;color:var(--mute)">›</span></div>`).join("")}
+   <button class="btn sec" onclick="newChore()">+ Add a chore</button><button class="btn sec" onclick="showIdeas=!showIdeas;render()">${showIdeas ? "Hide" : "Show"} chore ideas by age</button>${showIdeas ? ideas() : ""}</div>`;
+  h += `<div class="card"><h2>Rewards</h2>${S.rewards.map(r => `<div class="row" onclick="editR='${r.id}';render()"><span>${r.icon || "🎁"} ${esc(r.name)}</span><b>${r.cost} ⭐</b></div>`).join("")}<button class="btn sec" onclick="newReward()">+ Add a reward</button></div>`;
+  h += `<div class="card"><h2>Grown-up PIN</h2><p class="muted" style="margin-top:0">Optional. Asks for a 4-digit PIN before rewards are spent and before this page opens. It keeps little hands out; it is not a security lock.</p>
+   <input id="pin" type="number" inputmode="numeric" placeholder="${S.pin ? "PIN is set — type a new one" : "e.g. 2468"}"><div class="btns"><button class="btn" onclick="setPin()">Save PIN</button>${S.pin ? '<button class="btn del" onclick="S.pin=\'\';save();render()">Remove PIN</button>' : ""}</div></div>`;
+  h += `<div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Everything is saved only on this device. Save a backup file now and then, or to move to a new device.</p>
+   <button class="btn sec" onclick="backup()">Save a backup file</button><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></div>`;
+  h += `<div class="card"><h2>Add to your home screen</h2><p style="margin:0;line-height:1.5"><b>iPhone / iPad:</b> in Safari tap Share (it may be inside the ≡ or ••• menu) → View More → Add to Home Screen.<br><b>Android:</b> in Chrome tap ⋮ → Install app or Add to Home screen.</p></div>`;
+  if (S.example) h += `<button class="btn del" onclick="clearEx()">Delete the example family and start fresh</button>`;
+  h += `<button class="btn del" onclick="resetAll()">Delete everything and restore the examples</button>`;
+  return h + `<div class="foot">Chore &amp; Reward Chart by ResetRoutines · Chore ideas are suggestions; you know your child best.</div>`;
+}
+let showIdeas = false;
+function askPinView() { return !S.pin || unlocked; }
+function ideas() { return IDEAS.map(([age, list]) => `<div style="margin-top:12px"><b>${age}</b>${list.map(([n, i]) => `<div class="row"><span>${i} ${esc(n)}</span><button class="btn sec sm" onclick="addIdea('${esc(n).replace(/'/g, "&#39;")}','${i}')">Add</button></div>`).join("")}</div>`).join(""); }
+function addIdea(n, i) { S.chores.push({id: uid(), name: n, icon: i, pts: 1, kids: S.kids.map(k => k.id), days: [0,1,2,3,4,5,6]}); save(); render(); toast("Chore added for every child. Tap it to change.") }
+function addKid() { const n = prompt("Child's name"); if (!n || !n.trim()) return; S.kids.push({id: uid(), name: n.trim(), color: COLORS[S.kids.length % COLORS.length]}); if (!kidSel) kidSel = S.kids[0].id; save(); render(); }
+function delKid(i) { if (!confirm(`Remove ${S.kids[i].name} and their stars?`)) return; const id = S.kids[i].id; S.kids.splice(i, 1); S.chores.forEach(c => c.kids = c.kids.filter(k => k !== id)); kidSel = S.kids[0] ? S.kids[0].id : null; save(); render(); }
+function bonus(k) { const p = prompt(`Bonus stars for ${kid(k).name} (use a minus number to take away)`, "2"); const n = parseInt(p); if (!n) return; const note = prompt("What for? (optional)", "Extra help") || ""; S.bonus.push({kid: k, pts: n, note, date: iso(new Date())}); save(); render(); toast(`${n > 0 ? "+" : ""}${n} ⭐ for ${kid(k).name}`); }
+function newChore() { const c = {id: uid(), name: "", icon: "⭐", pts: 1, kids: S.kids.map(k => k.id), days: [0,1,2,3,4,5,6], _new: true}; S._draft = c; editC = c.id; render(); }
+function vEditChore() {
+  const c = S.chores.find(x => x.id === editC) || S._draft;
+  return `<button class="btn sec sm" onclick="editC=null;S._draft=null;render()">‹ Back</button><div class="card" style="margin-top:10px"><h2>${c._new ? "New chore" : "Edit chore"}</h2>
+  <label>Chore</label><input id="cn" value="${esc(c.name)}" placeholder="e.g. Feed the cat">
+  <label>Picture</label><div class="days">${ICONS_LIST.map(i => `<label><input type="radio" name="ci" value="${i}" ${i === c.icon ? "checked" : ""}>${i}</label>`).join("")}</div>
+  <label>Stars for doing it</label><input id="cp" type="number" inputmode="numeric" min="1" value="${c.pts}">
+  <label>Which days</label><div class="days">${DAYS.map((d, i) => `<label><input type="checkbox" class="cd" value="${i}" ${c.days.includes(i) ? "checked" : ""}>${d}</label>`).join("")}</div>
+  <label>Who does it</label><div class="days">${S.kids.map(k => `<label><input type="checkbox" class="ck" value="${k.id}" ${c.kids.includes(k.id) ? "checked" : ""}>${esc(k.name)}</label>`).join("")}</div>
+  <button class="btn" onclick="saveChore()">Save chore</button>${c._new ? "" : `<button class="btn del" onclick="delChore('${c.id}')">Delete chore</button>`}</div>`;
+}
+function saveChore() { const c = S.chores.find(x => x.id === editC) || S._draft; const name = document.getElementById("cn").value.trim(); if (!name) { alert("Type the chore."); return; }
+  c.name = name; c.pts = Math.max(1, parseInt(document.getElementById("cp").value) || 1); const ic = document.querySelector('input[name=ci]:checked'); c.icon = ic ? ic.value : "⭐";
+  c.days = [...document.querySelectorAll(".cd:checked")].map(x => +x.value); c.kids = [...document.querySelectorAll(".ck:checked")].map(x => x.value);
+  if (c._new) { delete c._new; S.chores.push(c); S._draft = null; } editC = null; save(); render(); toast("Chore saved"); }
+function delChore(id) { if (!confirm("Delete this chore? Stars already earned stay.")) return; S.chores = S.chores.filter(c => c.id !== id); editC = null; save(); render(); }
+function newReward() { const r = {id: uid(), name: "", cost: 10, icon: "🎁", _new: true}; S._rdraft = r; editR = r.id; render(); }
+function vEditReward() { const r = S.rewards.find(x => x.id === editR) || S._rdraft; const icons = ["🎁","🎬","📱","🍦","🌙","🎮","🛝","🍕","🧁","📖","🎨","⚽","💵"];
+  return `<button class="btn sec sm" onclick="editR=null;S._rdraft=null;render()">‹ Back</button><div class="card" style="margin-top:10px"><h2>${r._new ? "New reward" : "Edit reward"}</h2>
+  <label>Reward</label><input id="rn" value="${esc(r.name)}" placeholder="e.g. Choose dinner on Sunday"><label>Picture</label><div class="days">${icons.map(i => `<label><input type="radio" name="ri" value="${i}" ${i === r.icon ? "checked" : ""}>${i}</label>`).join("")}</div>
+  <label>Stars it costs</label><input id="rc" type="number" inputmode="numeric" min="1" value="${r.cost}"><button class="btn" onclick="saveReward()">Save reward</button>${r._new ? "" : `<button class="btn del" onclick="S.rewards=S.rewards.filter(x=>x.id!=='${r.id}');editR=null;save();render()">Delete reward</button>`}</div>`; }
+function saveReward() { const r = S.rewards.find(x => x.id === editR) || S._rdraft; const n = document.getElementById("rn").value.trim(); if (!n) { alert("Type the reward."); return; }
+  r.name = n; r.cost = Math.max(1, parseInt(document.getElementById("rc").value) || 1); const ic = document.querySelector('input[name=ri]:checked'); r.icon = ic ? ic.value : "🎁";
+  if (r._new) { delete r._new; S.rewards.push(r); S._rdraft = null; } editR = null; save(); render(); toast("Reward saved"); }
+function setPin() { const p = document.getElementById("pin").value.trim(); if (!/^\d{4}$/.test(p)) { alert("Use 4 numbers."); return; } S.pin = p; unlocked = true; save(); render(); toast("PIN saved"); }
+function backup() { const b = new Blob([JSON.stringify(S)], {type: "application/json"}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "chore-chart-backup-" + iso(new Date()) + ".json"; a.click(); }
+function restore(f) { if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.kids) throw 0; S = d; kidSel = S.kids[0] && S.kids[0].id; save(); toast("Backup restored"); go("today"); } catch (e) { alert("That file is not a Chore Chart backup."); } }; r.readAsText(f); }
+function clearEx() { if (!confirm("Delete the example children, chores and rewards?")) return; S = {example: false, pin: S.pin, kids: [], chores: [], rewards: [], done: {}, bonus: [], spent: []}; kidSel = null; save(); render(); }
+function resetAll() { if (!confirm("Delete everything on this device?")) return; S = example(); kidSel = S.kids[0].id; unlocked = false; save(); go("today"); }
+render();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
