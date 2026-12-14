@@ -49,6 +49,10 @@ input:focus,select:focus{outline:none;border-color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;display:flex;gap:12px;align-items:center}
 .toast button{background:none;border:0;color:var(--acc);font-weight:800;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right} th{color:var(--mute);font-size:12px} td:first-child,th:first-child{text-align:left}
+.tagp{display:inline-block;background:#eef0f3;color:#5f6b7a;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;margin-left:4px}
+.st{display:inline-block;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:800}
+.st.bad{background:#f8d7d3;color:#a12b1f}.st.soon{background:#fde7b5;color:#7a5200}.st.ok{background:#d4edda;color:#1e6b3a}
+.alert{background:#fde7b5;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}.alert.bad{background:#f8d7d3}
 #report{display:none}
 @media print{header,nav,main{display:none!important} #report{display:block;font-size:12px} #report table{font-size:11px} body{background:#fff}}
 </style>
@@ -63,6 +67,9 @@ const KEY = "rr_mileage_log_v1";
 const PURPOSES = ["Client visit","Meeting","Delivery","Pick up supplies","Bank / post office","Job site","Between work locations","Training / conference","Other"];
 const CATS = ["Gas / fuel / charging","Insurance","Maintenance & repairs","Licence & registration","Lease payments","Interest on car loan","Car washes","Parking (business)","Tolls (business)","Other"];
 const FULL = ["Parking (business)","Tolls (business)"];
+const SERVICES = ["Oil change","Tire rotation","Tire change (seasonal)","New tires","Brakes","Battery","Air filter","Wiper blades","Fluids","Inspection","Repair","Other"];
+const REMS = ["Insurance","Registration / plates","Driver's licence","Inspection / emissions","Lease / loan payment","Roadside assistance","Other"];
+const WARN_DAYS = 30, WARN_DIST = 1000;
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DEF_RATES = {CA: [{year: 2026, first: 0.73, after: 0.67}], US: [{from: "2026-01-01", rate: 0.725}, {from: "2026-07-01", rate: 0.76}]};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -81,17 +88,52 @@ function example() {
     trips: [
       {id: uid(), date: d(1), veh: "My car", from: "Home office", to: "Client – Smith Dental", purpose: "Client visit", notes: "Quarterly review", dist: 18.4, round: true},
       {id: uid(), date: d(2), veh: "My car", from: "Home office", to: "Supplier warehouse", purpose: "Pick up supplies", notes: "", o1: 45210, o2: 45262.6},
-      {id: uid(), date: d(5), veh: "My car", from: "Home office", to: "Bank", purpose: "Bank / post office", notes: "", dist: 4.2, round: true}],
+      {id: uid(), date: d(4), veh: "My car", type: "P", from: "Home", to: "Grocery store", purpose: "Personal", notes: "", dist: 3.1, round: true},
+      {id: uid(), date: d(5), veh: "My car", from: "Home office", to: "Bank", purpose: "Bank / post office", notes: "", dist: 4.2, round: true, park: 4.5}],
     costs: [{id: uid(), date: d(3), veh: "My car", cat: "Gas / fuel / charging", amt: 68.40, notes: ""}, {id: uid(), date: d(2), veh: "My car", cat: "Parking (business)", amt: 12, notes: "Supplier"}],
+    fuel: [{id: uid(), date: d(26), veh: "My car", odo: 44620, qty: 48.2, amt: 74.71, full: true, notes: "Shell"},
+      {id: uid(), date: d(13), veh: "My car", odo: 45130, qty: 41.5, amt: 66.40, full: true, notes: "Costco"},
+      {id: uid(), date: d(3), veh: "My car", odo: 45580, qty: 37.9, amt: 59.12, full: true, notes: "Esso"}],
+    service: [{id: uid(), date: d(80), veh: "My car", odo: 43900, type: "Oil change", amt: 89.99, shop: "Quick Lube", notes: "Synthetic", nextDate: d(-100), nextOdo: 51900}],
+    rem: [{id: uid(), what: "Insurance", veh: "My car", date: d(-20), notes: "Policy renewal"}, {id: uid(), what: "Registration / plates", veh: "My car", date: d(-200), notes: ""}],
     odo: {}, active: null};
 }
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !S.trips) S = example();
+S.fuel = S.fuel || []; S.service = S.service || []; S.rem = S.rem || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-let tab = "log", edit = null, year = new Date().getFullYear(), costEdit = null;
+let tab = "log", edit = null, year = new Date().getFullYear(), costEdit = null, carTab = "fuel";
 const U = () => S.country === "US" ? "mi" : "km";
 const tripDist = t => (t.o1 != null && t.o2 != null && t.o1 !== "" && t.o2 !== "") ? Math.max(0, t.o2 - t.o1) : (+t.dist || 0) * (t.round ? 2 : 1);
 const yTrips = y => S.trips.filter(t => t.date.startsWith(String(y)));
+const isBiz = t => t.type !== "P";
+const yBiz = y => yTrips(y).filter(isBiz);
+const FU = () => S.country === "US" ? "gal" : "L";
+const daysTo = s => Math.round((new Date(s + "T00:00") - new Date(today() + "T00:00")) / 864e5);
+function curOdo(v) { return Math.max(0, ...S.trips.filter(t => t.veh === v && t.o2 !== "" && t.o2 != null).map(t => +t.o2), ...S.fuel.filter(f => f.veh === v).map(f => +f.odo || 0), ...S.service.filter(x => x.veh === v).map(x => +x.odo || 0)); }
+function fuelStats(list) { // consumption between full tanks, per vehicle
+  let dist = 0, used = 0; const per = {};
+  S.vehicles.concat([...new Set(list.map(f => f.veh))]).forEach(v => { const fs = S.fuel.filter(f => f.veh === v && +f.odo > 0).sort((a, b) => a.odo - b.odo); let prev = null;
+    fs.forEach(f => { if (!f.full) return; if (prev != null && list.includes(f)) { const d = f.odo - prev; const u = fs.filter(x => x.odo > prev && x.odo <= f.odo).reduce((s, x) => s + +x.qty, 0); if (d > 0 && u > 0) { dist += d; used += u; per[f.id] = cons(d, u); } } prev = f.odo; }); });
+  return {dist, used, avg: dist > 0 && used > 0 ? cons(dist, used) : null, per};
+}
+const cons = (d, u) => S.country === "US" ? d / u : u / d * 100;
+const consU = () => S.country === "US" ? "MPG" : "L/100 km";
+function svcStatus(x) {
+  if (!x.nextDate && !x.nextOdo) return null;
+  if (S.service.some(y => y.veh === x.veh && y.type === x.type && y.date > x.date)) return null;
+  const left = x.nextOdo ? x.nextOdo - curOdo(x.veh) : null, dl = x.nextDate ? daysTo(x.nextDate) : null;
+  if ((dl != null && dl < 0) || (left != null && left <= 0)) return ["bad", "Overdue"];
+  if ((dl != null && dl <= WARN_DAYS) || (left != null && left <= WARN_DIST)) return ["soon", "Due soon"];
+  return ["ok", "OK"];
+}
+function remStatus(r) { const dl = daysTo(r.date); return dl < 0 ? ["bad", "Expired"] : dl <= WARN_DAYS ? ["soon", dl + " days left"] : ["ok", dl + " days left"]; }
+function alerts() { const a = [];
+  S.service.forEach(x => { const st = svcStatus(x); if (st && st[0] !== "ok") a.push([st[0], `${x.type} (${x.veh}): ${st[1].toLowerCase()}`, "service"]); });
+  S.rem.forEach(r => { const st = remStatus(r); if (st[0] !== "ok") a.push([st[0], `${r.what}${r.veh ? " (" + r.veh + ")" : ""}: ${st[0] === "bad" ? "expired" : "renew soon, " + st[1]}`, "rem"]); });
+  return a; }
+const alertBox = () => { const a = alerts(); if (!a.length) return ""; const bad = a.some(x => x[0] === "bad");
+  return `<div class="alert ${bad ? "bad" : ""}" onclick="carTab='${a[0][2]}';go('car')"><b>Needs attention</b><br>${a.map(x => "• " + esc(x[1])).join("<br>")}</div>`; };
 function usRate(date) { const r = [...S.rates.US].sort((a, b) => a.from.localeCompare(b.from)).filter(x => x.from <= date).pop(); return r ? +r.rate : 0; }
 function caRate(y) { return S.rates.CA.find(r => +r.year === +y); }
 
@@ -105,15 +147,16 @@ const ICONS = {
  trips: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h1M5 12h1M5 17h1M10 7h9M10 12h9M10 17h9"/></svg>',
  costs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
  sum: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3zM5 11h14"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>',
  set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'};
 function go(t) { tab = t; edit = null; costEdit = null; render(); window.scrollTo(0, 0); }
 function render() {
   const A = document.getElementById("app");
   if (!S.country) { document.getElementById("hsub").textContent = "Welcome"; A.innerHTML = vWelcome(); document.getElementById("nav").innerHTML = ""; return; }
-  const yd = yTrips(new Date().getFullYear()).reduce((s, t) => s + tripDist(t), 0);
+  const yd = yBiz(new Date().getFullYear()).reduce((s, t) => s + tripDist(t), 0);
   document.getElementById("hsub").textContent = `${S.country === "US" ? "USA · miles" : "Canada · km"} · ${num(yd)} ${U()} for business this year`;
-  A.innerHTML = tab === "log" ? vLog() : tab === "trips" ? (edit ? vEdit() : vTrips()) : tab === "costs" ? vCosts() : tab === "sum" ? vSum() : vSet();
-  document.getElementById("nav").innerHTML = [["log","Log"],["trips","Trips"],["costs","Costs"],["sum","Summary"],["set","Settings"]].map(([k, t]) =>
+  A.innerHTML = tab === "log" ? vLog() : tab === "trips" ? (edit ? vEdit() : vTrips()) : tab === "costs" ? vCosts() : tab === "car" ? vCar() : tab === "sum" ? vSum() : vSet();
+  document.getElementById("nav").innerHTML = [["log","Log"],["trips","Trips"],["car","Car"],["costs","Costs"],["sum","Summary"],["set","Settings"]].map(([k, t]) =>
     `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')">${ICONS[k]}<span>${t}</span></button>`).join("");
 }
 function vWelcome() {
@@ -130,19 +173,21 @@ function lastOdo(veh) { const t = S.trips.filter(x => x.veh === veh && x.o2 != n
 function lastTo() { const t = [...S.trips].sort((a, b) => b.date.localeCompare(a.date))[0]; return t ? t.to : ""; }
 
 function vLog() {
-  let h = exBanner() + purpList + placeList();
+  let h = exBanner() + alertBox() + purpList + placeList();
   if (S.active) {
     const a = S.active;
     h += `<div class="card live"><h2>Trip in progress</h2><div class="muted">Started ${dLabel(a.date)} at ${a.time} · odometer ${num(a.o1)} ${U()}</div>
     <div class="muted">${esc(a.from)} → ${esc(a.to || "…")} · ${esc(a.purpose)}</div>
     <label>Odometer now (end of trip)</label><input id="ao2" type="number" inputmode="decimal" placeholder="e.g. ${Math.round(a.o1 + 25)}">
     <label>Going to</label><input id="ato" list="places" value="${esc(a.to || "")}">
+    <div class="grid2"><div><label>Tolls ($)</label><input id="atl" type="number" inputmode="decimal"></div><div><label>Parking ($)</label><input id="apk" type="number" inputmode="decimal"></div></div>
     <button class="btn go" onclick="finishTrip()">Finish trip</button><button class="btn sec" style="background:transparent;color:#fff;border-color:#fff" onclick="cancelTrip()">Cancel this trip</button></div>`;
   } else {
     h += `<div class="card"><h2>Start a trip with your odometer</h2><p class="muted" style="margin-top:0">Type the odometer when you leave, and again when you arrive. The app works out the distance.</p>
     ${vehSel("sv", S.vehicles[0])}
     <div class="grid2"><div><label>Odometer now</label><input id="so1" type="number" inputmode="decimal" value="${lastOdo(S.vehicles[0])}"></div><div><label>Purpose</label><input id="spu" list="purp" value="Client visit"></div></div>
     <div class="grid2"><div><label>From</label><input id="sfr" list="places" value="${esc(lastTo())}"></div><div><label>To</label><input id="sto" list="places"></div></div>
+    <label>Business or personal</label><div class="seg" id="styp" data-v="B"><button type="button" class="${"B" === "B" ? "on" : ""}" onclick="segPick(this,'B')">Business</button><button type="button" class="${"B" === "P" ? "on" : ""}" onclick="segPick(this,'P')">Personal</button></div>
     <button class="btn go" onclick="startTrip()">Start trip</button></div>`;
   }
   if (S.favs.length) h += `<div class="card"><h2>One-tap trips</h2><p class="muted" style="margin-top:0">Tap to log this trip for today.</p><div class="chips">${S.favs.map((f, i) =>
@@ -152,26 +197,32 @@ function vLog() {
   ${vehSel("qv", S.vehicles[0])}
   <div class="grid2"><div><label>From</label><input id="qf" list="places" value="${esc(lastTo())}"></div><div><label>To</label><input id="qt" list="places"></div></div>
   <label>Purpose</label><input id="qp" list="purp" value="Client visit"><label>Client / notes (optional)</label><input id="qn">
+  <label>Business or personal</label><div class="seg" id="qty" data-v="B"><button type="button" class="${"B" === "B" ? "on" : ""}" onclick="segPick(this,'B')">Business</button><button type="button" class="${"B" === "P" ? "on" : ""}" onclick="segPick(this,'P')">Personal</button></div>
+  <div class="grid2"><div><label>Tolls ($)</label><input id="qtl" type="number" inputmode="decimal"></div><div><label>Parking ($)</label><input id="qpk" type="number" inputmode="decimal"></div></div>
   <label class="sw"><input type="checkbox" id="qr"> Round trip (counts the distance twice)</label><label class="sw"><input type="checkbox" id="qs"> Save as a one-tap trip</label>
   <button class="btn" onclick="quickAdd()">Save trip</button></div>`;
   const rec = [...S.trips].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
   if (rec.length) h += `<div class="card"><h2>Recent trips</h2>${rec.map(tripRow).join("")}<button class="btn sec" onclick="go('trips')">All trips</button></div>`;
   return h + `<div class="foot">Saved only on this phone. Works without internet.</div>`;
 }
-const tripRow = t => `<div class="trip" onclick="tab='trips';edit='${t.id}';render()"><div><b>${esc(t.to)}</b><span class="muted">${dLabel(t.date)} · ${esc(t.purpose)}${t.notes ? " · " + esc(t.notes) : ""}</span></div><div class="n">${num(tripDist(t))} ${U()}</div></div>`;
+const tripRow = t => `<div class="trip" onclick="tab='trips';edit='${t.id}';render()"><div><b>${esc(t.to)}${isBiz(t) ? "" : '<span class="tagp">PERSONAL</span>'}</b><span class="muted">${dLabel(t.date)} · ${esc(t.purpose)}${t.notes ? " · " + esc(t.notes) : ""}${(+t.toll || 0) + (+t.park || 0) ? " · tolls/parking " + money((+t.toll || 0) + (+t.park || 0)) : ""}</span></div><div class="n">${num(tripDist(t))} ${U()}</div></div>`;
+function segPick(b, v) { const g = b.parentNode; g.dataset.v = v; g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }
+const segV = id => { const e = document.getElementById(id); return e ? e.dataset.v : "B"; };
+const purp = (id, typ) => { const v = val(id); return typ === "P" && (!v || v === "Client visit") ? "Personal" : (v || "Business"); };
+const amt = id => { const x = parseFloat(val(id)); return x > 0 ? x : undefined; };
 const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ""; };
 function startTrip() { const o1 = parseFloat(val("so1")); if (isNaN(o1)) { alert("Type the odometer reading first."); return; }
-  const n = new Date(); S.active = {date: today(), time: n.toTimeString().slice(0, 5), o1, veh: val("sv") || S.vehicles[0], from: val("sfr"), to: val("sto"), purpose: val("spu") || "Business"};
+  const n = new Date(); S.active = {date: today(), time: n.toTimeString().slice(0, 5), o1, veh: val("sv") || S.vehicles[0], from: val("sfr"), to: val("sto"), purpose: purp("spu", segV("styp")), type: segV("styp")};
   save(); render(); }
 function finishTrip() { const a = S.active, o2 = parseFloat(val("ao2")); if (isNaN(o2) || o2 < a.o1) { alert(`The end odometer must be a number bigger than ${a.o1}.`); return; }
-  const t = {id: uid(), date: a.date, veh: a.veh, from: a.from, to: val("ato") || a.to || "—", purpose: a.purpose, notes: "", o1: a.o1, o2};
+  const t = {id: uid(), date: a.date, veh: a.veh, from: a.from, to: val("ato") || a.to || "—", purpose: a.purpose, notes: "", o1: a.o1, o2, type: a.type || "B", toll: amt("atl"), park: amt("apk")};
   S.trips.push(t); S.active = null; save(); render(); toast(`Trip saved: ${num(tripDist(t))} ${U()}`, () => { S.trips = S.trips.filter(x => x.id !== t.id); save(); render(); }); }
 function cancelTrip() { if (confirm("Cancel this trip without saving it?")) { S.active = null; save(); render(); } }
 function quickAdd() { const dist = parseFloat(val("qx")); if (!(dist > 0)) { alert("Type the distance."); return; } if (!val("qt")) { alert("Where did you go? Fill in ‘To’."); return; }
-  const t = {id: uid(), date: val("qd") || today(), veh: val("qv") || S.vehicles[0], from: val("qf"), to: val("qt"), purpose: val("qp") || "Business", notes: val("qn"), dist, round: document.getElementById("qr").checked};
-  S.trips.push(t); if (document.getElementById("qs").checked) S.favs.push({from: t.from, to: t.to, dist, round: t.round, purpose: t.purpose});
+  const t = {id: uid(), date: val("qd") || today(), veh: val("qv") || S.vehicles[0], from: val("qf"), to: val("qt"), purpose: purp("qp", segV("qty")), notes: val("qn"), dist, round: document.getElementById("qr").checked, type: segV("qty"), toll: amt("qtl"), park: amt("qpk")};
+  S.trips.push(t); if (document.getElementById("qs").checked) S.favs.push({from: t.from, to: t.to, dist, round: t.round, purpose: t.purpose, type: t.type});
   save(); render(); toast(`Trip saved: ${num(tripDist(t))} ${U()}`, () => { S.trips = S.trips.filter(x => x.id !== t.id); save(); render(); }); }
-function logFav(i) { const f = S.favs[i]; const t = {id: uid(), date: today(), veh: S.vehicles[0], from: f.from, to: f.to, purpose: f.purpose, notes: "", dist: f.dist, round: f.round};
+function logFav(i) { const f = S.favs[i]; const t = {id: uid(), date: today(), veh: S.vehicles[0], from: f.from, to: f.to, purpose: f.purpose, notes: "", dist: f.dist, round: f.round, type: f.type || "B"};
   S.trips.push(t); save(); render(); toast(`Logged ${f.to} · ${num(tripDist(t))} ${U()}`, () => { S.trips = S.trips.filter(x => x.id !== t.id); save(); render(); }); }
 
 function vTrips() {
@@ -180,8 +231,8 @@ function vTrips() {
   const ts = yTrips(year).sort((a, b) => b.date.localeCompare(a.date));
   if (!ts.length) return h + `<div class="card muted">No trips in ${year} yet.</div>`;
   const byM = {}; ts.forEach(t => (byM[t.date.slice(5, 7)] = byM[t.date.slice(5, 7)] || []).push(t));
-  Object.keys(byM).sort().reverse().forEach(m => { const tot = byM[m].reduce((s, t) => s + tripDist(t), 0);
-    h += `<div class="card"><div class="mh"><span>${MON[+m - 1]} ${year}</span><span>${num(tot)} ${U()} · ${byM[m].length} trips</span></div>${byM[m].map(tripRow).join("")}</div>`; });
+  Object.keys(byM).sort().reverse().forEach(m => { const tot = byM[m].filter(isBiz).reduce((s, t) => s + tripDist(t), 0);
+    h += `<div class="card"><div class="mh"><span>${MON[+m - 1]} ${year}</span><span>${num(tot)} ${U()} business · ${byM[m].length} trips</span></div>${byM[m].map(tripRow).join("")}</div>`; });
   return h;
 }
 function vEdit() {
@@ -191,13 +242,15 @@ function vEdit() {
   <label>Date</label><input id="ed" type="date" value="${t.date}">${vehSel("ev", t.veh)}
   <div class="grid2"><div><label>From</label><input id="ef" list="places" value="${esc(t.from)}"></div><div><label>To</label><input id="et" list="places" value="${esc(t.to)}"></div></div>
   <label>Purpose</label><input id="ep" list="purp" value="${esc(t.purpose)}"><label>Client / notes</label><input id="en" value="${esc(t.notes)}">
+  <label>Business or personal</label><div class="seg" id="etyp" data-v="${t.type || 'B'}"><button type="button" class="${(t.type || "B") === "B" ? "on" : ""}" onclick="segPick(this,'B')">Business</button><button type="button" class="${t.type === "P" ? "on" : ""}" onclick="segPick(this,'P')">Personal</button></div>
+  <div class="grid2"><div><label>Tolls ($)</label><input id="etl" type="number" inputmode="decimal" value="${t.toll ?? ""}"></div><div><label>Parking ($)</label><input id="epk" type="number" inputmode="decimal" value="${t.park ?? ""}"></div></div>
   ${odo ? `<div class="grid2"><div><label>Odometer start</label><input id="e1" type="number" inputmode="decimal" value="${t.o1}"></div><div><label>Odometer end</label><input id="e2" type="number" inputmode="decimal" value="${t.o2}"></div></div>`
         : `<label>Distance (${U()}, one way)</label><input id="ex" type="number" inputmode="decimal" value="${t.dist}"><label class="sw"><input type="checkbox" id="er" ${t.round ? "checked" : ""}> Round trip</label>`}
   <button class="btn" onclick="saveEdit()">Save changes</button>
   <div class="btns"><button class="btn sec" onclick="favFrom()">★ Make one-tap</button><button class="btn del" onclick="delTrip()">Delete</button></div></div>`;
 }
 function saveEdit() { const t = S.trips.find(x => x.id === edit);
-  Object.assign(t, {date: val("ed"), veh: val("ev") || t.veh, from: val("ef"), to: val("et"), purpose: val("ep"), notes: val("en")});
+  Object.assign(t, {date: val("ed"), veh: val("ev") || t.veh, from: val("ef"), to: val("et"), purpose: val("ep"), notes: val("en"), type: segV("etyp"), toll: amt("etl"), park: amt("epk")});
   if (document.getElementById("e1")) { const a = parseFloat(val("e1")), b = parseFloat(val("e2")); if (isNaN(a) || isNaN(b) || b < a) { alert("Check the odometer numbers."); return; } t.o1 = a; t.o2 = b; }
   else { t.dist = parseFloat(val("ex")) || 0; t.round = document.getElementById("er").checked; }
   save(); edit = null; render(); toast("Trip updated"); }
@@ -209,24 +262,69 @@ function vCosts() {
   const cs = S.costs.filter(c => c.date.startsWith(String(year))).sort((a, b) => b.date.localeCompare(a.date));
   let h = `<div class="card"><h2>Add a vehicle cost</h2><div class="grid2"><div><label>Date</label><input id="cd" type="date" value="${today()}"></div><div><label>Amount ($)</label><input id="ca" type="number" inputmode="decimal"></div></div>
   <label>Type</label><select id="cc">${CATS.map(c => `<option>${c}</option>`).join("")}</select>${vehSel("cv", S.vehicles[0])}<label>Notes (optional)</label><input id="cn">
-  <button class="btn" onclick="addCost()">Save cost</button><p class="muted">Keep your receipts. This list helps you add up your costs at tax time.</p></div>`;
+  <button class="btn" onclick="addCost()">Save cost</button><p class="muted">Keep your receipts. Fuel and service go in the Car tab, and tolls and parking on each trip. They are added to your totals automatically, so don't enter them twice.</p></div>`;
   h += `<div class="card"><h2>${year} costs</h2>${cs.length ? cs.map(c => `<div class="trip"><div><b>${esc(c.cat)}</b><span class="muted">${dLabel(c.date)}${c.notes ? " · " + esc(c.notes) : ""}</span></div><div style="display:flex;gap:10px;align-items:center"><span class="n">${money(+c.amt)}</span><button class="btn del sm" onclick="delCost('${c.id}')">×</button></div></div>`).join("") : '<p class="muted">No costs yet.</p>'}</div>`;
   return h;
 }
+function vCar() {
+  const tabs = [["fuel", "Fuel"], ["service", "Service"], ["rem", "Reminders"]];
+  let h = alertBox() + `<div class="card"><div class="seg">${tabs.map(([k, t]) => `<button class="${carTab === k ? "on" : ""}" onclick="carTab='${k}';render()">${t}</button>`).join("")}</div></div>`;
+  const vs = id => vehSel(id, S.vehicles[0]);
+  if (carTab === "fuel") {
+    const fs = S.fuel.filter(f => f.date.startsWith(String(year))).sort((a, b) => b.date.localeCompare(a.date)), st = fuelStats(fs);
+    h += `<div class="card"><h2>Add a fill-up</h2><div class="grid2"><div><label>Date</label><input id="fd" type="date" value="${today()}"></div><div><label>Odometer</label><input id="fo" type="number" inputmode="decimal" value="${curOdo(S.vehicles[0]) || ""}"></div></div>
+    <div class="grid2"><div><label>Fuel (${FU() === "L" ? "litres" : "gallons"})</label><input id="fq" type="number" inputmode="decimal"></div><div><label>Total paid ($)</label><input id="fa" type="number" inputmode="decimal"></div></div>${vs("fv")}
+    <label>Station / notes (optional)</label><input id="fn"><label class="sw"><input type="checkbox" id="ff" checked> Full tank (needed to work out fuel use)</label>
+    <button class="btn" onclick="addFuel()">Save fill-up</button></div>`;
+    h += `<div class="card"><h2>${year} fuel</h2><div class="grid2"><div><div class="lab">Average fuel use</div><div class="big">${st.avg != null ? num(st.avg) : "—"}</div><div class="muted">${st.avg != null ? consU() : "needs 2 full tanks"}</div></div>
+    <div><div class="lab">Fuel paid</div><div class="big">${money(fs.reduce((s, f) => s + +f.amt, 0))}</div><div class="muted">${num(fs.reduce((s, f) => s + +f.qty, 0))} ${FU()} · ${fs.length} fill-ups</div></div></div></div>`;
+    h += `<div class="card"><h2>Fill-ups</h2>${fs.length ? fs.map(f => `<div class="trip"><div><b>${num(+f.qty)} ${FU()} · ${money(+f.amt)}</b><span class="muted">${dLabel(f.date)} · odo ${num(+f.odo)}${f.notes ? " · " + esc(f.notes) : ""}${st.per[f.id] ? " · " + num(st.per[f.id]) + " " + consU() : ""}${f.full ? "" : " · not full"}</span></div><button class="btn del sm" onclick="delItem('fuel','${f.id}')">×</button></div>`).join("") : '<p class="muted">No fill-ups yet.</p>'}</div>`;
+  } else if (carTab === "service") {
+    h += `<div class="card"><h2>Add a service</h2><div class="grid2"><div><label>Date</label><input id="vd" type="date" value="${today()}"></div><div><label>Odometer</label><input id="vo" type="number" inputmode="decimal" value="${curOdo(S.vehicles[0]) || ""}"></div></div>
+    <label>Service</label><select id="vt">${SERVICES.map(x => `<option>${x}</option>`).join("")}</select>${vs("vv")}
+    <div class="grid2"><div><label>Cost ($)</label><input id="va" type="number" inputmode="decimal"></div><div><label>Shop (optional)</label><input id="vs"></div></div><label>Notes (optional)</label><input id="vn">
+    <p class="muted" style="margin-bottom:0"><b>Next one due</b> (fill in one or both to get a reminder)</p>
+    <div class="grid2"><div><label>Date</label><input id="vnd" type="date"></div><div><label>Odometer</label><input id="vno" type="number" inputmode="decimal"></div></div>
+    <button class="btn" onclick="addService()">Save service</button></div>`;
+    const ss = [...S.service].sort((a, b) => b.date.localeCompare(a.date));
+    h += `<div class="card"><h2>Service history</h2>${ss.length ? ss.map(x => { const st = svcStatus(x);
+      return `<div class="trip"><div><b>${esc(x.type)}${st ? ` <span class="st ${st[0]}">${st[1]}</span>` : ""}</b><span class="muted">${dLabel(x.date)} ${x.date.slice(0, 4)} · ${esc(x.veh)} · odo ${num(+x.odo || 0)}${x.amt ? " · " + money(+x.amt) : ""}${x.shop ? " · " + esc(x.shop) : ""}${x.nextDate || x.nextOdo ? "<br>Next: " + [x.nextDate ? dLabel(x.nextDate) + " " + x.nextDate.slice(0, 4) : "", x.nextOdo ? "at " + num(+x.nextOdo) + " " + U() : ""].filter(Boolean).join(" or ") : ""}</span></div><button class="btn del sm" onclick="delItem('service','${x.id}')">×</button></div>`; }).join("") : '<p class="muted">No service yet.</p>'}</div>`;
+  } else {
+    h += `<div class="card"><h2>Add a reminder</h2><label>What</label><select id="rw">${REMS.map(x => `<option>${x}</option>`).join("")}</select>
+    <div class="grid2"><div><label>Expiry / due date</label><input id="rd" type="date"></div><div><label>Notes (optional)</label><input id="rn"></div></div>${vs("rv")}
+    <button class="btn" onclick="addRem()">Save reminder</button><p class="muted">You see a warning here and on the Log tab ${WARN_DAYS} days before. The app can't send phone notifications, so open it now and then.</p></div>`;
+    const rs = [...S.rem].sort((a, b) => a.date.localeCompare(b.date));
+    h += `<div class="card"><h2>Reminders</h2>${rs.length ? rs.map(r => { const st = remStatus(r);
+      return `<div class="trip"><div><b>${esc(r.what)} <span class="st ${st[0]}">${st[1]}</span></b><span class="muted">${dLabel(r.date)} ${r.date.slice(0, 4)}${r.veh ? " · " + esc(r.veh) : ""}${r.notes ? " · " + esc(r.notes) : ""}</span></div><button class="btn del sm" onclick="delItem('rem','${r.id}')">×</button></div>`; }).join("") : '<p class="muted">No reminders yet.</p>'}</div>`;
+  }
+  return h;
+}
+function addFuel() { const q = parseFloat(val("fq")), a = parseFloat(val("fa")), o = parseFloat(val("fo")); if (!(q > 0) || !(a > 0)) { alert("Type the fuel amount and the total paid."); return; }
+  S.fuel.push({id: uid(), date: val("fd") || today(), veh: val("fv") || S.vehicles[0], odo: isNaN(o) ? "" : o, qty: q, amt: a, full: document.getElementById("ff").checked, notes: val("fn")}); save(); render(); toast("Fill-up saved"); }
+function addService() { const o = parseFloat(val("vo")), no = parseFloat(val("vno"));
+  S.service.push({id: uid(), date: val("vd") || today(), veh: val("vv") || S.vehicles[0], odo: isNaN(o) ? "" : o, type: val("vt"), amt: parseFloat(val("va")) || 0, shop: val("vs"), notes: val("vn"), nextDate: val("vnd"), nextOdo: isNaN(no) ? "" : no}); save(); render(); toast("Service saved"); }
+function addRem() { if (!val("rd")) { alert("Type the expiry date."); return; } S.rem.push({id: uid(), what: val("rw"), veh: val("rv") || (S.vehicles.length === 1 ? S.vehicles[0] : ""), date: val("rd"), notes: val("rn")}); save(); render(); toast("Reminder saved"); }
+function delItem(k, id) { const x = S[k].find(y => y.id === id); S[k] = S[k].filter(y => y.id !== id); save(); render(); toast("Deleted", () => { S[k].push(x); save(); render(); }); }
 function addCost() { const a = parseFloat(val("ca")); if (!(a > 0)) { alert("Type the amount."); return; }
   S.costs.push({id: uid(), date: val("cd") || today(), veh: val("cv") || S.vehicles[0], cat: val("cc"), amt: a, notes: val("cn")}); save(); render(); toast("Cost saved"); }
 function delCost(id) { const c = S.costs.find(x => x.id === id); S.costs = S.costs.filter(x => x.id !== id); save(); render(); toast("Cost deleted", () => { S.costs.push(c); save(); render(); }); }
 
 function summary(y) {
-  const ts = yTrips(y), biz = ts.reduce((s, t) => s + tripDist(t), 0);
+  const ts = yBiz(y), biz = ts.reduce((s, t) => s + tripDist(t), 0), pers = yTrips(y).filter(t => !isBiz(t)), persD = pers.reduce((s, t) => s + tripDist(t), 0);
   const veh = S.vehicles.map(v => { const o = (S.odo[y] || {})[v] || {}; const tot = (o.s !== undefined && o.e !== undefined && o.e !== "" && o.s !== "" && +o.e > +o.s) ? o.e - o.s : null;
     const b = ts.filter(t => t.veh === v).reduce((s, t) => s + tripDist(t), 0); return {v, s: o.s ?? "", e: o.e ?? "", tot, b, pct: tot ? Math.min(1, b / tot) : null}; });
-  const cs = S.costs.filter(c => c.date.startsWith(String(y)));
-  const byCat = {}; cs.forEach(c => { byCat[c.cat] = byCat[c.cat] || {}; byCat[c.cat][c.veh] = (byCat[c.cat][c.veh] || 0) + +c.amt; });
+  const inY = x => x.date.startsWith(String(y));
+  const cs = S.costs.filter(inY).map(c => ({veh: c.veh, cat: c.cat, amt: +c.amt}))
+    .concat(S.fuel.filter(inY).map(f => ({veh: f.veh, cat: "Gas / fuel / charging", amt: +f.amt})))
+    .concat(S.service.filter(inY).filter(x => +x.amt).map(x => ({veh: x.veh, cat: "Maintenance & repairs", amt: +x.amt})))
+    .concat(ts.filter(t => +t.toll).map(t => ({veh: t.veh, cat: "Tolls (business)", amt: +t.toll})))
+    .concat(ts.filter(t => +t.park).map(t => ({veh: t.veh, cat: "Parking (business)", amt: +t.park})));
+  const byCat = {}; cs.forEach(c => { byCat[c.cat] = byCat[c.cat] || {}; byCat[c.cat][c.veh] = (byCat[c.cat][c.veh] || 0) + c.amt; });
+  const tollPark = ts.reduce((s, t) => s + (+t.toll || 0) + (+t.park || 0), 0), fst = fuelStats(S.fuel.filter(inY));
   let usDed = 0; const usParts = {}; if (S.country === "US") ts.forEach(t => { const r = usRate(t.date); usDed += tripDist(t) * r; usParts[r] = (usParts[r] || 0) + tripDist(t); });
   const ca = caRate(y), caAllow = ca ? Math.min(biz, 5000) * ca.first + Math.max(biz - 5000, 0) * ca.after : null;
   const months = Array(12).fill(0); ts.forEach(t => months[+t.date.slice(5, 7) - 1] += tripDist(t));
-  return {ts, biz, veh, byCat, cs, usDed, usParts, ca, caAllow, months};
+  return {ts, biz, pers, persD, veh, byCat, cs, usDed, usParts, ca, caAllow, months, tollPark, fst};
 }
 function vSum() {
   const ys = [...new Set(S.trips.map(t => +t.date.slice(0, 4)).concat([year]))].sort((a, b) => b - a), R = summary(year), u = U();
@@ -234,7 +332,7 @@ function vSum() {
   h += `<div class="card"><div class="grid2"><div><div class="lab">Business ${u}</div><div class="big">${num(R.biz)}</div><div class="muted">${R.ts.length} trips</div></div>`;
   if (S.country === "US") h += `<div><div class="lab">Standard mileage estimate</div><div class="big">${money(R.usDed)}</div><div class="muted">${Object.entries(R.usParts).map(([r, m]) => `${num(m)} mi × ${(+r * 100).toFixed(1)}¢`).join(" + ") || "—"}</div></div></div>`;
   else h += `<div><div class="lab">Business-use %</div><div class="big">${R.veh[0].pct != null ? Math.round(R.veh[0].pct * 1000) / 10 + "%" : "—"}</div><div class="muted">${R.veh[0].pct != null ? "of " + num(R.veh[0].tot) + " km driven" : "add odometer readings below"}</div></div></div>`;
-  h += `</div>`;
+  h += `<div class="row" style="margin-top:8px"><span>Personal trips (not counted)</span><span class="n">${num(R.persD)} ${u} · ${R.pers.length}</span></div><div class="row"><span>Tolls & parking on business trips</span><span class="n">${money(R.tollPark)}</span></div><div class="row"><span>Average fuel use</span><span class="n">${R.fst.avg != null ? num(R.fst.avg) + " " + consU() : "—"}</span></div></div>`;
   const mx = Math.max(1, ...R.months);
   h += `<div class="card"><h2>By month</h2><svg viewBox="0 0 360 120" style="width:100%;height:130px">${R.months.map((m, i) => `<rect x="${i * 30 + 4}" y="${100 - m / mx * 90}" width="22" height="${m / mx * 90}" rx="4" fill="#2563A8"/><text x="${i * 30 + 15}" y="115" font-size="9" text-anchor="middle" fill="#5f6b7a">${MON[i][0]}</text>`).join("")}</svg></div>`;
   h += `<div class="card"><h2>Odometer for ${year}</h2><p class="muted" style="margin-top:0">Write down your odometer at the start and end of the year. ${S.country === "US" ? "It shows your total miles." : "The CRA asks for these readings in your logbook, and they give your business-use %."}</p>
@@ -246,11 +344,11 @@ function vSum() {
       Object.entries(R.byCat[c]).forEach(([v, a]) => { p += a; const vv = R.veh.find(z => z.v === v); b += FULL.includes(c) ? a : (vv && vv.pct != null ? a * vv.pct : NaN); });
       tot += p; bp += b; return `<tr><td>${esc(c)}</td><td>${money(p)}</td><td>${isNaN(b) ? "—" : money(b)}</td></tr>`; }).join("")}
       <tr><th>Total</th><th>${money(tot)}</th><th>${isNaN(bp) ? "—" : money(bp)}</th></tr></table>
-      <p class="muted">Business part = paid × business-use %. Parking and tolls for business trips are shown in full. ${S.country === "US" ? "If you use the standard mileage rate, you generally don't also deduct gas, insurance or repairs. Parking and tolls can be added." : ""}</p></div>`; }
+      <p class="muted">Business part = paid × business-use %. Parking and tolls for business trips are shown in full. Includes your fill-ups, service, and the tolls and parking on your trips. ${S.country === "US" ? "If you use the standard mileage rate, you generally don't also deduct gas, insurance or repairs. Parking and tolls can be added." : ""}</p></div>`; }
   if (S.country !== "US" && R.ca) h += `<div class="card"><h2>CRA per-km rate (for reference)</h2><div class="row"><span>${num(Math.min(R.biz, 5000))} km × ${(R.ca.first * 100).toFixed(0)}¢ + ${num(Math.max(R.biz - 5000, 0))} km × ${(R.ca.after * 100).toFixed(0)}¢</span><span class="n">${money(R.caAllow)}</span></div>
     <p class="muted">This is the CRA's reasonable per-km allowance an employer can pay. Self-employed people usually claim their actual vehicle costs × business-use % instead.</p></div>`;
-  h += `<div class="card"><h2>Export</h2><button class="btn" onclick="exportCSV('trips')">Trips → spreadsheet (CSV)</button><button class="btn sec" onclick="exportCSV('costs')">Costs → spreadsheet (CSV)</button><button class="btn sec" onclick="printReport()">Year report (print or save as PDF)</button>
-   <p class="muted">The CSV columns match the Trip Log and Costs tabs of the spreadsheet, so you can paste them straight in.</p></div>`;
+  h += `<div class="card"><h2>Export</h2><button class="btn" onclick="exportCSV('trips')">Trips → spreadsheet (CSV)</button><button class="btn sec" onclick="exportCSV('fuel')">Fuel → spreadsheet (CSV)</button><button class="btn sec" onclick="exportCSV('service')">Service → spreadsheet (CSV)</button><button class="btn sec" onclick="exportCSV('costs')">Costs → spreadsheet (CSV)</button><button class="btn sec" onclick="exportCSV('rem')">Reminders → spreadsheet (CSV)</button><button class="btn sec" onclick="printReport()">Year report (print or save as PDF)</button>
+   <p class="muted">Each CSV matches a tab of the spreadsheet (Trip Log, Fuel Log, Service Log, Costs, Reminders), so you can paste them straight in.</p></div>`;
   return h + `<div class="foot">Estimates only — not tax advice. Check canada.ca / irs.gov or a tax professional.</div>`;
 }
 function setOdo(i, k, v) { const veh = S.vehicles[+i]; S.odo[year] = S.odo[year] || {}; S.odo[year][veh] = S.odo[year][veh] || {}; S.odo[year][veh][k] = v === "" ? "" : +v; save(); render(); }
@@ -258,18 +356,23 @@ const csvq = s => { s = String(s ?? ""); return /[",\n]/.test(s) ? '"' + s.repla
 function download(name, text, type) { const b = new Blob([text], {type}); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click(); }
 function exportCSV(kind) {
   let rows;
-  if (kind === "trips") { rows = [["Date","Vehicle","From","To","Purpose","Client / notes","Odometer start","Odometer end","Distance (no odometer)","Round trip?"]];
-    [...S.trips].sort((a, b) => a.date.localeCompare(b.date)).forEach(t => { const odo = t.o1 != null && t.o1 !== "";
-      rows.push([t.date, t.veh, t.from, t.to, t.purpose, t.notes, odo ? t.o1 : "", odo ? t.o2 : "", odo ? "" : t.dist, !odo && t.round ? "Yes" : ""]); }); }
+  const by = a => [...a].sort((x, y) => x.date.localeCompare(y.date));
+  if (kind === "trips") { rows = [["Date","Vehicle","Business or personal","From","To","Purpose","Client / notes","Odometer start","Odometer end","Distance (no odometer)","Round trip?","Tolls ($)","Parking ($)"]];
+    by(S.trips).forEach(t => { const odo = t.o1 != null && t.o1 !== "";
+      rows.push([t.date, t.veh, isBiz(t) ? "Business" : "Personal", t.from, t.to, t.purpose, t.notes, odo ? t.o1 : "", odo ? t.o2 : "", odo ? "" : t.dist, !odo && t.round ? "Yes" : "", t.toll ?? "", t.park ?? ""]); }); }
+  else if (kind === "fuel") { rows = [["Date","Vehicle","Odometer","Litres / gallons","Total paid ($)","Full tank?","Station / notes"]]; by(S.fuel).forEach(f => rows.push([f.date, f.veh, f.odo, f.qty, f.amt, f.full ? "Yes" : "No", f.notes])); }
+  else if (kind === "service") { rows = [["Date","Vehicle","Odometer","Service","Cost ($)","Shop","Notes","Next due (date)","Next due (odometer)"]]; by(S.service).forEach(x => rows.push([x.date, x.veh, x.odo, x.type, x.amt, x.shop, x.notes, x.nextDate, x.nextOdo])); }
+  else if (kind === "rem") { rows = [["Item","Vehicle","Expiry / due date","Notes"]]; by(S.rem).forEach(r => rows.push([r.what, r.veh, r.date, r.notes])); }
   else { rows = [["Date","Vehicle","Type","Amount","Notes"]]; [...S.costs].sort((a, b) => a.date.localeCompare(b.date)).forEach(c => rows.push([c.date, c.veh, c.cat, c.amt, c.notes])); }
   download(`mileage-${kind}-${today()}.csv`, rows.map(r => r.map(csvq).join(",")).join("\n"), "text/csv");
 }
 function printReport() {
   const R = summary(year), u = U();
-  document.getElementById("report").innerHTML = `<h2>Mileage log ${year}</h2><p>${S.country === "US" ? "Miles" : "Kilometres"} · business trips · ${R.ts.length} trips · total business ${num(R.biz)} ${u}</p>
+  document.getElementById("report").innerHTML = `<h2>Mileage log ${year}</h2><p>${S.country === "US" ? "Miles" : "Kilometres"} · business trips · ${R.ts.length} trips · total business ${num(R.biz)} ${u} · tolls & parking ${money(R.tollPark)} · personal trips not listed (${num(R.persD)} ${u})</p>
+  <p>Vehicle costs ${money(R.cs.reduce((s, c) => s + c.amt, 0))} (fuel, service and other costs)${R.fst.avg != null ? " · average fuel use " + num(R.fst.avg) + " " + consU() : ""}</p>
   ${R.veh.map(x => `<p>${esc(x.v)}: odometer Jan 1 ${x.s || "—"} · Dec 31 ${x.e || "—"} · total ${x.tot != null ? num(x.tot) : "—"} ${u} · business ${num(x.b)} ${u}${x.pct != null ? " (" + Math.round(x.pct * 1000) / 10 + "%)" : ""}</p>`).join("")}
-  <table><tr><th>Date</th><th>Vehicle</th><th>From</th><th>To</th><th>Purpose</th><th>Notes</th><th>Odo start</th><th>Odo end</th><th>${u}</th></tr>
-  ${R.ts.sort((a, b) => a.date.localeCompare(b.date)).map(t => `<tr><td>${t.date}</td><td>${esc(t.veh)}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td>${esc(t.purpose)}</td><td>${esc(t.notes)}</td><td>${t.o1 ?? ""}</td><td>${t.o2 ?? ""}</td><td>${num(tripDist(t))}</td></tr>`).join("")}</table>`;
+  <table><tr><th>Date</th><th>Vehicle</th><th>From</th><th>To</th><th>Purpose</th><th>Notes</th><th>Odo start</th><th>Odo end</th><th>Tolls + parking</th><th>${u}</th></tr>
+  ${R.ts.sort((a, b) => a.date.localeCompare(b.date)).map(t => `<tr><td>${t.date}</td><td>${esc(t.veh)}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td>${esc(t.purpose)}</td><td>${esc(t.notes)}</td><td>${t.o1 ?? ""}</td><td>${t.o2 ?? ""}</td><td>${(+t.toll || 0) + (+t.park || 0) ? money((+t.toll || 0) + (+t.park || 0)) : ""}</td><td>${num(tripDist(t))}</td></tr>`).join("")}</table>`;
   window.print();
 }
 
@@ -287,16 +390,16 @@ function vSet() {
   h += `<div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Your trips are saved only on this phone. Save a backup file now and then (for example, monthly), or to move to a new phone.</p>
     <button class="btn sec" onclick="download('mileage-backup-'+today()+'.json',JSON.stringify(S),'application/json')">Save a backup file</button><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></div>`;
   h += `<div class="card"><h2>Add to your home screen</h2><p style="margin:0;line-height:1.5"><b>iPhone:</b> in Safari tap Share (it may be inside the ≡ or ••• menu) → View More → Add to Home Screen.<br><b>Android:</b> in Chrome tap ⋮ → Install app or Add to Home screen.</p></div>`;
-  if (S.example) h += `<button class="btn del" onclick="clearEx()">Delete the example trips and costs</button>`;
+  if (S.example) h += `<button class="btn del" onclick="clearEx()">Delete all the examples</button>`;
   h += `<button class="btn del" onclick="resetAll()">Delete everything and start over</button>`;
   return h + `<div class="foot">Mileage Log by ResetRoutines · A record-keeping tool, not tax advice.</div>`;
 }
-function renVeh(i, v) { v = v.trim(); if (!v) return; const old = S.vehicles[i]; S.vehicles[i] = v; S.trips.forEach(t => { if (t.veh === old) t.veh = v; }); S.costs.forEach(c => { if (c.veh === old) c.veh = v; });
+function renVeh(i, v) { v = v.trim(); if (!v) return; const old = S.vehicles[i]; S.vehicles[i] = v; [S.trips, S.costs, S.fuel, S.service, S.rem].forEach(a => a.forEach(t => { if (t.veh === old) t.veh = v; }));
   Object.values(S.odo).forEach(o => { if (o[old]) { o[v] = o[old]; delete o[old]; } }); save(); render(); }
 function delVeh(i) { if (!confirm("Remove this vehicle? Its trips stay in your log.")) return; S.vehicles.splice(i, 1); save(); render(); }
-function clearEx() { if (!confirm("Delete the example trips, costs and one-tap trips?")) return; S.trips = []; S.costs = []; S.favs = []; S.odo = {}; S.example = false; save(); go("log"); }
-function restore(f) { if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.trips) throw 0; S = d; save(); toast("Backup restored"); go("log"); } catch (e) { alert("That file is not a Mileage Log backup."); } }; r.readAsText(f); }
-function resetAll() { if (!confirm("Delete all trips, costs and settings on this phone?")) return; S = example(); S.example = false; S.trips = []; S.costs = []; S.favs = []; save(); go("log"); }
+function clearEx() { if (!confirm("Delete the example trips, costs, fill-ups, service and reminders?")) return; S.trips = []; S.costs = []; S.favs = []; S.fuel = []; S.service = []; S.rem = []; S.odo = {}; S.example = false; save(); go("log"); }
+function restore(f) { if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.trips) throw 0; S = d; S.fuel = S.fuel || []; S.service = S.service || []; S.rem = S.rem || []; save(); toast("Backup restored"); go("log"); } catch (e) { alert("That file is not a Mileage Log backup."); } }; r.readAsText(f); }
+function resetAll() { if (!confirm("Delete all trips, costs and settings on this phone?")) return; S = example(); S.example = false; S.trips = []; S.costs = []; S.favs = []; S.fuel = []; S.service = []; S.rem = []; save(); go("log"); }
 
 render();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
