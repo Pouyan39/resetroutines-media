@@ -160,7 +160,12 @@ const T = {
   themeHelp: ['مهمان‌ها اول پاکت یا دری را می‌بینند که با یک لمس باز می‌شود و بعد کارت دعوتتان پیدا می‌شود.', 'Guests first see an envelope or doors that open with a tap, then your invitation appears.'],
   th_velvet: ['مخمل و انار', 'Velvet & pomegranate'], th_termeh: ['ترمه و مروارید', 'Termeh & pearl'], th_mirror: ['ارسی و آینه‌کاری', 'Stained glass & mirror hall'], th_pearl: ['ساتن و مروارید', 'Satin & pearls'], th_blush: ['گل‌های کاغذی', 'Paper flowers'],
   tapOpen: ['برای باز کردن دعوت‌نامه بزنید', 'Tap to open your invitation'], forX: ['برای {n}', 'For {n}'],
-  linkBad: ['این لینک معتبر نیست یا عوض شده است.', 'This link is not valid or has been changed.'], off: ['این بخش فعلاً فعال نیست.', 'This page is not active right now.']
+  linkBad: ['این لینک معتبر نیست یا عوض شده است.', 'This link is not valid or has been changed.'], off: ['این بخش فعلاً فعال نیست.', 'This page is not active right now.'],
+  expT: ['پلنر بسته شد', 'This planner has closed'],
+  expMsg: ['این پلنر ۶ ماه آنلاین بود و حالا خاموش شده است. اگر فایل پشتیبان پلنرتان را می‌خواهید، در Etsy به فروشگاه ResetRoutines پیام بدهید و این کد را بنویسید:', 'This planner was online for 6 months and has now switched off. If you would like a backup file of your planner, message ResetRoutines on Etsy with this code:'],
+  pubExp: ['این صفحه دیگر فعال نیست.', 'This page is no longer active.'],
+  endsOn: ['آنلاین تا', 'Online until'],
+  endSoon: ['پلنر شما {d} خاموش می‌شود. می‌توانید همین حالا از تنظیمات «دانلود پشتیبان» یک نسخه بگیرید یا بعداً در Etsy فایل پشتیبان را از ما بخواهید.', 'Your planner switches off on {d}. You can save a copy now (Settings → Download backup) or ask us on Etsy for a backup file later.']
 };
 let lang = LS.get('pv_lang') === 'en' ? 'en' : 'fa';
 function t(k, o) {
@@ -371,7 +376,17 @@ async function runOp(op) {
   if (op.m === 'bulk') { const r = await api('POST', '/api/bulk', { s: op.s, items: op.items }); return r.items; }
   return [];
 }
-function onApiErr(e) { if (e && e.status === 401) return signOut(true); toast(t('err')); }
+function onApiErr(e) { if (e && e.status === 401) return signOut(true); if (e && e.status === 410) return expired(e.j); toast(t('err')); }
+function expired(j) { S.exp = j || {}; closeModal(); render(); }
+function renderExpired() {
+  const c = (S.exp && S.exp.code) || (S.w && S.w.code) || '';
+  app.innerHTML = `<main class="pub"><div class="card center"><div class="ok">🌙</div><h3>${t('expT')}</h3><p>${t('expMsg')}</p>${c ? `<p><b dir="ltr">${esc(c)}</b></p>` : ''}<button class="btn sm ghost" data-a="logout">${t('logout')}</button></div></main>`;
+}
+const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
+function endBanner() {
+  const end = S.w && S.w.end; if (!end || end - Date.now() > 14 * 864e5) return '';
+  return `<section class="card" style="border:1.5px solid #c9a24a;background:#fff8ea"><p style="margin:0">${esc(t('endSoon', { d: fmtD(isoOf(end)) }))}</p></section>`;
+}
 function exec(op) {
   hold(op, 1);
   if (Q.length) { Q.push(op); qsave(); flush(); return; }
@@ -385,7 +400,7 @@ async function flush() {
   try {
     while (Q.length) {
       const op = Q[0];
-      try { ingest(await runOp(op), true); } catch (e) { if (e.net) return false; if (e.status === 401) { onApiErr(e); return false; } }
+      try { ingest(await runOp(op), true); } catch (e) { if (e.net) return false; if (e.status === 401 || e.status === 410) { onApiErr(e); return false; } }
       Q.shift(); qsave(); hold(op, -1);
     }
     softRender();
@@ -404,26 +419,27 @@ async function load() {
     cacheSoon(); render(); flush();
   } catch (e) {
     if (e.status === 401) return signOut(true);
+    if (e.status === 410) return expired(e.j);
     if (S.w) { toast(t(e.net ? 'offline' : 'err')); return; }
     app.innerHTML = `<main class="pub"><div class="card center"><p>${t(e.net ? 'net' : 'err')}</p><button class="btn" data-a="reload">${t('retry')}</button></div></main>`;
   }
 }
 let syncing = false;
 async function sync() {
-  if (!S.key || !S.loaded || syncing || document.hidden || P.kind) return;
+  if (!S.key || !S.loaded || syncing || document.hidden || P.kind || S.exp) return;
   syncing = true;
   try {
     await flush();
     const r = await api('GET', '/api/all?since=' + Math.max(0, S.srv - 5000));
     S.w = r.w || S.w; const ch = ingest(r.items); S.srv = r.now || S.srv;
     if (ch) softRender();
-  } catch (e) { if (e.status === 401) signOut(true); }
+  } catch (e) { if (e.status === 401) signOut(true); else if (e.status === 410) expired(e.j); }
   finally { syncing = false; }
 }
 let cT = 0;
 function cacheSoon() { clearTimeout(cT); cT = setTimeout(() => { if (S.key && S.w) LS.set('pv_c', JSON.stringify({ k: S.key.slice(0, 8), w: S.w, it: S.it })); }, 800); }
 function signOut(bad) {
-  S.key = ''; S.w = null; S.it = {}; S.loaded = false; S.pend = {}; Q = [];
+  S.exp = null; S.key = ''; S.w = null; S.it = {}; S.loaded = false; S.pend = {}; Q = [];
   ['pv_key', 'pv_c', 'pv_q'].forEach(k => LS.del(k));
   closeModal(); V.w = bad ? 'key' : null; render(); if (bad) toast(t('badKey'));
 }
@@ -556,6 +572,7 @@ function render() {
   S.dirty = 0;
   if (P.kind) { if (P.render) P.render(); return; }
   if (!S.key || V.w === 'show') return renderWelcome();
+  if (S.exp) return renderExpired();
   if (!S.w) { app.innerHTML = '<div class="boot"></div>'; return; }
   const vk = viewKey(); const fs = FAB[vk];
   app.innerHTML = topBar() + (SUBS[V.tab] ? subsBar() : '') + `<main class="wrap">${(VIEWS[vk] || vHome)()}</main>` + (fs ? `<button class="fab" data-a="add" data-s="${fs}" aria-label="${esc(t('add'))}">+</button>` : '') + tabBar();
@@ -569,7 +586,7 @@ function vHome() {
   const ch = items('check'), dn = ch.filter(x => x.done).length;
   const gs = items('guest'), g = gst(gs);
   const plan = sum(items('budget'), x => x.act || x.est || 0);
-  let h = `<section class="heart"><div class="hn">${namesH(st)}</div><div class="hc">${n !== null ? `<b>${n === 0 ? '♥' : N(Math.abs(n))}</b><span>${t(n > 0 ? 'daysLeft' : n === 0 ? 'isToday' : 'daysPast')}</span><small>${esc(fmtD(st.date, 1))}${st.time ? ' · ' + T5(st.time) : ''}</small>` : `<span>${t('noDate')}</span><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('setDate')}</button>`}</div></section>`;
+  let h = endBanner() + `<section class="heart"><div class="hn">${namesH(st)}</div><div class="hc">${n !== null ? `<b>${n === 0 ? '♥' : N(Math.abs(n))}</b><span>${t(n > 0 ? 'daysLeft' : n === 0 ? 'isToday' : 'daysPast')}</span><small>${esc(fmtD(st.date, 1))}${st.time ? ' · ' + T5(st.time) : ''}</small>` : `<span>${t('noDate')}</span><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('setDate')}</button>`}</div></section>`;
   h += `<div class="stats">${stat(N(dn) + ' / ' + N(ch.length), t('s_check'))}${stat(N(g.yp) + ' / ' + N(g.inv), t('comingOfInvited'))}${stat(st.budget ? t('pct', { n: N(Math.round(plan / st.budget * 100)) }) : M(plan), t(st.budget ? 'budgetUsed' : 'planned'))}</div>`;
   const nx = ch.filter(x => !x.done).map(x => [x, dueOf(x) || '9999-12-31']).sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)).slice(0, 5).map(a => a[0]);
   h += `<div class="grp">${t('nextUp')}</div><div class="card">${nx.length ? nx.map(chRow).join('') : `<div class="list-empty">${t('allDone')}</div>`}<div class="btns"><button class="btn sm ghost" data-a="go" data-t="tasks" data-s="check">${t('seeAll')}</button></div></div>`;
@@ -745,7 +762,7 @@ function vSettings() {
   let h = `<div class="card"><div class="sw"><h3 style="margin:0">${t('wInfo')}</h3><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('edit')}</button></div>`;
   h += SETF.filter(f => st[f.k] != null && st[f.k] !== '').map(f => `<div class="row"><div class="rm"><small>${esc(t(f.l))}</small><b>${esc(showVal(f, st[f.k]))}</b></div></div>`).join('') + '</div>';
   h += `<div class="card"><h3>${t('keyTitle')}</h3><p class="tiny">${t('keyNote')}</p><div class="keybox">${esc(fmtKey(S.key))}</div><div class="btns"><button class="btn sm ghost" data-a="copy" data-v="${esc(fmtKey(S.key))}">${ic('copy')} ${t('copyKey')}</button><button class="btn sm ghost" data-a="other">${t('otherPhone')}</button></div></div>`;
-  h += `<div class="card"><h3>${t('more')}</h3><div class="row"><div class="rm"><small>${t('wcode')}</small><b dir="ltr">${esc(S.w ? S.w.code : '')}</b></div></div><div class="btns"><button class="btn sm ghost" data-a="backup">${ic('down')} ${t('backup')}</button><button class="btn sm ghost red" data-a="logout">${t('logout')}</button></div></div>`;
+  h += `<div class="card"><h3>${t('more')}</h3><div class="row"><div class="rm"><small>${t('wcode')}</small><b dir="ltr">${esc(S.w ? S.w.code : '')}</b></div></div>${S.w && S.w.end ? `<div class="row"><div class="rm"><small>${t('endsOn')}</small><b>${esc(fmtD(isoOf(S.w.end)))}</b></div></div>` : ''}<div class="btns"><button class="btn sm ghost" data-a="backup">${ic('down')} ${t('backup')}</button><button class="btn sm ghost red" data-a="logout">${t('logout')}</button></div></div>`;
   return h;
 }
 const VIEWS = { home: vHome, settings: vSettings, check: vCheck, appt: vAppt, sofreh: vSofreh, list: vGuests, tables: vTables, door: vDoor, budget: vBudget, vendor: vVendor, shop: vShop, gift: vGift, prog: vProg, help: vHelp, mis: vMis };
@@ -802,7 +819,7 @@ function pubShell(st, body, ttl) {
   app.innerHTML = `<header class="top"><div class="brand"><div class="names">${ttl ? esc(ttl) : namesH(st || {})}</div>${sub ? `<small>${esc(sub)}</small>` : ''}</div>${langBtn()}</header><main class="pub">${body}</main>`;
 }
 function pubErr(e) {
-  const k = e && e.status === 404 ? 'linkBad' : e && e.status === 403 ? 'off' : e && e.net ? 'net' : 'err';
+  const k = e && e.status === 404 ? 'linkBad' : e && e.status === 403 ? 'off' : e && e.status === 410 ? 'pubExp' : e && e.net ? 'net' : 'err';
   P.render = () => pubShell((e && e.j && e.j.set) || {}, `<div class="card center"><div class="ok">🌙</div><p>${t(k)}</p>${k === 'net' || k === 'err' ? `<button class="btn" data-a="reload">${t('retry')}</button>` : ''}</div>`);
   P.render();
 }
