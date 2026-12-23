@@ -617,7 +617,7 @@ function vGuests() {
   h += `<p class="tiny" style="margin:10px 0 0">${esc(t('finalCount', { a: N(g.yp), b: N(g.yp + g.mp) }))}</p>`;
   if (st.cost && g.nrp) h += `<p class="tiny red" style="margin:4px 0 0">${esc(t('emptySeat', { n: N(g.nrp), m: M(g.nrp * st.cost) }))}</p>`;
   h += '</div>';
-  h += `<div class="tools"><input id="gq" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}" autocomplete="off"><button class="btn sm ghost" data-a="imp">${ic('up')} ${t('import')}</button><button class="btn sm ghost" data-a="csv">${ic('down')} ${t('export')}</button><button class="btn sm ghost" data-a="theme">${ic('send')} ${t('themeT')}</button></div>`;
+  h += `<div class="tools"><input id="gq" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}" autocomplete="off"><button class="btn sm ghost" data-a="imp">${ic('up')} ${t('import')}</button><button class="btn sm ghost" data-a="csv">${ic('down')} ${t('export')}</button></div>`;
   h += `<nav class="subs in">${GF.map(([k, l]) => { const c = k === 'all' ? gs.length : gs.filter(GFF[k]).length; return `<button class="${V.f === k ? 'on' : ''}" data-a="gf" data-v="${k}">${t(l)} ${N(c)}</button>`; }).join('')}</nav>`;
   return h + `<div id="glist">${guestList()}</div>`;
 }
@@ -744,8 +744,6 @@ function vSettings() {
   const st = set();
   let h = `<div class="card"><div class="sw"><h3 style="margin:0">${t('wInfo')}</h3><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('edit')}</button></div>`;
   h += SETF.filter(f => st[f.k] != null && st[f.k] !== '').map(f => `<div class="row"><div class="rm"><small>${esc(t(f.l))}</small><b>${esc(showVal(f, st[f.k]))}</b></div></div>`).join('') + '</div>';
-  const th = themeOf(st);
-  h += `<div class="card"><div class="sw"><div><h3 style="margin:0">${t('themeT')}</h3><div class="tiny">${t('th_' + th)}</div></div><button class="btn sm" data-a="theme">${t('changeTheme')}</button></div><div class="thp"><img src="/img/t-${th}-in.webp" alt=""><img src="/img/t-${th}-cv.webp" alt=""></div></div>`;
   h += `<div class="card"><h3>${t('keyTitle')}</h3><p class="tiny">${t('keyNote')}</p><div class="keybox">${esc(fmtKey(S.key))}</div><div class="btns"><button class="btn sm ghost" data-a="copy" data-v="${esc(fmtKey(S.key))}">${ic('copy')} ${t('copyKey')}</button><button class="btn sm ghost" data-a="other">${t('otherPhone')}</button></div></div>`;
   h += `<div class="card"><h3>${t('more')}</h3><div class="row"><div class="rm"><small>${t('wcode')}</small><b dir="ltr">${esc(S.w ? S.w.code : '')}</b></div></div><div class="btns"><button class="btn sm ghost" data-a="backup">${ic('down')} ${t('backup')}</button><button class="btn sm ghost red" data-a="logout">${t('logout')}</button></div></div>`;
   return h;
@@ -829,7 +827,7 @@ function cover(st, th, gname) {
   return `<section class="cover" style="aspect-ratio:${C.r};--s:${C.s}"><img src="/img/t-${th}-cv.webp" alt=""><div class="cvt" style="top:${b[0]}%;right:${b[1]}%;bottom:${b[2]}%;left:${b[3]}%"><div class="k">${t('youInvited')}</div><div class="nm">${namesH(st)}</div>${gname ? `<div class="g">${esc(t('dearX', { n: gname }))}</div>` : ''}${isISO(st.date) ? `<div class="d">${esc(fmtD(st.date, 1))}</div><div class="d2">${esc(fmtD2(st.date))}</div>` : ''}${st.time ? `<div class="d">${esc(t('atTime', { t: T5(st.time) }))}</div>` : ''}</div></section>`;
 }
 function rGuest() {
-  const st = P.d.set || {}, g = P.d.g, n = isISO(st.date) ? diffDays(st.date) : null, th = themeOf(st), C = TH[th];
+  const st = P.d.set || {}, g = P.d.g, n = isISO(st.date) ? diffDays(st.date) : null, th = 'velvet';
   const txt = (lang === 'en' ? st.msgEn : st.msg) || t('defInv');
   let h = cover(st, th, g.name) + `<section class="card center"><p class="mute" style="white-space:pre-line;margin-top:0">${esc(txt)}</p>${n > 0 ? `<div class="big">${N(n)}</div><div class="tiny">${t('daysLeft')}</div>` : ''}`;
   if (st.venue || st.addr) h += `<p><b>${esc(st.venue || '')}</b>${st.addr ? `<br><span class="mute">${esc(st.addr)}</span>` : ''}</p>`;
@@ -845,12 +843,6 @@ function rGuest() {
   if (st.door && g.rsvp === 'y') h += `<section class="card center"><h3>${t('entryQR')}</h3><p class="tiny">${t('entryHelp')}</p><div class="qr">${qrSvg(location.origin + '/c/' + P.tok)}</div></section>`;
   if (st.mis && P.d.mis && P.d.mis.length) h += missionsCard(P.d.mis, g.md || [], 'gmis', st.album);
   pubShell(st, h);
-  if (!P.open && !$('#intro')) {
-    const d = document.createElement('div');
-    d.className = 'intro a-' + C.a + (C.dk ? ' dk' : ''); d.id = 'intro'; d.dataset.a = 'envopen';
-    d.innerHTML = `<img src="/img/t-${th}-in.webp" alt=""><div class="itx"><div class="itn">${esc(t('forX', { n: g.name }))}</div><button class="btn" data-a="envopen">${t('tapOpen')}</button></div>`;
-    document.body.appendChild(d); document.body.style.overflow = 'hidden';
-  }
 }
 async function helperPage() { P.render = rHelper; try { P.d = await api('GET', '/api/h/' + P.tok, null, false); } catch (e) { return pubErr(e); } render(); }
 function rHelper() {
