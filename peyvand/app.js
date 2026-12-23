@@ -156,6 +156,10 @@ const T = {
   checkIn: ['ثبت ورود', 'Check in'], updCount: ['ثبت تعداد جدید', 'Update count'], undo: ['لغو ورود', 'Undo check-in'], welcomeIn: ['ورود {n} ثبت شد', '{n} checked in'],
   checkedIn: ['ورود ثبت شد', 'Checked in'], already: ['این مهمان قبلاً وارد شده است', 'Already checked in'], undone: ['ورود لغو شد', 'Check-in undone'],
   invitedN: ['دعوت برای {n} نفر', 'Invited: {n}'], saveCount: ['ثبت تعداد', 'Save count'], backList: ['برگشت به لیست ورودی', 'Back to the door list'], arrivedAt: ['رسید {t}', 'arrived {t}'],
+  themeT: ['طرح دعوت‌نامه', 'Invitation design'], themePick: ['انتخاب طرح دعوت‌نامه', 'Choose the invitation design'], changeTheme: ['تغییر طرح', 'Change design'],
+  themeHelp: ['مهمان‌ها اول پاکت یا دری را می‌بینند که با یک لمس باز می‌شود و بعد کارت دعوتتان پیدا می‌شود.', 'Guests first see an envelope or doors that open with a tap, then your invitation appears.'],
+  th_velvet: ['مخمل و انار', 'Velvet & pomegranate'], th_termeh: ['ترمه و مروارید', 'Termeh & pearl'], th_mirror: ['ارسی و آینه‌کاری', 'Stained glass & mirror hall'], th_pearl: ['ساتن و مروارید', 'Satin & pearls'], th_blush: ['گل‌های کاغذی', 'Paper flowers'],
+  tapOpen: ['برای باز کردن دعوت‌نامه بزنید', 'Tap to open your invitation'], forX: ['برای {n}', 'For {n}'],
   linkBad: ['این لینک معتبر نیست یا عوض شده است.', 'This link is not valid or has been changed.'], off: ['این بخش فعلاً فعال نیست.', 'This page is not active right now.']
 };
 let lang = LS.get('pv_lang') === 'en' ? 'en' : 'fa';
@@ -281,6 +285,15 @@ const SOF = [
 const ROOMS = [['kit', 'آشپزخانه', 'Kitchen'], ['bed', 'اتاق خواب', 'Bedroom'], ['liv', 'پذیرایی', 'Living room'], ['bath', 'حمام و سرویس', 'Bathroom'], ['wed', 'عروسی', 'Wedding'], ['oth', 'سایر', 'Other']];
 const L = r => (lang === 'en' ? r[2] : r[1]);
 const LANGS = [['fa', 'فارسی'], ['en', 'English']];
+const THEMES = [['velvet', 'th_velvet'], ['termeh', 'th_termeh'], ['mirror', 'th_mirror'], ['pearl', 'th_pearl'], ['blush', 'th_blush']];
+const TH = {
+  velvet: { a: 'up', dk: 1, r: '900/1193', b: [33, 10, 5, 10], s: 1 },
+  termeh: { a: 'up', dk: 1, r: '9/16', b: [16, 18, 14, 18], s: .92 },
+  mirror: { a: 'zoom', dk: 0, r: '9/16', b: [32, 26, 25, 26], s: .8 },
+  pearl: { a: 'up', dk: 0, r: '9/16', b: [27.5, 23, 30.5, 23], s: .82 },
+  blush: { a: 'zoom', dk: 0, r: '9/16', b: [24, 30, 22, 30], s: .74 }
+};
+const themeOf = st => (TH[st && st.theme] ? st.theme : 'velvet');
 const sofName = id => { const s = SOF.find(x => x[0] === id); return s ? L(s) : id; };
 
 /* ---------- state ---------- */
@@ -556,10 +569,7 @@ function vHome() {
   const ch = items('check'), dn = ch.filter(x => x.done).length;
   const gs = items('guest'), g = gst(gs);
   const plan = sum(items('budget'), x => x.act || x.est || 0);
-  let h = `<section class="card hero"><div class="tiny">${t('ourWedding')}</div><div class="names">${namesH(st)}</div>${orn()}`;
-  if (n !== null) h += `<div class="big">${n === 0 ? '♥' : N(Math.abs(n))}</div><div class="mute">${t(n > 0 ? 'daysLeft' : n === 0 ? 'isToday' : 'daysPast')}</div><div class="tiny">${esc(fmtD(st.date, 1))}${st.time ? ' · ' + T5(st.time) : ''}</div><div class="tiny">${esc(fmtD2(st.date))}</div>`;
-  else h += `<p class="mute">${t('noDate')}</p><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('setDate')}</button>`;
-  h += '</section>';
+  let h = `<section class="heart"><div class="hn">${namesH(st)}</div><div class="hc">${n !== null ? `<b>${n === 0 ? '♥' : N(Math.abs(n))}</b><span>${t(n > 0 ? 'daysLeft' : n === 0 ? 'isToday' : 'daysPast')}</span><small>${esc(fmtD(st.date, 1))}${st.time ? ' · ' + T5(st.time) : ''}</small>` : `<span>${t('noDate')}</span><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('setDate')}</button>`}</div></section>`;
   h += `<div class="stats">${stat(N(dn) + ' / ' + N(ch.length), t('s_check'))}${stat(N(g.yp) + ' / ' + N(g.inv), t('comingOfInvited'))}${stat(st.budget ? t('pct', { n: N(Math.round(plan / st.budget * 100)) }) : M(plan), t(st.budget ? 'budgetUsed' : 'planned'))}</div>`;
   const nx = ch.filter(x => !x.done).map(x => [x, dueOf(x) || '9999-12-31']).sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)).slice(0, 5).map(a => a[0]);
   h += `<div class="grp">${t('nextUp')}</div><div class="card">${nx.length ? nx.map(chRow).join('') : `<div class="list-empty">${t('allDone')}</div>`}<div class="btns"><button class="btn sm ghost" data-a="go" data-t="tasks" data-s="check">${t('seeAll')}</button></div></div>`;
@@ -594,7 +604,7 @@ function vAppt() {
 }
 function vSofreh() {
   const box = S.it.sofreh || {}; const n = SOF.filter(s => box[s[0]] && box[s[0]].done).length;
-  let h = `<div class="card"><h3>${t('sofTitle')}</h3><p class="tiny">${t('sofIntro')}</p><b>${N(n)} / ${N(SOF.length)}</b>${bar(n, SOF.length)}</div><div class="card">`;
+  let h = `<div class="phead"><img src="/img/sofreh.webp" alt=""></div><div class="card"><h3>${t('sofTitle')}</h3><p class="tiny">${t('sofIntro')}</p><b>${N(n)} / ${N(SOF.length)}</b>${bar(n, SOF.length)}</div><div class="card">`;
   h += SOF.map(s => { const x = Object.assign({ id: s[0] }, box[s[0]] || {}); return row('sofreh', x, 'done', L(s), [lang === 'en' ? s[4] : s[3], x.who ? t('f_who') + ': ' + x.who : '', x.note].filter(Boolean).join(' · ')); }).join('');
   return h + '</div>';
 }
@@ -607,7 +617,7 @@ function vGuests() {
   h += `<p class="tiny" style="margin:10px 0 0">${esc(t('finalCount', { a: N(g.yp), b: N(g.yp + g.mp) }))}</p>`;
   if (st.cost && g.nrp) h += `<p class="tiny red" style="margin:4px 0 0">${esc(t('emptySeat', { n: N(g.nrp), m: M(g.nrp * st.cost) }))}</p>`;
   h += '</div>';
-  h += `<div class="tools"><input id="gq" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}" autocomplete="off"><button class="btn sm ghost" data-a="imp">${ic('up')} ${t('import')}</button><button class="btn sm ghost" data-a="csv">${ic('down')} ${t('export')}</button></div>`;
+  h += `<div class="tools"><input id="gq" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}" autocomplete="off"><button class="btn sm ghost" data-a="imp">${ic('up')} ${t('import')}</button><button class="btn sm ghost" data-a="csv">${ic('down')} ${t('export')}</button><button class="btn sm ghost" data-a="theme">${ic('send')} ${t('themeT')}</button></div>`;
   h += `<nav class="subs in">${GF.map(([k, l]) => { const c = k === 'all' ? gs.length : gs.filter(GFF[k]).length; return `<button class="${V.f === k ? 'on' : ''}" data-a="gf" data-v="${k}">${t(l)} ${N(c)}</button>`; }).join('')}</nav>`;
   return h + `<div id="glist">${guestList()}</div>`;
 }
@@ -734,6 +744,8 @@ function vSettings() {
   const st = set();
   let h = `<div class="card"><div class="sw"><h3 style="margin:0">${t('wInfo')}</h3><button class="btn sm" data-a="edit" data-s="settings" data-id="main">${t('edit')}</button></div>`;
   h += SETF.filter(f => st[f.k] != null && st[f.k] !== '').map(f => `<div class="row"><div class="rm"><small>${esc(t(f.l))}</small><b>${esc(showVal(f, st[f.k]))}</b></div></div>`).join('') + '</div>';
+  const th = themeOf(st);
+  h += `<div class="card"><div class="sw"><div><h3 style="margin:0">${t('themeT')}</h3><div class="tiny">${t('th_' + th)}</div></div><button class="btn sm" data-a="theme">${t('changeTheme')}</button></div><div class="thp"><img src="/img/t-${th}-in.webp" alt=""><img src="/img/t-${th}-cv.webp" alt=""></div></div>`;
   h += `<div class="card"><h3>${t('keyTitle')}</h3><p class="tiny">${t('keyNote')}</p><div class="keybox">${esc(fmtKey(S.key))}</div><div class="btns"><button class="btn sm ghost" data-a="copy" data-v="${esc(fmtKey(S.key))}">${ic('copy')} ${t('copyKey')}</button><button class="btn sm ghost" data-a="other">${t('otherPhone')}</button></div></div>`;
   h += `<div class="card"><h3>${t('more')}</h3><div class="row"><div class="rm"><small>${t('wcode')}</small><b dir="ltr">${esc(S.w ? S.w.code : '')}</b></div></div><div class="btns"><button class="btn sm ghost" data-a="backup">${ic('down')} ${t('backup')}</button><button class="btn sm ghost red" data-a="logout">${t('logout')}</button></div></div>`;
   return h;
@@ -772,7 +784,7 @@ function renderWelcome() {
   if (w === 'new') h += `<div class="card"><h3>${t('new')}</h3>${WF.map(f => fld(f, f.k === 'cur' ? 'USD' : '')).join('')}<div class="btns"><button class="btn" data-a="create">${t('create')}</button><button class="btn ghost" data-a="w" data-v="start">${t('back')}</button></div></div>`;
   else if (w === 'key') h += `<div class="card"><h3>${t('haveKey')}</h3><label class="f"><span>${t('key')}</span><input id="kin" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"></label><div class="hint">${t('keyHint')}</div><div class="btns"><button class="btn" data-a="enterkey">${t('enter')}</button><button class="btn ghost" data-a="w" data-v="start">${t('back')}</button></div></div>`;
   else if (w === 'show') { const u = location.origin + '/#k=' + S.key; h += `<div class="card center"><div class="ok">🔑</div><h3>${t('keyTitle')}</h3><p class="mute">${t('keyNote')}</p><div class="keybox">${esc(fmtKey(S.key))}</div><div class="btns" style="justify-content:center"><button class="btn sm ghost" data-a="copy" data-v="${esc(fmtKey(S.key))}">${ic('copy')} ${t('copyKey')}</button></div><p class="tiny">${t('scanOther')}</p><div class="qr">${qrSvg(u)}</div><button class="btn full" data-a="cont">${t('cont')}</button></div>`; }
-  else h += `<div class="card hero">${orn()}<div class="names">${esc(t('app'))}</div><p class="mute">${t('welcomeTxt')}</p>${orn()}<ul class="feat">${['feat1', 'feat2', 'feat3', 'feat4'].map(k => `<li>${t(k)}</li>`).join('')}</ul><div class="choice"><button class="btn" data-a="w" data-v="new">${t('new')}</button><button class="btn ghost" data-a="w" data-v="key">${t('haveKey')}</button></div></div>`;
+  else h += `<div class="whero"><img src="/img/couple.webp" alt=""><div class="wt"><div class="names">${esc(t('app'))}</div><div class="sub">THE PERSIAN WEDDING PLANNER</div></div></div><div class="card hero"><p class="mute" style="margin-top:0">${t('welcomeTxt')}</p>${orn()}<ul class="feat">${['feat1', 'feat2', 'feat3', 'feat4'].map(k => `<li>${t(k)}</li>`).join('')}</ul><div class="choice"><button class="btn" data-a="w" data-v="new">${t('new')}</button><button class="btn ghost" data-a="w" data-v="key">${t('haveKey')}</button></div></div>`;
   app.innerHTML = h + '</main>';
 }
 function seedOf(v) {
@@ -812,11 +824,14 @@ async function guestPage() {
   P.rv = g.rsvp || null; P.rc = g.rc || g.inv || 1; P.edit = !g.rsvp; P.rm = null;
   render();
 }
+function cover(st, th, gname) {
+  const C = TH[th], b = C.b;
+  return `<section class="cover" style="aspect-ratio:${C.r};--s:${C.s}"><img src="/img/t-${th}-cv.webp" alt=""><div class="cvt" style="top:${b[0]}%;right:${b[1]}%;bottom:${b[2]}%;left:${b[3]}%"><div class="k">${t('youInvited')}</div><div class="nm">${namesH(st)}</div>${gname ? `<div class="g">${esc(t('dearX', { n: gname }))}</div>` : ''}${isISO(st.date) ? `<div class="d">${esc(fmtD(st.date, 1))}</div><div class="d2">${esc(fmtD2(st.date))}</div>` : ''}${st.time ? `<div class="d">${esc(t('atTime', { t: T5(st.time) }))}</div>` : ''}</div></section>`;
+}
 function rGuest() {
-  const st = P.d.set || {}, g = P.d.g, n = isISO(st.date) ? diffDays(st.date) : null;
+  const st = P.d.set || {}, g = P.d.g, n = isISO(st.date) ? diffDays(st.date) : null, th = themeOf(st), C = TH[th];
   const txt = (lang === 'en' ? st.msgEn : st.msg) || t('defInv');
-  let h = `<section class="card inv">${orn()}<div class="tiny">${t('youInvited')}</div><div class="names">${namesH(st)}</div>${orn()}<p><b>${esc(t('dearX', { n: g.name }))}</b></p><p class="mute" style="white-space:pre-line">${esc(txt)}</p>`;
-  if (n !== null) h += `<p><b>${esc(fmtD(st.date, 1))}</b><br><span class="tiny">${esc(fmtD2(st.date))}</span>${st.time ? `<br><b>${esc(t('atTime', { t: T5(st.time) }))}</b>` : ''}</p>${n > 0 ? `<div class="big">${N(n)}</div><div class="tiny">${t('daysLeft')}</div>` : ''}`;
+  let h = cover(st, th, g.name) + `<section class="card center"><p class="mute" style="white-space:pre-line;margin-top:0">${esc(txt)}</p>${n > 0 ? `<div class="big">${N(n)}</div><div class="tiny">${t('daysLeft')}</div>` : ''}`;
   if (st.venue || st.addr) h += `<p><b>${esc(st.venue || '')}</b>${st.addr ? `<br><span class="mute">${esc(st.addr)}</span>` : ''}</p>`;
   h += `<div class="btns" style="justify-content:center">${st.map || st.addr || st.venue ? `<a class="btn sm" href="${esc(mapUrl(st))}" target="_blank" rel="noopener">${ic('pin')} ${t('map')}</a>` : ''}${st.addr || st.venue ? `<a class="btn sm ghost" href="https://waze.com/ul?q=${enc(st.addr || st.venue)}" target="_blank" rel="noopener">Waze</a>` : ''}${n !== null ? `<button class="btn sm ghost" data-a="gics">${ic('cal')} ${t('addCal')}</button>` : ''}</div></section><section class="card">`;
   if (!P.edit && g.rsvp) {
@@ -830,6 +845,12 @@ function rGuest() {
   if (st.door && g.rsvp === 'y') h += `<section class="card center"><h3>${t('entryQR')}</h3><p class="tiny">${t('entryHelp')}</p><div class="qr">${qrSvg(location.origin + '/c/' + P.tok)}</div></section>`;
   if (st.mis && P.d.mis && P.d.mis.length) h += missionsCard(P.d.mis, g.md || [], 'gmis', st.album);
   pubShell(st, h);
+  if (!P.open && !$('#intro')) {
+    const d = document.createElement('div');
+    d.className = 'intro a-' + C.a + (C.dk ? ' dk' : ''); d.id = 'intro'; d.dataset.a = 'envopen';
+    d.innerHTML = `<img src="/img/t-${th}-in.webp" alt=""><div class="itx"><div class="itn">${esc(t('forX', { n: g.name }))}</div><button class="btn" data-a="envopen">${t('tapOpen')}</button></div>`;
+    document.body.appendChild(d); document.body.style.overflow = 'hidden';
+  }
 }
 async function helperPage() { P.render = rHelper; try { P.d = await api('GET', '/api/h/' + P.tok, null, false); } catch (e) { return pubErr(e); } render(); }
 function rHelper() {
@@ -1046,6 +1067,10 @@ A.csave = async el => { busy(el, 1); try { P.d = await api('POST', '/api/d/' + P
 A.cundo = async el => { if (!sure(el)) return; try { P.d = await api('POST', '/api/d/' + P.dt, { gt: P.tok, undo: 1 }, false); P.undone = true; render(); } catch (e) { toast(t('net')); } };
 A.mstart = el => { const n = (($('#mpn') || {}).value || '').trim(); if (!n) return toast(t('nameFirst')); misPost({ name: n }, el); };
 A.mck = el => { if (!P.pt) { toast(t('nameFirst')); const i = $('#mpn'); if (i) i.focus(); return; } const id = el.dataset.id; misPost({ mis: id, done: P.md.indexOf(id) < 0 }, null); };
+
+A.envopen = () => { P.open = true; document.body.style.overflow = ''; const el = $('#intro'); if (el) { el.classList.add('go'); setTimeout(() => el.remove(), 950); } };
+A.theme = () => openModal(`<h3 class="h">${t('themePick')}</h3><p class="tiny">${t('themeHelp')}</p><div class="thg">${THEMES.map(([k, l]) => `<button class="tho${themeOf(set()) === k ? ' on' : ''}" data-a="thset" data-k="${k}"><span><img src="/img/t-${k}-in.webp" alt="" loading="lazy"><img src="/img/t-${k}-cv.webp" alt="" loading="lazy"></span><b>${t(l)}</b></button>`).join('')}</div><div class="btns"><button class="btn ghost" data-a="close">${t('close')}</button></div>`);
+A.thset = el => { save('settings', 'main', { theme: el.dataset.k }); closeModal(); toast(t('saved')); };
 
 /* ---------- events + start ---------- */
 document.addEventListener('click', e => {
