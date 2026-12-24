@@ -1,6 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Create your invitation</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Vazirmatn:wght@400;700&display=swap">
@@ -34,6 +33,8 @@ button.go:disabled{opacity:.6}
 .done{background:#fff;border:2px solid var(--a);border-radius:18px;padding:18px;margin-top:16px;display:none}
 .done h2{font:800 20px Nunito;margin-bottom:6px}
 .lnk{display:flex;gap:8px;margin:8px 0}.lnk input{flex:1;font-size:14px}.lnk button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;padding:0 14px;cursor:pointer;min-height:44px}
+.send{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 14px}.sb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;border-radius:12px;background:var(--a);color:#fff;font:800 13px/1.3 Nunito,Vazirmatn;text-decoration:none;border:0;cursor:pointer}
+.priv{background:#fdecee;border:1.5px solid #e0a3ab;border-radius:14px;padding:12px;font-size:14px;color:#7a1f2b}
 .warn{font-size:13px;color:#7a5a00;background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:6px}
 details summary{cursor:pointer;font-weight:800}
 .lng-en,.lng-fa{display:none}body.en .lng-en,body.both .lng-en,body.fa .lng-fa,body.both .lng-fa{display:block}
@@ -75,9 +76,10 @@ details summary{cursor:pointer;font-weight:800}
 <button class="go" id="go" type="submit">Create my invitation · ساخت کارت</button>
 <div class="err" id="err" role="alert"></div>
 </form>
-<div class="done" id="done"><h2>Your invitation is ready! · کارت شما آماده است</h2>
-<p>Share this link with your guests · این لینک را برای مهمان‌ها بفرستید:</p><div class="lnk"><input id="share" readonly><button type="button" data-c="share">Copy</button></div>
-<p style="margin-top:12px"><b>Keep this private edit link</b> to change details later · <span class="fa">این لینک ویرایش را نگه دارید و به کسی ندهید:</span></p><div class="lnk"><input id="edit" readonly><button type="button" data-c="edit">Copy</button></div>
+<div class="done" id="done"><h2>Your invitation link · لینک کارت شما</h2>
+<p>Send <b>this</b> link to your guests · <span class="fa">فقط <b>این</b> لینک را برای مهمان‌ها بفرستید:</span></p><div class="lnk"><input id="share" readonly><button type="button" data-c="share">Copy</button></div>
+<div class="send"><a id="sSms" class="sb">💬 Text message · پیامک</a><a id="sWa" class="sb" target="_blank">WhatsApp · واتس‌اپ</a><button type="button" id="sNat" class="sb">⤴ Share · اشتراک</button></div>
+<div class="priv"><b>🔒 Private edit link — never send it to guests.</b> Anyone with it can change your card. <span class="fa">لینک ویرایش خصوصی است؛ هرگز برای مهمان‌ها نفرستید. هر کس داشته باشد می‌تواند کارت را تغییر دهد.</span><div class="lnk"><input id="edit" readonly><button type="button" data-c="edit">Copy</button></div></div>
 <div class="warn">Your invitation switches off 30 days after the event. · کارت ۳۰ روز بعد از مراسم خاموش می‌شود.</div></div>
 </div>
 <button type="button" id="pvBtn">👁 Preview · پیش‌نمایش</button>
@@ -98,9 +100,9 @@ function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']')
 const pv=$('pv');let ready=false;pv.src='/p/'+D.id;pv.onload=()=>{ready=true;send()};
 let tmr;function send(){document.body.className=lang();if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>pv.contentWindow.postMessage({inv:{design:D,data:data()},open:false},location.origin),150)}
 $('f').addEventListener('input',send);$('f').addEventListener('change',send);
-if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);send()}else $('err').textContent=j.error||'Not found'})}
+if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);send();show(ED.id,ED.key,true)}else $('err').textContent=j.error||'Not found'})}
 else{const pre=new URLSearchParams(location.search).get('code');if(pre)$('code').value=pre}
-function show(id,key){$('share').value=location.origin+'/i/'+id;$('edit').value=location.origin+'/e/'+id+'?k='+key;$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth'})}
+function show(id,key,quiet){const s=location.origin+'/i/'+id;$('share').value=s;$('edit').value=location.origin+'/e/'+id+'?k='+key;$('sSms').href='sms:?&body='+encodeURIComponent(s);$('sWa').href='https://wa.me/?text='+encodeURIComponent(s);$('sNat').onclick=async()=>{try{await navigator.share({url:s})}catch(x){}};if(!navigator.share)$('sNat').style.display='none';const d=$('done');d.style.display='block';if(quiet){d.remove();$('f').before(d)}else d.scrollIntoView({behavior:'smooth'})}
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.c);try{await navigator.clipboard.writeText(i.value);b.textContent='✓'}catch(e){i.select()}});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';const v=data();const n=v.lang=='fa'?v.fa.name1:v.en.name1;if(!n){$('err').textContent='Please enter at least one name. · لطفاً دست‌کم یک اسم بنویسید.';return}
  if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
