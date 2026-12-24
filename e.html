@@ -10,7 +10,8 @@
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{font:16px/1.5 Nunito,Vazirmatn,sans-serif;color:var(--ink);background:var(--bg)}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{order:-1;position:static!important}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{display:none;position:fixed!important;inset:0;top:0!important;z-index:50;background:#1c1420ee;padding:16px 16px 70px;overflow:auto}.pv.show{display:block}.pv .phone{max-width:340px}.pv .pvl{color:#fff}#pvBtn{display:flex}}
+#pvBtn{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--a);color:#fff;font:800 16px Nunito,Vazirmatn;padding:14px 22px;box-shadow:0 8px 24px #0004;cursor:pointer}
 h1{font:800 28px/1.2 Nunito;margin:4px 0 4px}.lead{color:#6b5a70;margin-bottom:18px}
 .fa{font-family:Vazirmatn;direction:rtl}
 fieldset{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;margin-bottom:16px}
@@ -79,7 +80,8 @@ details summary{cursor:pointer;font-weight:800}
 <p style="margin-top:12px"><b>Keep this private edit link</b> to change details later · <span class="fa">این لینک ویرایش را نگه دارید و به کسی ندهید:</span></p><div class="lnk"><input id="edit" readonly><button type="button" data-c="edit">Copy</button></div>
 <div class="warn">Your invitation switches off 30 days after the event. · کارت ۳۰ روز بعد از مراسم خاموش می‌شود.</div></div>
 </div>
-<div class="pv"><div class="phone"><iframe id="pv" title="Preview"></iframe></div><div class="pvl">Live preview · پیش‌نمایش</div></div>
+<button type="button" id="pvBtn">👁 Preview · پیش‌نمایش</button>
+<div class="pv" id="pvBox"><div class="phone"><iframe id="pv" title="Preview"></iframe></div><div class="pvl">Live preview · پیش‌نمایش</div></div>
 </div>
 <script>
 {
@@ -104,5 +106,6 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textConte
  if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
  $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');show(j.id||ED.id,j.key||ED.key)}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
 document.body.className=lang();
+$('pvBtn').onclick=()=>{const b=$('pvBox'),o=b.classList.toggle('show');$('pvBtn').textContent=o?'✕ Close · بستن':'👁 Preview · پیش‌نمایش';if(o)send()};
 }
 </script></body></html>
