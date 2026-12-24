@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create your invitation</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Vazirmatn:wght@400;700&display=swap">
+<!--HEAD-->
+<style>
+:root{--a:#b8336a;--ink:#2d1b33;--line:#e6dbe8;--bg:#faf6fb}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.5 Nunito,Vazirmatn,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{order:-1;position:static!important}}
+h1{font:800 28px/1.2 Nunito;margin:4px 0 4px}.lead{color:#6b5a70;margin-bottom:18px}
+.fa{font-family:Vazirmatn;direction:rtl}
+fieldset{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;margin-bottom:16px}
+legend{font-weight:800;padding:0 6px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}label small{font-weight:400;color:#7a6a80}
+input,select,textarea{width:100%;font:16px Nunito,Vazirmatn;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);border-color:transparent}
+input[dir=rtl],textarea[dir=rtl]{font-family:Vazirmatn}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:480px){.three{grid-template-columns:1fr 1fr}}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{margin:0;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:700}
+.seg input{width:auto}
+.pv{position:sticky;top:16px}
+.phone{width:100%;max-width:380px;aspect-ratio:9/17;margin:0 auto;border-radius:34px;border:10px solid #1c1420;overflow:hidden;background:#fff;box-shadow:0 20px 50px #0003}
+.phone iframe{width:100%;height:100%;border:0}
+.pvl{text-align:center;font-size:13px;color:#7a6a80;margin-top:8px}
+button.go{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--a);color:#fff;font:800 18px Nunito,Vazirmatn;cursor:pointer;margin-top:6px}
+button.go:disabled{opacity:.6}
+.err{color:#b00020;font-weight:700;margin-top:10px;white-space:pre-line}
+.done{background:#fff;border:2px solid var(--a);border-radius:18px;padding:18px;margin-top:16px;display:none}
+.done h2{font:800 20px Nunito;margin-bottom:6px}
+.lnk{display:flex;gap:8px;margin:8px 0}.lnk input{flex:1;font-size:14px}.lnk button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;padding:0 14px;cursor:pointer;min-height:44px}
+.warn{font-size:13px;color:#7a5a00;background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:6px}
+details summary{cursor:pointer;font-weight:800}
+.lng-en,.lng-fa{display:none}body.en .lng-en,body.both .lng-en,body.fa .lng-fa,body.both .lng-fa{display:block}
+</style></head><body class="en">
+<div class="wrap">
+<div>
+<h1>Create your invitation <span class="fa" style="font-size:20px">· ساخت کارت دعوت</span></h1>
+<p class="lead">Fill in your details. The preview updates as you type. <span class="fa">اطلاعات را پر کنید؛ پیش‌نمایش همزمان تغییر می‌کند.</span></p>
+<form id="f" autocomplete="off">
+<fieldset id="codeBox"><legend>Purchase code · کد خرید</legend>
+<label for="code">Code from your Etsy PDF <small>· کدی که در فایل PDF اتسی آمده</small></label><input id="code" required></fieldset>
+<fieldset><legend>Language · زبان کارت</legend>
+<div class="seg"><label><input type="radio" name="lang" value="en" checked> English</label><label><input type="radio" name="lang" value="fa"> فارسی</label><label><input type="radio" name="lang" value="both"> English + فارسی</label></div></fieldset>
+<fieldset><legend>Names · اسم‌ها</legend>
+<div class="lng-en"><div class="two"><div><label for="en_name1">Name 1</label><input id="en_name1" maxlength="40"></div><div><label for="en_name2">Name 2 <small>(optional)</small></label><input id="en_name2" maxlength="40"></div></div></div>
+<div class="lng-fa"><div class="two"><div><label for="fa_name1" class="fa">اسم اول</label><input id="fa_name1" dir="rtl" maxlength="40"></div><div><label for="fa_name2" class="fa">اسم دوم (اختیاری)</label><input id="fa_name2" dir="rtl" maxlength="40"></div></div></div>
+</fieldset>
+<fieldset><legend>Card wording · متن کارت</legend>
+<div class="lng-en"><div class="two"><div><label for="en_big">Big text <small>(e.g. 11TH)</small></label><input id="en_big" maxlength="14"></div><div><label for="en_sub">Line under it <small>(e.g. BIRTHDAY OF)</small></label><input id="en_sub" maxlength="40"></div></div>
+<label for="en_kicker">Top line</label><input id="en_kicker" maxlength="50">
+<label for="en_note">Extra note <small>(optional, e.g. dress code)</small></label><textarea id="en_note" rows="2" maxlength="240"></textarea>
+<details style="margin-top:10px"><summary>More wording</summary><div class="three"><div><label for="en_joiner">Between names</label><input id="en_joiner" maxlength="12"></div><div><label for="en_seal">Seal</label><input id="en_seal" maxlength="5"></div><div><label for="en_letter">Card peek</label><input id="en_letter" maxlength="24"></div></div><label for="en_foot">Closing line</label><input id="en_foot" maxlength="40"></details></div>
+<div class="lng-fa" style="margin-top:12px"><div class="two"><div><label for="fa_big" class="fa">متن درشت (مثلاً ۱۱)</label><input id="fa_big" dir="rtl" maxlength="14"></div><div><label for="fa_sub" class="fa">خط زیر آن (مثلاً جشن تولد)</label><input id="fa_sub" dir="rtl" maxlength="40"></div></div>
+<label for="fa_kicker" class="fa">خط بالا</label><input id="fa_kicker" dir="rtl" maxlength="50">
+<label for="fa_note" class="fa">توضیح اضافه (اختیاری)</label><textarea id="fa_note" dir="rtl" rows="2" maxlength="240"></textarea>
+<details style="margin-top:10px" class="fa"><summary>متن‌های بیشتر</summary><div class="three"><div><label for="fa_joiner">بین اسم‌ها</label><input id="fa_joiner" dir="rtl" maxlength="12"></div><div><label for="fa_seal">مهر پاکت</label><input id="fa_seal" dir="rtl" maxlength="5"></div><div><label for="fa_letter">نوشتهٔ داخل پاکت</label><input id="fa_letter" dir="rtl" maxlength="24"></div></div><label for="fa_foot">جملهٔ پایانی</label><input id="fa_foot" dir="rtl" maxlength="40"></details></div>
+</fieldset>
+<fieldset><legend>When · زمان</legend>
+<div class="three"><div><label for="date">Date · تاریخ</label><input id="date" type="date" required></div><div><label for="start">Start · شروع</label><input id="start" type="time" required></div><div><label for="end">End · پایان <small>(optional)</small></label><input id="end" type="time"></div></div>
+<label for="tz">Time zone · منطقهٔ زمانی</label><select id="tz"></select></fieldset>
+<fieldset><legend>Where · مکان</legend>
+<label for="venue">Place name · اسم مکان</label><input id="venue" maxlength="60">
+<label for="addr">Address · آدرس</label><input id="addr" maxlength="120"></fieldset>
+<fieldset id="rsvpBox"><legend>RSVP · تأیید حضور</legend>
+<div class="two"><div><label for="host">Name of who receives replies · اسم گیرنده</label><input id="host" maxlength="30"></div><div><label for="rsvpBy">Reply by · مهلت</label><input id="rsvpBy" type="date"></div></div>
+<label for="phone">WhatsApp / mobile number with country code · شماره با کد کشور</label><input id="phone" inputmode="tel" placeholder="+1 604 555 0123" maxlength="20">
+<div class="warn">Guests who open your link will see this number. · مهمان‌هایی که لینک را باز کنند این شماره را می‌بینند.</div></fieldset>
+<button class="go" id="go" type="submit">Create my invitation · ساخت کارت</button>
+<div class="err" id="err" role="alert"></div>
+</form>
+<div class="done" id="done"><h2>Your invitation is ready! · کارت شما آماده است</h2>
+<p>Share this link with your guests · این لینک را برای مهمان‌ها بفرستید:</p><div class="lnk"><input id="share" readonly><button type="button" data-c="share">Copy</button></div>
+<p style="margin-top:12px"><b>Keep this private edit link</b> to change details later · <span class="fa">این لینک ویرایش را نگه دارید و به کسی ندهید:</span></p><div class="lnk"><input id="edit" readonly><button type="button" data-c="edit">Copy</button></div>
+<div class="warn">Your invitation switches off 30 days after the event. · کارت ۳۰ روز بعد از مراسم خاموش می‌شود.</div></div>
+</div>
+<div class="pv"><div class="phone"><iframe id="pv" title="Preview"></iframe></div><div class="pvl">Live preview · پیش‌نمایش</div></div>
+</div>
+<script>
+{
+const ED=window.ED||{},$=s=>document.getElementById(s);
+const D=(ED.designs||[]).find(d=>d.id==ED.design)||(ED.designs||[])[0];
+const T=['name1','name2','big','sub','kicker','note','joiner','seal','letter','foot'];
+const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']);const my=Intl.DateTimeFormat().resolvedOptions().timeZone;
+$('tz').innerHTML=tzs.map(z=>'<option>'+z+'</option>').join('');$('tz').value=my;
+if(D.rsvp===false)$('rsvpBox').style.display='none';
+for(const l of['en','fa'])for(const k of['big','sub','kicker','joiner','seal','letter','foot'])$(l+'_'+k).placeholder=((D.def||{})[l]||{})[k]||'';
+const lang=()=>document.querySelector('[name=lang]:checked').value;
+function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
+function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz}
+const pv=$('pv');let ready=false;pv.src='/p/'+D.id;pv.onload=()=>{ready=true;send()};
+let tmr;function send(){document.body.className=lang();if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>pv.contentWindow.postMessage({inv:{design:D,data:data()},open:false},location.origin),150)}
+$('f').addEventListener('input',send);$('f').addEventListener('change',send);
+if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);send()}else $('err').textContent=j.error||'Not found'})}
+else{const pre=new URLSearchParams(location.search).get('code');if(pre)$('code').value=pre}
+function show(id,key){$('share').value=location.origin+'/i/'+id;$('edit').value=location.origin+'/e/'+id+'?k='+key;$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.c);try{await navigator.clipboard.writeText(i.value);b.textContent='✓'}catch(e){i.select()}});
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';const v=data();const n=v.lang=='fa'?v.fa.name1:v.en.name1;if(!n){$('err').textContent='Please enter at least one name. · لطفاً دست‌کم یک اسم بنویسید.';return}
+ if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
+ $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');show(j.id||ED.id,j.key||ED.key)}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
+document.body.className=lang();
+}
+</script></body></html>

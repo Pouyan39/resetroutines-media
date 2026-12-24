@@ -1,0 +1,7 @@
+[{"id":"pastel-party","occ":"birthday","name":"Pastel Party",
+"bg":"/a/pastel-party/bg.webp","og":"/a/pastel-party/og.jpg",
+"c":{"a":"#ec3f7c","b":"#17a3a6","c":"#6b3fa0","ink":"#3b1f4f","card":"#fffafd","page":"#f6d8e8","env":"#f7a9c7","envBack":"#f59bbd","envFront":"#fbb8d1","flap":"#c9a8ec","seal":"#e2336f","soft":"#ffd1e2"},
+"fonts":{"script":"Dancing Script:wght@700","head":"Fredoka:wght@600;700","body":"Nunito:wght@400;600;800"},
+"music":"party","confetti":["#ff6f9f","#17a3a6","#b48ce6","#ffd45c","#7fc8f8","#ffffff"],"rsvp":true,
+"def":{"en":{"kicker":"JOIN US AS WE CELEBRATE","big":"11TH","sub":"BIRTHDAY OF","joiner":"and","foot":"See you there!","letter":"Let's party!","seal":"11"},
+"fa":{"kicker":"به جشن تولد دعوت هستید","big":"۱۱","sub":"جشن تولد","joiner":"و","foot":"منتظرتان هستیم","letter":"بیا جشن بگیریم!","seal":"۱۱"}}}]
