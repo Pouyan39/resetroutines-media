@@ -62,6 +62,7 @@ details summary{cursor:pointer;font-weight:800}
 </fieldset>
 <fieldset><legend>When · زمان</legend>
 <div class="three"><div><label for="date">Date · تاریخ</label><input id="date" type="date" required></div><div><label for="start">Start · شروع</label><input id="start" type="time" required></div><div><label for="end">End · پایان <small>(optional)</small></label><input id="end" type="time"></div></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="shamsi" style="width:auto"> Also show the Persian (Shamsi) date · تاریخ شمسی هم نوشته شود</label>
 <label for="tz">Time zone · منطقهٔ زمانی</label><select id="tz"></select></fieldset>
 <fieldset><legend>Where · مکان</legend>
 <label for="venue">Place name · اسم مکان</label><input id="venue" maxlength="60">
@@ -90,8 +91,8 @@ $('tz').innerHTML=tzs.map(z=>'<option>'+z+'</option>').join('');$('tz').value=my
 if(D.rsvp===false)$('rsvpBox').style.display='none';
 for(const l of['en','fa'])for(const k of['big','sub','kicker','joiner','seal','letter','foot'])$(l+'_'+k).placeholder=((D.def||{})[l]||{})[k]||'';
 const lang=()=>document.querySelector('[name=lang]:checked').value;
-function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
-function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz}
+function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value,shamsi:$('shamsi').checked};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
+function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz;$('shamsi').checked=!!v.shamsi}
 const pv=$('pv');let ready=false;pv.src='/p/'+D.id;pv.onload=()=>{ready=true;send()};
 let tmr;function send(){document.body.className=lang();if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>pv.contentWindow.postMessage({inv:{design:D,data:data()},open:false},location.origin),150)}
 $('f').addEventListener('input',send);$('f').addEventListener('change',send);
