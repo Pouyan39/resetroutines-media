@@ -1,7 +1,1203 @@
-[{"id":"pastel-party","occ":"birthday","name":"Pastel Party",
-"bg":"/a/pastel-party/bg.webp","og":"/a/pastel-party/og.jpg",
-"c":{"a":"#ec3f7c","b":"#17a3a6","c":"#6b3fa0","ink":"#3b1f4f","card":"#fffafd","page":"#f6d8e8","env":"#f7a9c7","envBack":"#f59bbd","envFront":"#fbb8d1","flap":"#c9a8ec","seal":"#e2336f","soft":"#ffd1e2"},
-"fonts":{"script":"Dancing Script:wght@700","head":"Fredoka:wght@600;700","body":"Nunito:wght@400;600;800"},
-"music":"party","confetti":["#ff6f9f","#17a3a6","#b48ce6","#ffd45c","#7fc8f8","#ffffff"],"rsvp":true,
-"def":{"en":{"kicker":"JOIN US AS WE CELEBRATE","big":"11TH","sub":"BIRTHDAY OF","joiner":"and","foot":"See you there!","letter":"Let's party!","seal":"11"},
-"fa":{"kicker":"به جشن تولد دعوت هستید","big":"۱۱","sub":"جشن تولد","joiner":"و","foot":"منتظرتان هستیم","letter":"بیا جشن بگیریم!","seal":"۱۱"}}}]
+[
+{
+"id": "pastel-party",
+"occ": "birthday",
+"name": "Pastel Party",
+"bg": "/a/pastel-party/bg.webp",
+"og": "/a/pastel-party/og.jpg",
+"c": {
+"a": "#ec3f7c",
+"b": "#17a3a6",
+"c": "#6b3fa0",
+"ink": "#3b1f4f",
+"card": "#fffafd",
+"page": "#f6d8e8",
+"env": "#f7a9c7",
+"envBack": "#f59bbd",
+"envFront": "#fbb8d1",
+"flap": "#c9a8ec",
+"seal": "#e2336f",
+"soft": "#ffd1e2"
+},
+"fonts": {
+"script": "Dancing Script:wght@700",
+"head": "Fredoka:wght@600;700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "11TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "11"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۱۱",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۱۱"
+}
+},
+"group": "kids",
+"thumb": "/a/pastel-party/t.jpg"
+},
+{
+"id": "princess",
+"occ": "birthday",
+"group": "kids",
+"name": "Princess",
+"bg": "/a/princess/bg.webp",
+"og": "/a/princess/og.jpg",
+"thumb": "/a/princess/t.jpg",
+"c": {
+"a": "#d94c8a",
+"b": "#c9a227",
+"c": "#a8346e",
+"ink": "#4a1f33",
+"card": "#fffafc",
+"page": "#f8d7e3",
+"env": "#f6b8cf",
+"envBack": "#f2a3c0",
+"envFront": "#f9c9da",
+"flap": "#e8c77a",
+"seal": "#d94c8a",
+"soft": "#fbe0ea"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "space",
+"occ": "birthday",
+"group": "kids",
+"name": "Space Adventure",
+"bg": "/a/space/bg.webp",
+"og": "/a/space/og.jpg",
+"thumb": "/a/space/t.jpg",
+"c": {
+"a": "#ffcf4d",
+"b": "#9b8cff",
+"c": "#e2414b",
+"ink": "#eef0ff",
+"card": "#121a3a",
+"page": "#0e1638",
+"env": "#2a3570",
+"envBack": "#222c62",
+"envFront": "#34418a",
+"flap": "#ffcf4d",
+"seal": "#e2414b",
+"soft": "#2c3668"
+},
+"fonts": {
+"script": "Pacifico:wght@400",
+"head": "Fredoka:wght@600;700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "dino",
+"occ": "birthday",
+"group": "kids",
+"name": "Dino Roar",
+"bg": "/a/dino/bg.webp",
+"og": "/a/dino/og.jpg",
+"thumb": "/a/dino/t.jpg",
+"c": {
+"a": "#e8772e",
+"b": "#b8862f",
+"c": "#8a4b1c",
+"ink": "#4a2c14",
+"card": "#fffaf0",
+"page": "#fbeccf",
+"env": "#f3b46b",
+"envBack": "#ee9f4f",
+"envFront": "#f6c587",
+"flap": "#e9d29b",
+"seal": "#e8772e",
+"soft": "#fbe3c2"
+},
+"fonts": {
+"script": "Pacifico:wght@400",
+"head": "Fredoka:wght@600;700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "unicorn",
+"occ": "birthday",
+"group": "kids",
+"name": "Unicorn Dream",
+"bg": "/a/unicorn/bg.webp",
+"og": "/a/unicorn/og.jpg",
+"thumb": "/a/unicorn/t.jpg",
+"c": {
+"a": "#c86fc9",
+"b": "#7fb3e6",
+"c": "#8f63c9",
+"ink": "#4a3060",
+"card": "#fffbff",
+"page": "#ead9f4",
+"env": "#f2c6e6",
+"envBack": "#ecb3dc",
+"envFront": "#f6d3ec",
+"flap": "#c9b3f0",
+"seal": "#c86fc9",
+"soft": "#f3e2f8"
+},
+"fonts": {
+"script": "Pacifico:wght@400",
+"head": "Fredoka:wght@600;700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "ocean",
+"occ": "birthday",
+"group": "kids",
+"name": "Under the Sea",
+"bg": "/a/ocean/bg.webp",
+"og": "/a/ocean/og.jpg",
+"thumb": "/a/ocean/t.jpg",
+"c": {
+"a": "#2f86c7",
+"b": "#f0806b",
+"c": "#1e5f94",
+"ink": "#1f3a52",
+"card": "#fbfdff",
+"page": "#cfe9f7",
+"env": "#9fd0ef",
+"envBack": "#86c2ea",
+"envFront": "#b5dcf4",
+"flap": "#f6b3a5",
+"seal": "#f0806b",
+"soft": "#dcecf8"
+},
+"fonts": {
+"script": "Pacifico:wght@400",
+"head": "Fredoka:wght@600;700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "little-prince",
+"occ": "birthday",
+"group": "kids",
+"name": "Little Prince",
+"bg": "/a/little-prince/bg.webp",
+"og": "/a/little-prince/og.jpg",
+"thumb": "/a/little-prince/t.jpg",
+"c": {
+"a": "#3f6fb5",
+"b": "#c9a227",
+"c": "#2c528c",
+"ink": "#1f2f4a",
+"card": "#fffdf6",
+"page": "#f6efd9",
+"env": "#a8c8ea",
+"envBack": "#93b8e3",
+"envFront": "#bdd5ef",
+"flap": "#e3c97e",
+"seal": "#c9a227",
+"soft": "#e3edf8"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Nunito:wght@400;600;800"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "comic-pop",
+"occ": "birthday",
+"group": "kids",
+"name": "Comic Pop",
+"bg": "/a/comic-pop/bg.webp",
+"og": "/a/comic-pop/og.jpg",
+"thumb": "/a/comic-pop/t.jpg",
+"c": {
+"a": "#e0302a",
+"b": "#1e7fd0",
+"c": "#f2b705",
+"ink": "#1a1a1a",
+"card": "#ffffff",
+"page": "#fff6d6",
+"env": "#ffd23f",
+"envBack": "#ffc400",
+"envFront": "#ffe07a",
+"flap": "#1e7fd0",
+"seal": "#e0302a",
+"soft": "#fde7a3"
+},
+"fonts": {
+"script": "Lobster:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "soccer",
+"occ": "birthday",
+"group": "kids",
+"name": "Soccer Star",
+"bg": "/a/soccer/bg.webp",
+"og": "/a/soccer/og.jpg",
+"thumb": "/a/soccer/t.jpg",
+"c": {
+"a": "#1d3b78",
+"b": "#c9a227",
+"c": "#0f2550",
+"ink": "#13213f",
+"card": "#fbfbfd",
+"page": "#0f2550",
+"env": "#2a4a8a",
+"envBack": "#213f7a",
+"envFront": "#34569a",
+"flap": "#c9a227",
+"seal": "#c9a227",
+"soft": "#dfe5f2"
+},
+"fonts": {
+"script": "Yellowtail:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff6f9f",
+"#17a3a6",
+"#b48ce6",
+"#ffd45c",
+"#7fc8f8",
+"#ffffff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "JOIN US AS WE CELEBRATE",
+"big": "5TH",
+"sub": "BIRTHDAY OF",
+"joiner": "and",
+"foot": "See you there!",
+"letter": "Let's party!",
+"seal": "5"
+},
+"fa": {
+"kicker": "به جشن تولد دعوت هستید",
+"big": "۵",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرتان هستیم",
+"letter": "بیا جشن بگیریم!",
+"seal": "۵"
+}
+}
+},
+{
+"id": "neon",
+"occ": "birthday",
+"group": "teen",
+"name": "Neon Glow",
+"bg": "/a/neon/bg.webp",
+"og": "/a/neon/og.jpg",
+"thumb": "/a/neon/t.jpg",
+"c": {
+"a": "#ff3ea5",
+"b": "#3ec5ff",
+"c": "#b25cff",
+"ink": "#f5f0ff",
+"card": "#0d0b16",
+"page": "#07060d",
+"env": "#1f1a33",
+"envBack": "#17132a",
+"envFront": "#2a2342",
+"flap": "#ff3ea5",
+"seal": "#3ec5ff",
+"soft": "#2a2342"
+},
+"fonts": {
+"script": "Yellowtail:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "chrome",
+"occ": "birthday",
+"group": "teen",
+"name": "Chrome Y2K",
+"bg": "/a/chrome/bg.webp",
+"og": "/a/chrome/og.jpg",
+"thumb": "/a/chrome/t.jpg",
+"c": {
+"a": "#e05a9a",
+"b": "#8f96a8",
+"c": "#b0477f",
+"ink": "#3a2f38",
+"card": "#fdfbfc",
+"page": "#ece6ea",
+"env": "#f2c4da",
+"envBack": "#edb2cc",
+"envFront": "#f6d5e4",
+"flap": "#c9ccd6",
+"seal": "#e05a9a",
+"soft": "#f3e3ec"
+},
+"fonts": {
+"script": "Pacifico:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "holo",
+"occ": "birthday",
+"group": "teen",
+"name": "Holographic",
+"bg": "/a/holo/bg.webp",
+"og": "/a/holo/og.jpg",
+"thumb": "/a/holo/t.jpg",
+"c": {
+"a": "#b06ad9",
+"b": "#e58ab3",
+"c": "#7d5aa6",
+"ink": "#3d2f4a",
+"card": "#fffdff",
+"page": "#f4eef7",
+"env": "#e2cdf2",
+"envBack": "#d8bdee",
+"envFront": "#ead9f6",
+"flap": "#f3c3d9",
+"seal": "#b06ad9",
+"soft": "#efe3f7"
+},
+"fonts": {
+"script": "Yellowtail:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "disco",
+"occ": "birthday",
+"group": "teen",
+"name": "Disco Night",
+"bg": "/a/disco/bg.webp",
+"og": "/a/disco/og.jpg",
+"thumb": "/a/disco/t.jpg",
+"c": {
+"a": "#e7b9ff",
+"b": "#ff8ad8",
+"c": "#c9a0ff",
+"ink": "#f6efff",
+"card": "#2a1350",
+"page": "#3a1a6e",
+"env": "#5b2fa0",
+"envBack": "#4d268c",
+"envFront": "#6a3cb4",
+"flap": "#d9d9e8",
+"seal": "#ff8ad8",
+"soft": "#45207f"
+},
+"fonts": {
+"script": "Lobster:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "concert",
+"occ": "birthday",
+"group": "teen",
+"name": "Concert Stage",
+"bg": "/a/concert/bg.webp",
+"og": "/a/concert/og.jpg",
+"thumb": "/a/concert/t.jpg",
+"c": {
+"a": "#ff6ad5",
+"b": "#a98bff",
+"c": "#ffb3ec",
+"ink": "#f7f0ff",
+"card": "#1d0b33",
+"page": "#24103d",
+"env": "#3c1e66",
+"envBack": "#331858",
+"envFront": "#472577",
+"flap": "#ff6ad5",
+"seal": "#a98bff",
+"soft": "#331a52"
+},
+"fonts": {
+"script": "Yellowtail:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "movie",
+"occ": "birthday",
+"group": "teen",
+"name": "Movie Night",
+"bg": "/a/movie/bg.webp",
+"og": "/a/movie/og.jpg",
+"thumb": "/a/movie/t.jpg",
+"c": {
+"a": "#e8c260",
+"b": "#f2efe6",
+"c": "#c9a24a",
+"ink": "#f7efe3",
+"card": "#3b0a10",
+"page": "#4a0d15",
+"env": "#6e1520",
+"envBack": "#5e111b",
+"envFront": "#7e1b27",
+"flap": "#e8c260",
+"seal": "#e8c260",
+"soft": "#5a1019"
+},
+"fonts": {
+"script": "Lobster:wght@400",
+"head": "Abril Fatface:wght@400",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "gaming",
+"occ": "birthday",
+"group": "teen",
+"name": "Gaming Night",
+"bg": "/a/gaming/bg.webp",
+"og": "/a/gaming/og.jpg",
+"thumb": "/a/gaming/t.jpg",
+"c": {
+"a": "#c45cff",
+"b": "#3ec5ff",
+"c": "#ff4fa3",
+"ink": "#eef3ff",
+"card": "#0d0f18",
+"page": "#08090f",
+"env": "#1c2033",
+"envBack": "#151826",
+"envFront": "#262b44",
+"flap": "#c45cff",
+"seal": "#3ec5ff",
+"soft": "#20243a"
+},
+"fonts": {
+"script": "Yellowtail:wght@400",
+"head": "Unbounded:wght@600;700",
+"body": "Poppins:wght@400;600;700"
+},
+"music": "party",
+"confetti": [
+"#ff3ea5",
+"#3ec5ff",
+"#b25cff",
+"#ffffff",
+"#ffd45c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "LET'S CELEBRATE",
+"big": "16",
+"sub": "BIRTHDAY PARTY",
+"joiner": "&",
+"foot": "See you there!",
+"letter": "Party time!",
+"seal": "16"
+},
+"fa": {
+"kicker": "بیا جشن بگیریم",
+"big": "۱۶",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظرت هستیم",
+"letter": "وقت جشن!",
+"seal": "۱۶"
+}
+}
+},
+{
+"id": "marble-rose",
+"occ": "birthday",
+"group": "adult",
+"name": "Marble & Roses",
+"bg": "/a/marble-rose/bg.webp",
+"og": "/a/marble-rose/og.jpg",
+"thumb": "/a/marble-rose/t.jpg",
+"c": {
+"a": "#9e1b2c",
+"b": "#c9a227",
+"c": "#7a1420",
+"ink": "#3a2622",
+"card": "#fffdf9",
+"page": "#f3ece2",
+"env": "#b3283a",
+"envBack": "#9e1b2c",
+"envFront": "#c23a4c",
+"flap": "#d9bf7c",
+"seal": "#c9a227",
+"soft": "#f1e4d3"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#d9bf7c",
+"#ffffff",
+"#c9a227",
+"#f1e4d3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "40",
+"sub": "BIRTHDAY CELEBRATION",
+"joiner": "&",
+"foot": "With love",
+"letter": "Cheers!",
+"seal": "40"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۴۰",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظر دیدارتان هستیم",
+"letter": "به سلامتی!",
+"seal": "۴۰"
+}
+}
+},
+{
+"id": "velvet",
+"occ": "birthday",
+"group": "adult",
+"name": "Burgundy Velvet",
+"bg": "/a/velvet/bg.webp",
+"og": "/a/velvet/og.jpg",
+"thumb": "/a/velvet/t.jpg",
+"c": {
+"a": "#e0c06a",
+"b": "#f3e6c4",
+"c": "#c9a24a",
+"ink": "#f7ecd8",
+"card": "#4a0f1c",
+"page": "#5a1222",
+"env": "#7a1b2e",
+"envBack": "#6a1628",
+"envFront": "#8a2236",
+"flap": "#e0c06a",
+"seal": "#c9a24a",
+"soft": "#651428"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#d9bf7c",
+"#ffffff",
+"#c9a227",
+"#f1e4d3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "40",
+"sub": "BIRTHDAY CELEBRATION",
+"joiner": "&",
+"foot": "With love",
+"letter": "Cheers!",
+"seal": "40"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۴۰",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظر دیدارتان هستیم",
+"letter": "به سلامتی!",
+"seal": "۴۰"
+}
+}
+},
+{
+"id": "gold-blossom",
+"occ": "birthday",
+"group": "adult",
+"name": "Gold Blossom",
+"bg": "/a/gold-blossom/bg.webp",
+"og": "/a/gold-blossom/og.jpg",
+"thumb": "/a/gold-blossom/t.jpg",
+"c": {
+"a": "#b08d57",
+"b": "#8a7656",
+"c": "#8a6d40",
+"ink": "#3b3226",
+"card": "#fffdf8",
+"page": "#f2efe9",
+"env": "#e8dcc4",
+"envBack": "#dfcfb2",
+"envFront": "#efe5d2",
+"flap": "#cdb689",
+"seal": "#b08d57",
+"soft": "#efe6d4"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#d9bf7c",
+"#ffffff",
+"#c9a227",
+"#f1e4d3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "40",
+"sub": "BIRTHDAY CELEBRATION",
+"joiner": "&",
+"foot": "With love",
+"letter": "Cheers!",
+"seal": "40"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۴۰",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظر دیدارتان هستیم",
+"letter": "به سلامتی!",
+"seal": "۴۰"
+}
+}
+},
+{
+"id": "persian-window",
+"occ": "birthday",
+"group": "adult",
+"name": "Persian Window",
+"bg": "/a/persian-window/bg.webp",
+"og": "/a/persian-window/og.jpg",
+"thumb": "/a/persian-window/t.jpg",
+"c": {
+"a": "#9e3b2a",
+"b": "#2f5fa8",
+"c": "#c9a227",
+"ink": "#3a2a20",
+"card": "#fffaf2",
+"page": "#efe4d3",
+"env": "#c86a4e",
+"envBack": "#b85a40",
+"envFront": "#d47e62",
+"flap": "#e3c06a",
+"seal": "#2f5fa8",
+"soft": "#f1e2cc"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#d9bf7c",
+"#ffffff",
+"#c9a227",
+"#f1e4d3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "40",
+"sub": "BIRTHDAY CELEBRATION",
+"joiner": "&",
+"foot": "With love",
+"letter": "Cheers!",
+"seal": "40"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۴۰",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظر دیدارتان هستیم",
+"letter": "به سلامتی!",
+"seal": "۴۰"
+}
+}
+},
+{
+"id": "paper-blossom",
+"occ": "birthday",
+"group": "adult",
+"name": "Paper Blossom",
+"bg": "/a/paper-blossom/bg.webp",
+"og": "/a/paper-blossom/og.jpg",
+"thumb": "/a/paper-blossom/t.jpg",
+"c": {
+"a": "#c97a86",
+"b": "#c9a76a",
+"c": "#a85a68",
+"ink": "#4a2f33",
+"card": "#fffbfa",
+"page": "#f6ebe6",
+"env": "#efc6c9",
+"envBack": "#e8b4b8",
+"envFront": "#f3d3d5",
+"flap": "#e8d2a6",
+"seal": "#c97a86",
+"soft": "#f6e2e2"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "elegant",
+"confetti": [
+"#d9bf7c",
+"#ffffff",
+"#c9a227",
+"#f1e4d3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "40",
+"sub": "BIRTHDAY CELEBRATION",
+"joiner": "&",
+"foot": "With love",
+"letter": "Cheers!",
+"seal": "40"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۴۰",
+"sub": "جشن تولد",
+"joiner": "و",
+"foot": "منتظر دیدارتان هستیم",
+"letter": "به سلامتی!",
+"seal": "۴۰"
+}
+}
+}
+]

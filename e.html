@@ -33,6 +33,7 @@ button.go:disabled{opacity:.6}
 .done{background:#fff;border:2px solid var(--a);border-radius:18px;padding:18px;margin-top:16px;display:none}
 .done h2{font:800 20px Nunito;margin-bottom:6px}
 .lnk{display:flex;gap:8px;margin:8px 0}.lnk input{flex:1;font-size:14px}.lnk button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;padding:0 14px;cursor:pointer;min-height:44px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.th{border:2.5px solid transparent;border-radius:12px;padding:0;background:#fff;cursor:pointer;overflow:hidden;text-align:center;font:700 11px/1.25 Nunito;color:var(--ink);box-shadow:0 1px 4px #0001}.th img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block}.th span{display:block;padding:5px 3px}.th.on{border-color:var(--a);box-shadow:0 0 0 2px #fff inset}
 .send{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 14px}.sb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;border-radius:12px;background:var(--a);color:#fff;font:800 13px/1.3 Nunito,Vazirmatn;text-decoration:none;border:0;cursor:pointer}
 .priv{background:#fdecee;border:1.5px solid #e0a3ab;border-radius:14px;padding:12px;font-size:14px;color:#7a1f2b}
 .warn{font-size:13px;color:#7a5a00;background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:6px}
@@ -46,6 +47,7 @@ details summary{cursor:pointer;font-weight:800}
 <form id="f" autocomplete="off">
 <fieldset id="codeBox"><legend>Purchase code · کد خرید</legend>
 <label for="code">Code from your Etsy PDF <small>· کدی که در فایل PDF اتسی آمده</small></label><input id="code" required></fieldset>
+<fieldset id="themeBox"><legend>Choose a theme · انتخاب تم</legend><div class="themes" id="themes"></div></fieldset>
 <fieldset><legend>Language · زبان کارت</legend>
 <div class="seg"><label><input type="radio" name="lang" value="en" checked> English</label><label><input type="radio" name="lang" value="fa"> فارسی</label><label><input type="radio" name="lang" value="both"> English + فارسی</label></div></fieldset>
 <fieldset><legend>Names · اسم‌ها</legend>
@@ -88,12 +90,12 @@ details summary{cursor:pointer;font-weight:800}
 <script>
 {
 const ED=window.ED||{},$=s=>document.getElementById(s);
-const D=(ED.designs||[]).find(d=>d.id==ED.design)||(ED.designs||[])[0];
+let D=(ED.designs||[]).find(d=>d.id==ED.design)||(ED.designs||[])[0];
 const T=['name1','name2','big','sub','kicker','note','joiner','seal','letter','foot'];
 const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']);const my=Intl.DateTimeFormat().resolvedOptions().timeZone;
 $('tz').innerHTML=tzs.map(z=>'<option>'+z+'</option>').join('');$('tz').value=my;
 if(D.rsvp===false)$('rsvpBox').style.display='none';
-for(const l of['en','fa'])for(const k of['big','sub','kicker','joiner','seal','letter','foot'])$(l+'_'+k).placeholder=((D.def||{})[l]||{})[k]||'';
+function placeholders(){for(const l of['en','fa'])for(const k of['big','sub','kicker','joiner','seal','letter','foot'])$(l+'_'+k).placeholder=((D.def||{})[l]||{})[k]||''}placeholders();
 const lang=()=>document.querySelector('[name=lang]:checked').value;
 function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value,shamsi:$('shamsi').checked};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
 function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz;$('shamsi').checked=!!v.shamsi}
@@ -108,6 +110,9 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textConte
  if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
  $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');show(j.id||ED.id,j.key||ED.key)}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
 document.body.className=lang();
+const same=(ED.designs||[]).filter(x=>x.occ&&x.occ==D.occ);
+function pick(id){const n=same.find(x=>x.id==id);if(!n)return;D=n;document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id));placeholders();ready=false;pv.src='/p/'+D.id;$('rsvpBox').style.display=D.rsvp===false?'none':'';if(!ED.id)history.replaceState(null,'','/new/'+D.id+location.search)}
+if(same.length>1){$('themes').innerHTML=same.map(x=>'<button type="button" class="th" data-id="'+x.id+'"><img loading="lazy" src="'+(x.thumb||x.bg)+'" alt=""><span>'+x.name+'</span></button>').join('');$('themes').onclick=ev=>{const b=ev.target.closest('.th');if(b)pick(b.dataset.id)};document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id))}else $('themeBox').style.display='none';
 $('pvBtn').onclick=()=>{const b=$('pvBox'),o=b.classList.toggle('show');$('pvBtn').textContent=o?'✕ Close · بستن':'👁 Preview · پیش‌نمایش';if(o)send()};
 }
 </script></body></html>
