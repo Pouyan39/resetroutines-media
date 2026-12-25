@@ -128,7 +128,7 @@ function render(){
  const c=$('card');c.textContent='';const add=(el,d)=>{el.classList.add('r');if(d)el.style.transitionDelay=d+'s';c.append(el);return el};
  if(ph){const x=add(E('div','pho')),im=E('img');im.src=ph;im.alt='';x.append(im)}
  add(E('div','k1'+(P=='fa'?' fa':''),tx(P,'kicker')));if(S)add(E('div','sub fa',tx(S,'kicker')));
- if(tx(P,'big'))add(E('div','big'+(P=='fa'?' fa':''),tx(P,'big')),.1);
+ if(tx(P,'big')){const bt=tx(P,'big'),bx=add(E('div','big'+(P=='fa'?' fa':''),bt),.1),L=[...bt].length;if(L>4)bx.style.fontSize=Math.max(30,Math.min(96,Math.floor(320/(L*(P=='fa'?0.55:0.66)))))+'px'}
  if(tx(P,'sub'))add(E('div','bd'+(P=='fa'?' fa':''),tx(P,'sub')),.2);
  const nm=add(E('div','nm'+(P=='fa'?' fa':'')),.3);const n=names(P);if(n[0])nm.append(E('span','',n[0]));if(n[1]){nm.append(E('span','and',tx(P,'joiner')));nm.append(E('span','b2',n[1]))}
  if(S){const ns=names(S);if(ns.length)add(E('div','fa nm',ns.join(' و ')),.35)}

@@ -1199,5 +1199,733 @@
 "seal": "۴۰"
 }
 }
+},
+{
+"id": "rose-candles",
+"occ": "romantic",
+"group": "romantic",
+"name": "Roses & Candles",
+"bg": "/a/rose-candles/bg.webp",
+"og": "/a/rose-candles/og.jpg",
+"thumb": "/a/rose-candles/t.jpg",
+"c": {
+"a": "#e8c27a",
+"b": "#f3d9a4",
+"c": "#c9a24a",
+"ink": "#f7e9d7",
+"card": "#3a0b14",
+"page": "#2a0710",
+"env": "#7a1b2e",
+"envBack": "#5e1222",
+"envFront": "#8e2236",
+"flap": "#e8c27a",
+"seal": "#b3283a",
+"soft": "#4f1020"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#e8c27a",
+"#b3283a",
+"#ffffff",
+"#f3d9a4"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "champagne",
+"occ": "romantic",
+"group": "romantic",
+"name": "Champagne Toast",
+"bg": "/a/champagne/bg.webp",
+"og": "/a/champagne/og.jpg",
+"thumb": "/a/champagne/t.jpg",
+"c": {
+"a": "#b08a3e",
+"b": "#d9bf7c",
+"c": "#8a6a2c",
+"ink": "#3b2f22",
+"card": "#fffaf0",
+"page": "#f6ecd8",
+"env": "#ead7ae",
+"envBack": "#dcc595",
+"envFront": "#f2e3c2",
+"flap": "#c9a24a",
+"seal": "#b08a3e",
+"soft": "#f3e6c8"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "elegant",
+"confetti": [
+"#b08a3e",
+"#b08a3e",
+"#ffffff",
+"#d9bf7c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "velvet-heart",
+"occ": "romantic",
+"group": "romantic",
+"name": "Red Velvet Heart",
+"bg": "/a/velvet-heart/bg.webp",
+"og": "/a/velvet-heart/og.jpg",
+"thumb": "/a/velvet-heart/t.jpg",
+"c": {
+"a": "#f0cf7a",
+"b": "#f7e2a8",
+"c": "#d9b45a",
+"ink": "#fbeee0",
+"card": "#5a0d16",
+"page": "#3d0810",
+"env": "#9e1b2c",
+"envBack": "#7e1422",
+"envFront": "#b3283a",
+"flap": "#f0cf7a",
+"seal": "#f0cf7a",
+"soft": "#741422"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#f0cf7a",
+"#f0cf7a",
+"#ffffff",
+"#f7e2a8"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "moonlit",
+"occ": "romantic",
+"group": "romantic",
+"name": "Moonlit Night",
+"bg": "/a/moonlit/bg.webp",
+"og": "/a/moonlit/og.jpg",
+"thumb": "/a/moonlit/t.jpg",
+"c": {
+"a": "#f3d98b",
+"b": "#c7d3ff",
+"c": "#9fb2ff",
+"ink": "#eef2ff",
+"card": "#0f1a3a",
+"page": "#0a1230",
+"env": "#1d2c5e",
+"envBack": "#16234d",
+"envFront": "#24366e",
+"flap": "#f3d98b",
+"seal": "#f3d98b",
+"soft": "#1a2550"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "soft",
+"confetti": [
+"#f3d98b",
+"#f3d98b",
+"#ffffff",
+"#c7d3ff"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "paris",
+"occ": "romantic",
+"group": "romantic",
+"name": "Paris at Night",
+"bg": "/a/paris/bg.webp",
+"og": "/a/paris/og.jpg",
+"thumb": "/a/paris/t.jpg",
+"c": {
+"a": "#f0c46a",
+"b": "#f7dca0",
+"c": "#c3202f",
+"ink": "#f6efe2",
+"card": "#141826",
+"page": "#0d1020",
+"env": "#2a2f48",
+"envBack": "#1f2436",
+"envFront": "#323a54",
+"flap": "#f0c46a",
+"seal": "#c3202f",
+"soft": "#20263a"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "soft",
+"confetti": [
+"#f0c46a",
+"#c3202f",
+"#ffffff",
+"#f7dca0"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "persian-love",
+"occ": "romantic",
+"group": "romantic",
+"name": "Persian Garden of Love",
+"bg": "/a/persian-love/bg.webp",
+"og": "/a/persian-love/og.jpg",
+"thumb": "/a/persian-love/t.jpg",
+"c": {
+"a": "#9e1b2c",
+"b": "#1f8fa3",
+"c": "#c9a227",
+"ink": "#3a2420",
+"card": "#fffaf0",
+"page": "#f4ead8",
+"env": "#1f8fa3",
+"envBack": "#187a8c",
+"envFront": "#2aa3b8",
+"flap": "#c9a227",
+"seal": "#9e1b2c",
+"soft": "#f1e2c8"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#9e1b2c",
+"#9e1b2c",
+"#ffffff",
+"#1f8fa3"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "dinner",
+"occ": "romantic",
+"group": "romantic",
+"name": "Candlelit Dinner",
+"bg": "/a/dinner/bg.webp",
+"og": "/a/dinner/og.jpg",
+"thumb": "/a/dinner/t.jpg",
+"c": {
+"a": "#e7c27a",
+"b": "#f3dca8",
+"c": "#a82432",
+"ink": "#f8efe4",
+"card": "#1a1414",
+"page": "#0f0c0c",
+"env": "#8e1b26",
+"envBack": "#6e1520",
+"envFront": "#a82432",
+"flap": "#e7c27a",
+"seal": "#e7c27a",
+"soft": "#2a2020"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "elegant",
+"confetti": [
+"#e7c27a",
+"#e7c27a",
+"#ffffff",
+"#f3dca8"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "beach-sunset",
+"occ": "romantic",
+"group": "romantic",
+"name": "Sunset Beach",
+"bg": "/a/beach-sunset/bg.webp",
+"og": "/a/beach-sunset/og.jpg",
+"thumb": "/a/beach-sunset/t.jpg",
+"c": {
+"a": "#d2552a",
+"b": "#f2a33a",
+"c": "#b3283a",
+"ink": "#4a2a1c",
+"card": "#fff7ec",
+"page": "#f8dcb4",
+"env": "#f2b06a",
+"envBack": "#e59a50",
+"envFront": "#f7c48a",
+"flap": "#b3283a",
+"seal": "#b3283a",
+"soft": "#fbe6c8"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "soft",
+"confetti": [
+"#d2552a",
+"#b3283a",
+"#ffffff",
+"#f2a33a"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "jazz",
+"occ": "romantic",
+"group": "romantic",
+"name": "Jazz & Vinyl Night",
+"bg": "/a/jazz/bg.webp",
+"og": "/a/jazz/og.jpg",
+"thumb": "/a/jazz/t.jpg",
+"c": {
+"a": "#e3b45f",
+"b": "#f3d79c",
+"c": "#c0202f",
+"ink": "#f5e6d6",
+"card": "#1c0a0e",
+"page": "#14070a",
+"env": "#5a1420",
+"envBack": "#45101a",
+"envFront": "#6e1a28",
+"flap": "#e3b45f",
+"seal": "#c0202f",
+"soft": "#2c1016"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Abril Fatface:wght@400",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "elegant",
+"confetti": [
+"#e3b45f",
+"#c0202f",
+"#ffffff",
+"#f3d79c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "orchids",
+"occ": "romantic",
+"group": "romantic",
+"name": "Midnight Orchids",
+"bg": "/a/orchids/bg.webp",
+"og": "/a/orchids/og.jpg",
+"thumb": "/a/orchids/t.jpg",
+"c": {
+"a": "#e8d3ff",
+"b": "#d8b86a",
+"c": "#b48ce6",
+"ink": "#f2ecff",
+"card": "#140f33",
+"page": "#0c0926",
+"env": "#3b2a7a",
+"envBack": "#2e2066",
+"envFront": "#4a3590",
+"flap": "#d8b86a",
+"seal": "#9b6be0",
+"soft": "#1f1848"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "soft",
+"confetti": [
+"#e8d3ff",
+"#9b6be0",
+"#ffffff",
+"#d8b86a"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "poppies",
+"occ": "romantic",
+"group": "romantic",
+"name": "Watercolor Poppies",
+"bg": "/a/poppies/bg.webp",
+"og": "/a/poppies/og.jpg",
+"thumb": "/a/poppies/t.jpg",
+"c": {
+"a": "#c8352b",
+"b": "#d9a441",
+"c": "#8a2a22",
+"ink": "#3d2a22",
+"card": "#fffaf2",
+"page": "#f6ecdc",
+"env": "#e9c98f",
+"envBack": "#dbb676",
+"envFront": "#f1d9ac",
+"flap": "#c8352b",
+"seal": "#c8352b",
+"soft": "#f6e4cc"
+},
+"fonts": {
+"script": "Parisienne:wght@400",
+"head": "Playfair Display:wght@700",
+"body": "Montserrat:wght@400;600;700"
+},
+"music": "soft",
+"confetti": [
+"#c8352b",
+"#c8352b",
+"#ffffff",
+"#d9a441"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "YOU'RE INVITED TO",
+"big": "Valentine's",
+"sub": "DINNER FOR TWO",
+"joiner": "&",
+"letter": "Be mine ♥",
+"seal": "♥",
+"foot": "With all my love"
+},
+"fa": {
+"kicker": "به یک شب عاشقانه دعوتی",
+"big": "ولنتاین",
+"sub": "شام دونفره",
+"joiner": "و",
+"letter": "دوستت دارم ♥",
+"seal": "♥",
+"foot": "با تمام عشقم"
+}
+}
+},
+{
+"id": "proposal",
+"occ": "romantic",
+"group": "romantic",
+"name": "The Proposal",
+"bg": "/a/proposal/bg.webp",
+"og": "/a/proposal/og.jpg",
+"thumb": "/a/proposal/t.jpg",
+"c": {
+"a": "#f2d48a",
+"b": "#f8e6b8",
+"c": "#c9a24a",
+"ink": "#f8ece0",
+"card": "#1a0a0d",
+"page": "#12060a",
+"env": "#7a1424",
+"envBack": "#5e0f1c",
+"envFront": "#931b2e",
+"flap": "#f2d48a",
+"seal": "#dfe6ee",
+"soft": "#2a1015"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#f2d48a",
+"#dfe6ee",
+"#ffffff",
+"#f8e6b8"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "A VERY SPECIAL EVENING",
+"big": "Will You?",
+"sub": "JOIN ME FOR DINNER",
+"joiner": "&",
+"letter": "Just say yes ♥",
+"seal": "♥",
+"foot": "Forever starts tonight"
+},
+"fa": {
+"kicker": "یک شب خیلی خاص",
+"big": "با من می‌مانی؟",
+"sub": "به شام دعوتی",
+"joiner": "و",
+"letter": "فقط بگو آره ♥",
+"seal": "♥",
+"foot": "همیشه از امشب شروع می‌شود"
+}
+}
+},
+{
+"id": "anniversary",
+"occ": "romantic",
+"group": "romantic",
+"name": "Golden Anniversary",
+"bg": "/a/anniversary/bg.webp",
+"og": "/a/anniversary/og.jpg",
+"thumb": "/a/anniversary/t.jpg",
+"c": {
+"a": "#b08a3e",
+"b": "#d9bf7c",
+"c": "#6b6b6b",
+"ink": "#2f2a24",
+"card": "#ffffff",
+"page": "#f3f1ee",
+"env": "#efe6d4",
+"envBack": "#e2d5bb",
+"envFront": "#f7f0e2",
+"flap": "#c9a24a",
+"seal": "#b08a3e",
+"soft": "#f3ecdf"
+},
+"fonts": {
+"script": "Great Vibes:wght@400",
+"head": "Cinzel:wght@700",
+"body": "Playfair Display:wght@700"
+},
+"music": "elegant",
+"confetti": [
+"#b08a3e",
+"#b08a3e",
+"#ffffff",
+"#d9bf7c"
+],
+"rsvp": true,
+"def": {
+"en": {
+"kicker": "PLEASE JOIN US TO CELEBRATE",
+"big": "10 Years",
+"sub": "WEDDING ANNIVERSARY",
+"joiner": "&",
+"letter": "Still us ♥",
+"seal": "10",
+"foot": "With love"
+},
+"fa": {
+"kicker": "با حضورتان جشن ما را گرامی بدارید",
+"big": "۱۰ سال",
+"sub": "سالگرد ازدواج",
+"joiner": "و",
+"letter": "هنوز با هم ♥",
+"seal": "۱۰",
+"foot": "منتظر دیدارتان هستیم"
+}
+}
 }
 ]
