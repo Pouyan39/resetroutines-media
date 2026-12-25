@@ -76,6 +76,11 @@ details summary{cursor:pointer;font-weight:800}
 <fieldset><legend>Where · مکان</legend>
 <label for="venue">Place name · اسم مکان</label><input id="venue" maxlength="60">
 <label for="addr">Address · آدرس</label><input id="addr" maxlength="120"></fieldset>
+<fieldset id="extraBox"><legend>Extras <small>(optional)</small> · امکانات بیشتر (اختیاری)</legend>
+<label for="registry">Gift registry link <small>(Amazon, Babylist…)</small> · لینک لیست هدیه</label><input id="registry" type="url" inputmode="url" placeholder="https://" maxlength="300">
+<div id="grBox"><label class="chk" style="display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0 12px"><input type="checkbox" id="gr" style="width:auto"> Guests guess: Team Boy / Team Girl · مهمان‌ها حدس بزنند: تیم پسر / تیم دختر</label>
+<label for="reveal">Gender reveal on the card · رونمایی جنسیت روی کارت</label><select id="reveal"><option value="">Not yet (keep it a secret) · هنوز نه (مخفی)</option><option value="b">It's a Boy! · پسر است</option><option value="g">It's a Girl! · دختر است</option></select>
+<div class="hint">On the party day choose Boy or Girl and press Save: everyone who opens the same link sees the reveal with confetti. · روز جشن انتخاب کنید و ذخیره بزنید؛ همه روی همان لینک رونمایی را با کانفتی می‌بینند.</div></div></fieldset>
 <fieldset id="rsvpBox"><legend>RSVP · تأیید حضور</legend>
 <div class="two"><div><label for="host">Name of who receives replies · اسم گیرنده</label><input id="host" maxlength="30"></div><div><label for="rsvpBy">Reply by · مهلت</label><input id="rsvpBy" type="date"></div></div>
 <label for="phone">WhatsApp / mobile number with country code <small>(optional)</small> · شماره با کد کشور (اختیاری)</label><input id="phone" inputmode="tel" placeholder="+1 604 555 0123" maxlength="20">
@@ -101,10 +106,11 @@ const T=['name1','name2','big','sub','kicker','note','joiner','seal','letter','f
 const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']);const my=Intl.DateTimeFormat().resolvedOptions().timeZone;
 $('tz').innerHTML=tzs.map(z=>'<option>'+z+'</option>').join('');$('tz').value=my;
 if(D.rsvp===false)$('rsvpBox').style.display='none';
+function GRON(){return D.occ==='babyshower'}function grShow(){$('grBox').style.display=GRON()?'':'none'}grShow();
 function placeholders(){for(const l of['en','fa'])for(const k of['big','sub','kicker','joiner','seal','letter','foot'])$(l+'_'+k).placeholder=((D.def||{})[l]||{})[k]||''}placeholders();
 const lang=()=>document.querySelector('[name=lang]:checked').value;
-function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value,shamsi:$('shamsi').checked};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
-function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz;$('shamsi').checked=!!v.shamsi}
+function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value,shamsi:$('shamsi').checked,registry:$('registry').value.trim(),gr:GRON()&&$('gr').checked,reveal:GRON()?$('reveal').value:''};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
+function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz;$('shamsi').checked=!!v.shamsi;$('registry').value=v.registry||'';$('gr').checked=!!v.gr;$('reveal').value=v.reveal||''}
 let PH,PHU='';
 async function shrink(f){let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(x){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}const M=1100,s=Math.min(1,M/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);let q=.85,u=c.toDataURL('image/jpeg',q);while(u.length>1100000&&q>.4){q-=.15;u=c.toDataURL('image/jpeg',q)}return u}
 function phShow(u){PHU=u||'';const b=$('phv');b.style.backgroundImage=u?'url('+u+')':'';b.classList.toggle('has',!!u);$('phx').hidden=!u;send()}
@@ -119,17 +125,17 @@ function show(id,key,quiet){const s=location.origin+'/i/'+id;$('share').value=s;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let RL=[];
 async function loadR(){if(!ED.id)return;try{const r=await fetch('/api/rsvps',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})});const j=await r.json();RL=j.list||[]}catch(x){return}
  const y=RL.filter(x=>x.att),n=RL.filter(x=>!x.att),ppl=y.reduce((s,x)=>s+(x.cnt||1),0);
- $('rsum').innerHTML='<span>✅ Coming · می‌آیند: '+ppl+' 👤</span><span>❌ Not coming · نمی‌آیند: '+n.length+'</span><span>📨 Replies · پاسخ‌ها: '+RL.length+'</span>';
- $('rlist').innerHTML=RL.length?RL.map(x=>'<div class="rr"><div><b>'+esc(x.name)+'</b>'+(x.msg?'<i>'+esc(x.msg)+'</i>':'')+'</div><div>'+(x.att?'✅ '+x.cnt:'❌')+'</div></div>').join(''):'<div class="hint">No replies yet. · هنوز پاسخی نیامده.</div>'}
+ $('rsum').innerHTML='<span>✅ Coming · می‌آیند: '+ppl+' 👤</span><span>❌ Not coming · نمی‌آیند: '+n.length+'</span><span>📨 Replies · پاسخ‌ها: '+RL.length+'</span>'+(GRON()?'<span>💙 Team Boy · تیم پسر: '+RL.filter(x=>x.team=='b').length+'</span><span>💜 Team Girl · تیم دختر: '+RL.filter(x=>x.team=='g').length+'</span>':'');
+ $('rlist').innerHTML=RL.length?RL.map(x=>'<div class="rr"><div><b>'+esc(x.name)+'</b>'+(x.msg?'<i>'+esc(x.msg)+'</i>':'')+'</div><div>'+(x.team=='b'?'💙 ':x.team=='g'?'💜 ':'')+(x.att?'✅ '+x.cnt:'❌')+'</div></div>').join(''):'<div class="hint">No replies yet. · هنوز پاسخی نیامده.</div>'}
 $('rref').onclick=loadR;
-$('rcp').onclick=async()=>{const t=RL.map(x=>x.name+'\t'+(x.att?'Yes · '+x.cnt:'No')+(x.msg?'\t'+x.msg:'')).join('\n');try{await navigator.clipboard.writeText(t);$('rcp').textContent='✓'}catch(x){}};
+$('rcp').onclick=async()=>{const t=RL.map(x=>x.name+'\t'+(x.att?'Yes · '+x.cnt:'No')+(x.team?'\t'+(x.team=='b'?'Team Boy':'Team Girl'):'')+(x.msg?'\t'+x.msg:'')).join('\n');try{await navigator.clipboard.writeText(t);$('rcp').textContent='✓'}catch(x){}};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.c);try{await navigator.clipboard.writeText(i.value);b.textContent='✓'}catch(e){i.select()}});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';const v=data();const n=v.lang=='fa'?v.fa.name1:v.en.name1;if(!n){$('err').textContent='Please enter at least one name. · لطفاً دست‌کم یک اسم بنویسید.';return}
  if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
  $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v,photo:PH})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');PH=undefined;if(!ED.id){ED.id=j.id;ED.key=j.key;$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات'}show(ED.id,ED.key);loadR()}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
 document.body.className=lang();
 const same=(ED.designs||[]).filter(x=>x.occ&&x.occ==D.occ);
-function pick(id){const n=same.find(x=>x.id==id);if(!n)return;D=n;document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id));placeholders();ready=false;pv.src='/p/'+D.id;$('rsvpBox').style.display=D.rsvp===false?'none':'';if(!ED.id)history.replaceState(null,'','/new/'+D.id+location.search)}
+function pick(id){const n=same.find(x=>x.id==id);if(!n)return;D=n;document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id));placeholders();ready=false;pv.src='/p/'+D.id;$('rsvpBox').style.display=D.rsvp===false?'none':'';grShow();if(!ED.id)history.replaceState(null,'','/new/'+D.id+location.search)}
 if(same.length>1){$('themes').innerHTML=same.map(x=>'<button type="button" class="th" data-id="'+x.id+'"><img loading="lazy" src="'+(x.thumb||x.bg)+'" alt=""><span>'+x.name+'</span></button>').join('');$('themes').onclick=ev=>{const b=ev.target.closest('.th');if(b)pick(b.dataset.id)};document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id))}else $('themeBox').style.display='none';
 $('pvBtn').onclick=()=>{const b=$('pvBox'),o=b.classList.toggle('show');$('pvBtn').textContent=o?'✕ Close · بستن':'👁 Preview · پیش‌نمایش';if(o)send()};
 }
