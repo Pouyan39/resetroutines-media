@@ -33,6 +33,8 @@ button.go:disabled{opacity:.6}
 .done{background:#fff;border:2px solid var(--a);border-radius:18px;padding:18px;margin-top:16px;display:none}
 .done h2{font:800 20px Nunito;margin-bottom:6px}
 .lnk{display:flex;gap:8px;margin:8px 0}.lnk input{flex:1;font-size:14px}.lnk button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;padding:0 14px;cursor:pointer;min-height:44px}
+.phw{display:flex;gap:14px;align-items:center}.phv{flex:none;width:88px;height:110px;border-radius:44px 44px 14px 14px;background:#f1e8f3 center/cover;display:grid;place-items:center;font-size:28px;border:2px dashed var(--line)}.phv.has{border:3px solid var(--a);font-size:0}.pbtn{display:inline-block;margin:0;border-radius:99px;background:var(--a);color:#fff;padding:10px 16px;cursor:pointer;font-weight:800}.pdel{margin-left:8px;border:0;background:none;color:#b00020;font:700 14px Nunito,Vazirmatn;cursor:pointer;text-decoration:underline}.hint{font-size:13px;color:#7a6a80;margin-top:6px}
+.rl{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:12px}.rs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rs span{background:#f3ecf5;border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}.rr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 2px;font-size:14px}.rr i{font-style:normal;color:#7a6a80;font-size:13px;display:block}.small{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;margin-right:6px}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.th{border:2.5px solid transparent;border-radius:12px;padding:0;background:#fff;cursor:pointer;overflow:hidden;text-align:center;font:700 11px/1.25 Nunito;color:var(--ink);box-shadow:0 1px 4px #0001}.th img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block}.th span{display:block;padding:5px 3px}.th.on{border-color:var(--a);box-shadow:0 0 0 2px #fff inset}
 .send{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 14px}.sb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px;border-radius:12px;background:var(--a);color:#fff;font:800 13px/1.3 Nunito,Vazirmatn;text-decoration:none;border:0;cursor:pointer}
 .priv{background:#fdecee;border:1.5px solid #e0a3ab;border-radius:14px;padding:12px;font-size:14px;color:#7a1f2b}
@@ -48,6 +50,9 @@ details summary{cursor:pointer;font-weight:800}
 <fieldset id="codeBox"><legend>Purchase code · کد خرید</legend>
 <label for="code">Code from your Etsy PDF <small>· کدی که در فایل PDF اتسی آمده</small></label><input id="code" required></fieldset>
 <fieldset id="themeBox"><legend>Choose a theme · انتخاب تم</legend><div class="themes" id="themes"></div></fieldset>
+<fieldset id="photoBox"><legend>Photo <small>(optional)</small> · عکس (اختیاری)</legend>
+<div class="phw"><div class="phv" id="phv">📷</div><div><label class="pbtn" for="photo">Add a photo · افزودن عکس</label><input id="photo" type="file" accept="image/*" hidden><button type="button" id="phx" class="pdel" hidden>Remove · حذف</button>
+<div class="hint">A clear photo of the birthday person. Guests will see it. · یک عکس واضح؛ مهمان‌ها آن را می‌بینند.</div></div></div></fieldset>
 <fieldset><legend>Language · زبان کارت</legend>
 <div class="seg"><label><input type="radio" name="lang" value="en" checked> English</label><label><input type="radio" name="lang" value="fa"> فارسی</label><label><input type="radio" name="lang" value="both"> English + فارسی</label></div></fieldset>
 <fieldset><legend>Names · اسم‌ها</legend>
@@ -73,8 +78,8 @@ details summary{cursor:pointer;font-weight:800}
 <label for="addr">Address · آدرس</label><input id="addr" maxlength="120"></fieldset>
 <fieldset id="rsvpBox"><legend>RSVP · تأیید حضور</legend>
 <div class="two"><div><label for="host">Name of who receives replies · اسم گیرنده</label><input id="host" maxlength="30"></div><div><label for="rsvpBy">Reply by · مهلت</label><input id="rsvpBy" type="date"></div></div>
-<label for="phone">WhatsApp / mobile number with country code · شماره با کد کشور</label><input id="phone" inputmode="tel" placeholder="+1 604 555 0123" maxlength="20">
-<div class="warn">Guests who open your link will see this number. · مهمان‌هایی که لینک را باز کنند این شماره را می‌بینند.</div></fieldset>
+<label for="phone">WhatsApp / mobile number with country code <small>(optional)</small> · شماره با کد کشور (اختیاری)</label><input id="phone" inputmode="tel" placeholder="+1 604 555 0123" maxlength="20">
+<div class="warn">If you add it, guests can also message you on WhatsApp, and they will see this number. · اگر وارد کنید، مهمان‌ها می‌توانند در واتس‌اپ هم پیام بدهند و این شماره را می‌بینند.</div><div class="hint">Every reply is saved for you: open your private edit link to see the full guest list. · همهٔ پاسخ‌ها ذخیره می‌شود؛ با لینک خصوصی ویرایش لیست کامل مهمان‌ها را می‌بینید.</div></fieldset>
 <button class="go" id="go" type="submit">Create my invitation · ساخت کارت</button>
 <div class="err" id="err" role="alert"></div>
 </form>
@@ -82,6 +87,7 @@ details summary{cursor:pointer;font-weight:800}
 <p>Send <b>this</b> link to your guests · <span class="fa">فقط <b>این</b> لینک را برای مهمان‌ها بفرستید:</span></p><div class="lnk"><input id="share" readonly><button type="button" data-c="share">Copy</button></div>
 <div class="send"><a id="sSms" class="sb">💬 Text message · پیامک</a><a id="sWa" class="sb" target="_blank">WhatsApp · واتس‌اپ</a><button type="button" id="sNat" class="sb">⤴ Share · اشتراک</button></div>
 <div class="priv"><b>🔒 Private edit link — never send it to guests.</b> Anyone with it can change your card. <span class="fa">لینک ویرایش خصوصی است؛ هرگز برای مهمان‌ها نفرستید. هر کس داشته باشد می‌تواند کارت را تغییر دهد.</span><div class="lnk"><input id="edit" readonly><button type="button" data-c="edit">Copy</button></div></div>
+<div class="rl" id="rl"><b>📋 Guest replies · پاسخ مهمان‌ها</b><div class="rs" id="rsum"></div><div><button type="button" class="small" id="rref">↻ Refresh · به‌روزرسانی</button><button type="button" class="small" id="rcp">Copy list · کپی لیست</button></div><div id="rlist"></div></div>
 <div class="warn">Your invitation switches off 30 days after the event. · کارت ۳۰ روز بعد از مراسم خاموش می‌شود.</div></div>
 </div>
 <button type="button" id="pvBtn">👁 Preview · پیش‌نمایش</button>
@@ -99,16 +105,28 @@ function placeholders(){for(const l of['en','fa'])for(const k of['big','sub','ki
 const lang=()=>document.querySelector('[name=lang]:checked').value;
 function data(){const v={lang:lang(),en:{},fa:{},date:$('date').value,start:$('start').value,end:$('end').value,tz:$('tz').value,venue:$('venue').value.trim(),addr:$('addr').value.trim(),host:$('host').value.trim(),phone:$('phone').value.replace(/[^\d]/g,''),rsvpBy:$('rsvpBy').value,shamsi:$('shamsi').checked};for(const l of['en','fa'])for(const k of T){const x=$(l+'_'+k).value.trim();if(x)v[l][k]=x}return v}
 function fill(v){document.querySelector('[name=lang][value='+(v.lang||'en')+']').checked=true;for(const l of['en','fa'])for(const k of T)$(l+'_'+k).value=(v[l]||{})[k]||'';for(const k of['date','start','end','venue','addr','host','rsvpBy'])$(k).value=v[k]||'';$('phone').value=v.phone?'+'+v.phone:'';if(v.tz)$('tz').value=v.tz;$('shamsi').checked=!!v.shamsi}
+let PH,PHU='';
+async function shrink(f){let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(x){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}const M=1100,s=Math.min(1,M/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);let q=.85,u=c.toDataURL('image/jpeg',q);while(u.length>1100000&&q>.4){q-=.15;u=c.toDataURL('image/jpeg',q)}return u}
+function phShow(u){PHU=u||'';const b=$('phv');b.style.backgroundImage=u?'url('+u+')':'';b.classList.toggle('has',!!u);$('phx').hidden=!u;send()}
+$('photo').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;$('err').textContent='';try{PH=await shrink(f);phShow(PH)}catch(x){$('err').textContent='Could not read this photo. Try a JPG or PNG. · این عکس خوانده نشد؛ JPG یا PNG امتحان کنید.'}ev.target.value=''};
+$('phx').onclick=()=>{PH='';phShow('')};
 const pv=$('pv');let ready=false;pv.src='/p/'+D.id;pv.onload=()=>{ready=true;send()};
-let tmr;function send(){document.body.className=lang();if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>pv.contentWindow.postMessage({inv:{design:D,data:data()},open:false},location.origin),150)}
+let tmr;function send(){document.body.className=lang();if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>pv.contentWindow.postMessage({inv:{design:D,data:Object.assign(data(),{photoUrl:PHU})},open:false},location.origin),150)}
 $('f').addEventListener('input',send);$('f').addEventListener('change',send);
-if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);send();show(ED.id,ED.key,true)}else $('err').textContent=j.error||'Not found'})}
+if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);if(j.data.photoUrl)phShow(j.data.photoUrl);send();show(ED.id,ED.key,true);loadR()}else $('err').textContent=j.error||'Not found'})}
 else{const pre=new URLSearchParams(location.search).get('code');if(pre)$('code').value=pre}
 function show(id,key,quiet){const s=location.origin+'/i/'+id;$('share').value=s;$('edit').value=location.origin+'/e/'+id+'?k='+key;$('sSms').href='sms:?&body='+encodeURIComponent(s);$('sWa').href='https://wa.me/?text='+encodeURIComponent(s);$('sNat').onclick=async()=>{try{await navigator.share({url:s})}catch(x){}};if(!navigator.share)$('sNat').style.display='none';const d=$('done');d.style.display='block';if(quiet){d.remove();$('f').before(d)}else d.scrollIntoView({behavior:'smooth'})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let RL=[];
+async function loadR(){if(!ED.id)return;try{const r=await fetch('/api/rsvps',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})});const j=await r.json();RL=j.list||[]}catch(x){return}
+ const y=RL.filter(x=>x.att),n=RL.filter(x=>!x.att),ppl=y.reduce((s,x)=>s+(x.cnt||1),0);
+ $('rsum').innerHTML='<span>✅ Coming · می‌آیند: '+ppl+' 👤</span><span>❌ Not coming · نمی‌آیند: '+n.length+'</span><span>📨 Replies · پاسخ‌ها: '+RL.length+'</span>';
+ $('rlist').innerHTML=RL.length?RL.map(x=>'<div class="rr"><div><b>'+esc(x.name)+'</b>'+(x.msg?'<i>'+esc(x.msg)+'</i>':'')+'</div><div>'+(x.att?'✅ '+x.cnt:'❌')+'</div></div>').join(''):'<div class="hint">No replies yet. · هنوز پاسخی نیامده.</div>'}
+$('rref').onclick=loadR;
+$('rcp').onclick=async()=>{const t=RL.map(x=>x.name+'\t'+(x.att?'Yes · '+x.cnt:'No')+(x.msg?'\t'+x.msg:'')).join('\n');try{await navigator.clipboard.writeText(t);$('rcp').textContent='✓'}catch(x){}};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.c);try{await navigator.clipboard.writeText(i.value);b.textContent='✓'}catch(e){i.select()}});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('err').textContent='';const v=data();const n=v.lang=='fa'?v.fa.name1:v.en.name1;if(!n){$('err').textContent='Please enter at least one name. · لطفاً دست‌کم یک اسم بنویسید.';return}
  if(D.rsvp!==false&&v.phone&&v.phone.length<8){$('err').textContent='Please check the phone number. · شماره را بررسی کنید.';return}
- $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');show(j.id||ED.id,j.key||ED.key)}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
+ $('go').disabled=true;try{const r=await fetch(ED.id?'/api/update':'/api/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key,code:$('code').value.trim(),d:D.id,data:v,photo:PH})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');PH=undefined;if(!ED.id){ED.id=j.id;ED.key=j.key;$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات'}show(ED.id,ED.key);loadR()}catch(err){$('err').textContent=err.message}finally{$('go').disabled=false}});
 document.body.className=lang();
 const same=(ED.designs||[]).filter(x=>x.occ&&x.occ==D.occ);
 function pick(id){const n=same.find(x=>x.id==id);if(!n)return;D=n;document.querySelectorAll('.th').forEach(b=>b.classList.toggle('on',b.dataset.id==D.id));placeholders();ready=false;pv.src='/p/'+D.id;$('rsvpBox').style.display=D.rsvp===false?'none':'';if(!ED.id)history.replaceState(null,'','/new/'+D.id+location.search)}
