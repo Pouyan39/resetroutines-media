@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Homeschool">
+<title>Homeschool Planner</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1F3A5F;--ink:#1c2533;--mute:#647084;--bg:#F5F1EA;--line:#e6dfd3;--org:#E8833A;--gold:#F2B33D;--red:#C0392B;--cream:#FFF4E2;--blue:#3E7CB1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:19px;font-weight:800} header small{opacity:.8;font-size:12px;display:block}
+header .hb{background:var(--org);color:#fff;border:0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{background:none;border:0;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;font-weight:600}
+nav button svg{width:24px;height:24px} nav button.on{color:var(--navy)}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:15px;margin:0 0 8px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:10px}.row:last-child{border-bottom:0}
+.muted{color:var(--mute);font-size:13px}
+.info{background:var(--cream);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:var(--navy);color:#fff;width:100%;margin-top:8px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.del{background:#fff;color:var(--red);border:1.5px solid var(--red)}.btn.org{background:var(--org)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btns{display:flex;gap:8px}.btns>*{flex:1;min-width:0}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:90px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;color:var(--ink)}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.datebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.datebar button{background:#fff;border:1.5px solid var(--line);border-radius:10px;width:42px;height:38px;font-size:18px}
+.datebar b{font-size:16px}
+.les{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.les:last-child{border-bottom:0}
+.les .chk{width:30px;height:30px;border-radius:9px;border:2.5px solid #c9c0b0;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;background:#fff}
+.les.done .chk{background:var(--org);border-color:var(--org)}
+.les .t{flex:1;min-width:0}.les .t b{display:block;font-size:15px}.les .t>span{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.les.done .t b{text-decoration:line-through;color:var(--mute)}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;background:var(--cream);color:#8a5a12}
+.att{display:flex;gap:6px;margin-top:8px}.att button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 2px;font-size:12px;font-weight:700;color:var(--mute)}
+.att button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat div{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--mute)}
+.bar{height:10px;background:#eee6d8;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--org);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-size:12px}
+.wk{overflow-x:auto}.wk table{min-width:560px}.wk td{vertical-align:top;font-size:12px}
+.wk .cell{border-radius:6px;padding:3px 5px;margin:2px 0;background:#f3eee5}.wk .cell.ok{background:#FBE3CF}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(20,25,35,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:90vh;overflow:auto}
+.colors{display:flex;gap:8px;flex-wrap:wrap}.colors span{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer}.colors span.on{border-color:var(--ink)}
+.days{display:flex;gap:6px}.days span{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:9px;padding:8px 0;font-weight:700;font-size:13px;cursor:pointer}.days span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* kid mode */
+#kid{position:fixed;inset:0;z-index:30;background:linear-gradient(180deg,#FFF4E2,#F5F1EA);overflow:auto;display:none}
+#kid .top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px 8px}
+#kid .top button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;color:var(--navy)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:18px}
+.pick button{border:0;border-radius:22px;padding:26px 10px;color:#fff;font-size:22px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.kc{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.kh{text-align:center;margin:6px 0 14px}.kh h2{margin:0;font-size:26px}.kh .stars{font-size:20px;font-weight:900;color:#a8650c;margin-top:4px}
+.big{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.07);border-left:8px solid var(--c)}
+.big .ic{width:46px;height:46px;border-radius:14px;border:3px solid #d8cfbf;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;background:#fff}
+.big.done{opacity:.75}.big.done .ic{background:var(--gold);border-color:var(--gold)}
+.big .t b{font-size:19px;display:block}.big .t span{font-size:14px;color:var(--mute)}
+.alldone{text-align:center;font-size:20px;font-weight:900;color:var(--navy);padding:16px;background:#fff;border-radius:20px;margin-bottom:12px}
+.rw{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.burst{position:fixed;font-size:34px;pointer-events:none;z-index:60;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translateY(-140px) scale(1.4);opacity:0}}
+/* report */
+.rep h1{font-size:22px;margin:0 0 4px;color:var(--navy)}.rep h3{margin:16px 0 6px;color:var(--navy);font-size:15px;border-bottom:2px solid var(--org);padding-bottom:4px}
+@media print{header,nav,.noprint,#kid{display:none!important}body{background:#fff}main{padding:0;max-width:none}.card{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div><h1 id="htitle">Homeschool Planner</h1><small id="hsub"></small></div><button class="hb" onclick="kidMode()">⭐ Kid Mode</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="kid"></div>
+<div class="toast" id="toast"></div>
+<script>
+const K='homeschool-planner-v1';
+const COLORS=['#3E7CB1','#E8833A','#8E5BB5','#D2453F','#2C8C99','#C98A12','#1F3A5F','#B5477F'];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let S, view='today', cur=todayStr(), kidSel=null, recTab='att', repKid=null, setTab='kids';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayStr(){return ds(new Date())}
+function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addD(s,n){const d=pd(s);d.setDate(d.getDate()+n);return ds(d)}
+function nice(s){const d=pd(s);return DN[d.getDay()]+', '+MN[d.getMonth()]+' '+d.getDate()}
+function blank(){const y=new Date().getFullYear(),m=new Date().getMonth();const sy=m>=6?y:y-1;
+ return{v:1,kids:[],subjects:[],log:{},grades:[],books:[],rewards:[{id:uid(),name:'Pick the movie',cost:20},{id:uid(),name:'30 min extra screen time',cost:15},{id:uid(),name:'Ice cream trip',cost:40}],spent:[],
+ set:{name:'Our Homeschool',yearStart:sy+'-08-15',yearEnd:(sy+1)+'-06-15',target:180,pin:'',schoolDays:[1,2,3,4,5]}}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}if(!S)S=blank();S.set=Object.assign(blank().set,S.set||{});['kids','subjects','grades','books','rewards','spent'].forEach(k=>S[k]=S[k]||[]);S.log=S.log||{}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save — storage full?')}}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1900)}
+const kid=id=>S.kids.find(k=>k.id===id);const sub=id=>S.subjects.find(s=>s.id===id);
+const kidSubs=kid=>S.subjects.filter(s=>s.kidId===kid);
+function dayLog(d,k){S.log[d]=S.log[d]||{};S.log[d][k]=S.log[d][k]||{items:{}};return S.log[d][k]}
+function peek(d,k){return (S.log[d]||{})[k]}
+function isSchoolDay(d){return S.set.schoolDays.includes(pd(d).getDay())}
+/* lessons for a kid on a date */
+function lessonsFor(k,d){
+ const dl=peek(d,k);const dow=pd(d).getDay();const out=[];
+ kidSubs(k).filter(s=>!s.loop).forEach(s=>{if((s.days||[]).includes(dow)||(dl&&dl.items[s.id]))out.push(s)});
+ const loops=kidSubs(k).filter(s=>s.loop);
+ loops.forEach(s=>{if(dl&&dl.items[s.id])out.push(s)});
+ if(loops.length&&isSchoolDay(d)){
+  let shown=dl&&dl.loop;
+  if(!shown&&d<todayStr())shown=[];
+  if(!shown){const K2=kid(k);const n=Math.min(K2.loopN||1,loops.length);shown=[];for(let i=0;i<n;i++)shown.push(loops[((K2.loopPos||0)+i)%loops.length].id);
+   if(d===todayStr()){dayLog(d,k).loop=shown;save()}}
+  shown.forEach(id=>{const s=sub(id);if(s&&!out.includes(s))out.push(s)});
+ }
+ return out}
+function lessonText(s,d,k){const it=(peek(d,k)||{items:{}}).items[s.id];if(it&&it.lesson!=null)return it.lesson;if(s.lessons&&s.lessons.length){const p=s.pos||0;return p<s.lessons.length?s.lessons[p]:'All lessons finished 🎉'}return ''}
+function toggleLesson(k,d,sid,fromKid){
+ const dl=dayLog(d,k);const s=sub(sid);const it=dl.items[sid];
+ if(it&&it.done){ if(it.li!=null&&s.lessons&&s.pos===it.li+1)s.pos=it.li; if(s.loop&&it.loopAdv){const K2=kid(k);K2.loopPos=Math.max(0,(K2.loopPos||0)-1)} delete dl.items[sid]; }
+ else{const n={done:true,mins:s.mins||30,note:''};if(s.lessons&&s.lessons.length&&(s.pos||0)<s.lessons.length){n.li=s.pos||0;n.lesson=s.lessons[n.li];s.pos=(s.pos||0)+1}
+  if(s.loop){const K2=kid(k);K2.loopPos=(K2.loopPos||0)+1;n.loopAdv=true}
+  dl.items[sid]=n;if(!dl.att)dl.att='P'}
+ save();return !(it&&it.done)}
+function presentDays(k,from,to){let n=0;for(const d in S.log){if(d<from||d>to)continue;const l=S.log[d][k];if(!l)continue;if(l.att==='P'||l.att==='F')n++}return n}
+function hoursBy(k,from,to){const h={};let t=0;for(const d in S.log){if(d<from||d>to)continue;const l=S.log[d][k];if(!l)continue;for(const sid in l.items){const it=l.items[sid];if(!it.done)continue;h[sid]=(h[sid]||0)+(+it.mins||0);t+=(+it.mins||0)}}return{h,t}}
+function earned(k){let n=0;for(const d in S.log){const l=S.log[d][k];if(l)n+=Object.values(l.items).filter(i=>i.done&&!i.ns).length}return n}
+function starBal(k){return earned(k)-S.spent.filter(x=>x.kidId===k).reduce((a,b)=>a+b.cost,0)}
+function letter(p){return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'}
+function avg(k,sid){const g=S.grades.filter(x=>x.kidId===k&&(!sid||x.subjId===sid));if(!g.length)return null;const a=g.reduce((s,x)=>s+(x.score/x.max)*100,0)/g.length;return Math.round(a)}
+/* ---------- nav ---------- */
+const IC={today:'<path d="M8 2v3M16 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="m9 15 2 2 4-4"/>',week:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 10v11M15 10v11"/>',records:'<path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6M8 15h4"/>',report:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',setup:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const NL={today:'Today',week:'Week',records:'Records',report:'Report',setup:'Setup'};
+function navR(){document.getElementById('nav').innerHTML=Object.keys(NL).map(v=>`<button class="${view===v?'on':''}" onclick="go('${v}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[v]}</svg>${NL[v]}</button>`).join('')}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){navR();document.getElementById('htitle').textContent=S.set.name||'Homeschool Planner';
+ document.getElementById('hsub').textContent=S.kids.length?S.kids.map(k=>k.name).join(' · '):'Homeschool Planner';
+ const a=document.getElementById('app');
+ if(!S.kids.length&&view!=='setup'){a.innerHTML=welcome();return}
+ a.innerHTML=({today:vToday,week:vWeek,records:vRecords,report:vReport,setup:vSetup})[view]()}
+function welcome(){return`<div class="card"><h2>👋 Welcome!</h2><p>Plan lessons for every child, track attendance and hours, record grades and books, and print a year-end report.</p>
+<button class="btn" onclick="setTab='kids';go('setup')">Add my children</button><button class="btn sec" onclick="example()">Explore with an example family</button>
+<p class="muted">Everything stays on this device. No account, no subscription. Use Setup → Backup to keep a copy.</p></div>`}
+/* ---------- today ---------- */
+function vToday(){
+ const d=cur;let h=`<div class="datebar"><button onclick="shift(-1)">‹</button><div style="text-align:center"><b>${nice(d)}</b>${d!==todayStr()?`<div><a href="#" onclick="cur=todayStr();render();return false" class="muted">Back to today</a></div>`:''}</div><button onclick="shift(1)">›</button></div>`;
+ if(!isSchoolDay(d))h+=`<div class="info">Not a school day in your schedule. You can still check off anything you did.</div>`;
+ S.kids.forEach(k=>{const ls=lessonsFor(k.id,d);const dl=peek(d,k.id)||{items:{},att:''};const done=ls.filter(s=>(dl.items[s.id]||{}).done).length;
+  h+=`<div class="card"><h2><span class="dot" style="background:${k.color}"></span>${esc(k.name)} <span class="muted" style="margin-left:auto">${done}/${ls.length} done · ⭐ ${starBal(k.id)}</span></h2>`;
+  if(!ls.length)h+=`<p class="muted">No lessons scheduled. Add subjects in Setup.</p>`;
+  ls.forEach(s=>{const it=dl.items[s.id];const lt=lessonText(s,d,k.id);
+   h+=`<div class="les ${it&&it.done?'done':''}"><div class="chk" onclick="tg('${k.id}','${s.id}')">${it&&it.done?'✓':''}</div><div class="t" onclick="editItem('${k.id}','${s.id}')"><b><span class="dot" style="background:${s.color};margin-right:6px"></span>${esc(s.name)} ${s.loop?'<span class="tag">LOOP</span>':''}</b><span>${esc(lt)||'&nbsp;'}${it&&it.note?' · 📝 '+esc(it.note):''}</span></div><span class="muted">${it&&it.done?(it.mins||0):(s.mins||30)}m</span></div>`});
+  h+=`<div class="att">${[['P','Present'],['A','Absent'],['S','Sick'],['F','Field trip']].map(([c,l])=>`<button class="${dl.att===c?'on':''}" onclick="setAtt('${k.id}','${c}')">${l}</button>`).join('')}</div></div>`});
+ return h}
+function shift(n){cur=addD(cur,n);render()}
+function tg(k,sid){const on=toggleLesson(k,cur,sid);render();if(on)toast('Done ✓ +1 ⭐')}
+function setAtt(k,c){const dl=dayLog(cur,k);dl.att=dl.att===c?'':c;save();render()}
+function editItem(k,sid){const s=sub(sid);const dl=dayLog(cur,k);const it=dl.items[sid];
+ modal(`<h2 style="margin-top:0">${esc(s.name)}</h2><p class="muted">${esc(kid(k).name)} · ${nice(cur)}</p>
+ <p><b>${esc(lessonText(s,cur,k))||'No lesson list for this subject'}</b></p>
+ <label>Minutes spent</label><input id="m_min" type="number" inputmode="numeric" value="${it?it.mins:(s.mins||30)}">
+ <label>Note (what you covered, pages, how it went)</label><textarea id="m_note">${esc(it?it.note:'')}</textarea>
+ <button class="btn" onclick="saveItem('${k}','${sid}')">${it&&it.done?'Save':'Mark done & save'}</button>
+ ${it&&it.done?`<button class="btn del" onclick="tg('${k}','${sid}');closeM()">Mark not done</button>`:''}
+ <button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function saveItem(k,sid){const dl=dayLog(cur,k);if(!(dl.items[sid]||{}).done)toggleLesson(k,cur,sid);const it=dl.items[sid];it.mins=+document.getElementById('m_min').value||0;it.note=document.getElementById('m_note').value.trim();save();closeM();render()}
+/* ---------- week ---------- */
+function monday(d){const x=pd(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return ds(x)}
+function vWeek(){const m=monday(cur);const days=[0,1,2,3,4,5,6].map(i=>addD(m,i)).filter(d=>isSchoolDay(d)||Object.keys(S.log[d]||{}).length);
+ let h=`<div class="datebar"><button onclick="cur=addD(cur,-7);render()">‹</button><b>Week of ${MN[pd(m).getMonth()]} ${pd(m).getDate()}</b><button onclick="cur=addD(cur,7);render()">›</button></div>`;
+ S.kids.forEach(k=>{h+=`<div class="card"><h2><span class="dot" style="background:${k.color}"></span>${esc(k.name)}</h2><div class="wk"><table><tr>${days.map(d=>`<th>${DN[pd(d).getDay()]} ${pd(d).getDate()}</th>`).join('')}</tr><tr>${days.map(d=>{const dl=peek(d,k.id)||{items:{}};return`<td>${lessonsFor(k.id,d).map(s=>`<div class="cell ${(dl.items[s.id]||{}).done?'ok':''}">${(dl.items[s.id]||{}).done?'✓ ':''}${esc(s.name)}</div>`).join('')}${dl.att&&dl.att!=='P'?`<div class="muted">${({A:'Absent',S:'Sick',F:'Field trip'})[dl.att]}</div>`:''}</td>`}).join('')}</tr></table></div></div>`});
+ return h}
+/* ---------- records ---------- */
+function vRecords(){if(!kidSel||!kid(kidSel))kidSel=S.kids[0].id;const k=kid(kidSel);
+ let h=`<div class="chips">${S.kids.map(x=>`<button class="chip ${x.id===kidSel?'on':''}" onclick="kidSel='${x.id}';render()">${esc(x.name)}</button>`).join('')}</div>
+ <div class="chips">${[['att','📅 Attendance'],['grades','📝 Grades'],['books','📚 Reading'],['lessons','✅ Lessons']].map(([t,l])=>`<button class="chip ${recTab===t?'on':''}" onclick="recTab='${t}';render()">${l}</button>`).join('')}</div>`;
+ const f=S.set.yearStart,t=S.set.yearEnd;
+ if(recTab==='att'){const p=presentDays(k.id,f,t);const hr=hoursBy(k.id,f,t);
+  h+=`<div class="stat"><div><b>${p}</b><span>days present</span></div><div><b>${Math.max(0,S.set.target-p)}</b><span>days to go</span></div><div><b>${(hr.t/60).toFixed(1)}</b><span>hours</span></div></div>
+  <div class="card"><h2>Progress to ${S.set.target} days</h2><div class="bar"><i style="width:${Math.min(100,p/S.set.target*100)}%"></i></div><p class="muted">School year ${nice(f)} – ${nice(t)}</p></div>
+  <div class="card"><h2>By month</h2><table><tr><th>Month</th><th>Present</th><th>Absent/Sick</th><th>Hours</th></tr>${months(f,t).map(([y,mo])=>{let pr=0,ab=0,mi=0;for(const d in S.log){const x=pd(d);if(x.getFullYear()!==y||x.getMonth()!==mo)continue;const l=S.log[d][k.id];if(!l)continue;if(l.att==='P'||l.att==='F')pr++;if(l.att==='A'||l.att==='S')ab++;Object.values(l.items).forEach(i=>{if(i.done)mi+=+i.mins||0})}return pr||ab||mi?`<tr><td>${MN[mo]} ${y}</td><td>${pr}</td><td>${ab}</td><td>${(mi/60).toFixed(1)}</td></tr>`:''}).join('')||'<tr><td colspan="4" class="muted">No days logged yet</td></tr>'}</table></div>
+  <div class="card"><h2>Hours by subject</h2>${kidSubs(k.id).map(s=>`<div class="row"><span><span class="dot" style="background:${s.color}"></span> ${esc(s.name)}</span><b>${((hr.h[s.id]||0)/60).toFixed(1)} h</b></div>`).join('')||'<p class="muted">No subjects</p>'}</div>`}
+ if(recTab==='grades'){const g=S.grades.filter(x=>x.kidId===k.id).sort((a,b)=>b.date.localeCompare(a.date));const o=avg(k.id);
+  h+=`<div class="card"><h2>Averages ${o!=null?`<span style="margin-left:auto">${o}% · ${letter(o)}</span>`:''}</h2>${kidSubs(k.id).map(s=>{const a=avg(k.id,s.id);return`<div class="row"><span><span class="dot" style="background:${s.color}"></span> ${esc(s.name)}</span><b>${a==null?'<span class="muted">—</span>':a+'% '+letter(a)}</b></div>`}).join('')}</div>
+  <button class="btn org" onclick="editGrade()">+ Add grade</button><div class="card" style="margin-top:12px"><h2>All grades</h2>${g.map(x=>`<div class="row" onclick="editGrade('${x.id}')"><span><b>${esc(x.title)}</b><br><span class="muted">${esc((sub(x.subjId)||{}).name||'')} · ${nice(x.date)}</span></span><b>${x.score}/${x.max} · ${letter(x.score/x.max*100)}</b></div>`).join('')||'<p class="muted">No grades yet</p>'}</div>`}
+ if(recTab==='books'){const b=S.books.filter(x=>x.kidId===k.id).sort((a,b)=>b.date.localeCompare(a.date));
+  h+=`<div class="stat"><div><b>${b.length}</b><span>books</span></div><div><b>${b.filter(x=>x.date>=f&&x.date<=t).length}</b><span>this year</span></div><div><b>${b.reduce((a,x)=>a+(+x.pages||0),0)}</b><span>pages</span></div></div>
+  <button class="btn org" onclick="editBook()">+ Add book</button><div class="card" style="margin-top:12px"><h2>Reading log</h2>${b.map(x=>`<div class="row" onclick="editBook('${x.id}')"><span><b>${esc(x.title)}</b><br><span class="muted">${esc(x.author)}${x.pages?' · '+x.pages+' p':''}</span></span><span class="muted">${nice(x.date)}</span></div>`).join('')||'<p class="muted">No books yet</p>'}</div>`}
+ if(recTab==='lessons'){h+=kidSubs(k.id).map(s=>{const n=s.lessons?s.lessons.length:0;const p=Math.min(s.pos||0,n);return`<div class="card"><h2><span class="dot" style="background:${s.color}"></span>${esc(s.name)}<span class="muted" style="margin-left:auto">${n?p+' / '+n:'no list'}</span></h2>${n?`<div class="bar"><i style="width:${p/n*100}%"></i></div><p class="muted">Next: ${esc(p<n?s.lessons[p]:'Finished 🎉')}</p>`:'<p class="muted">Add a lesson list to this subject in Setup to track progress.</p>'}</div>`}).join('')||'<p class="muted">No subjects</p>'}
+ return h}
+function months(f,t){const out=[];const a=pd(f),b=pd(t);let y=a.getFullYear(),m=a.getMonth();while(y<b.getFullYear()||(y===b.getFullYear()&&m<=b.getMonth())){out.push([y,m]);m++;if(m>11){m=0;y++}}return out}
+function editGrade(id){const g=id?S.grades.find(x=>x.id===id):{kidId:kidSel,subjId:(kidSubs(kidSel)[0]||{}).id,date:todayStr(),title:'',score:'',max:100};
+ modal(`<h2 style="margin-top:0">${id?'Edit':'Add'} grade</h2><label>Subject</label><select id="g_s">${kidSubs(kidSel).map(s=>`<option value="${s.id}" ${s.id===g.subjId?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+ <label>Assignment / test</label><input id="g_t" value="${esc(g.title)}" placeholder="Chapter 3 quiz"><div class="btns"><div><label>Score</label><input id="g_sc" type="number" inputmode="decimal" value="${g.score}"></div><div><label>Out of</label><input id="g_mx" type="number" inputmode="decimal" value="${g.max}"></div></div>
+ <label>Date</label><input id="g_d" type="date" value="${g.date}"><button class="btn" onclick="saveGrade('${id||''}')">Save</button>${id?`<button class="btn del" onclick="S.grades=S.grades.filter(x=>x.id!=='${id}');save();closeM();render()">Delete</button>`:''}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function saveGrade(id){const sc=parseFloat(document.getElementById('g_sc').value),mx=parseFloat(document.getElementById('g_mx').value);const t=document.getElementById('g_t').value.trim();const sj=document.getElementById('g_s').value;
+ if(!sj){toast('Add a subject first');return}if(!t||isNaN(sc)||!(mx>0)){toast('Fill in name, score and out of');return}
+ const o={id:id||uid(),kidId:kidSel,subjId:sj,title:t,score:sc,max:mx,date:document.getElementById('g_d').value||todayStr()};
+ if(id)S.grades=S.grades.map(x=>x.id===id?o:x);else S.grades.push(o);save();closeM();render()}
+function editBook(id){const b=id?S.books.find(x=>x.id===id):{title:'',author:'',pages:'',date:todayStr()};
+ modal(`<h2 style="margin-top:0">${id?'Edit':'Add'} book</h2><label>Title</label><input id="b_t" value="${esc(b.title)}"><label>Author</label><input id="b_a" value="${esc(b.author)}"><div class="btns"><div><label>Pages</label><input id="b_p" type="number" inputmode="numeric" value="${b.pages}"></div><div><label>Finished on</label><input id="b_d" type="date" value="${b.date}"></div></div>
+ <button class="btn" onclick="saveBook('${id||''}')">Save</button>${id?`<button class="btn del" onclick="S.books=S.books.filter(x=>x.id!=='${id}');save();closeM();render()">Delete</button>`:''}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function saveBook(id){const t=document.getElementById('b_t').value.trim();if(!t){toast('Add a title');return}const o={id:id||uid(),kidId:kidSel,title:t,author:document.getElementById('b_a').value.trim(),pages:+document.getElementById('b_p').value||'',date:document.getElementById('b_d').value||todayStr()};
+ if(id)S.books=S.books.map(x=>x.id===id?o:x);else S.books.push(o);save();closeM();render()}
+/* ---------- report ---------- */
+function vReport(){if(!repKid||!kid(repKid))repKid=S.kids[0].id;const k=kid(repKid);const f=S.set.yearStart,t=S.set.yearEnd;const hr=hoursBy(k.id,f,t);const p=presentDays(k.id,f,t);
+ let ab=0;for(const d in S.log){if(d<f||d>t)continue;const l=S.log[d][k.id];if(l&&(l.att==='A'||l.att==='S'))ab++}
+ const bk=S.books.filter(x=>x.kidId===k.id&&x.date>=f&&x.date<=t);const o=avg(k.id);
+ return`<div class="noprint"><div class="chips">${S.kids.map(x=>`<button class="chip ${x.id===repKid?'on':''}" onclick="repKid='${x.id}';render()">${esc(x.name)}</button>`).join('')}</div>
+ <div class="info">This report covers your school year (change dates in Setup). Tap Print / Save as PDF to keep it for your records or an evaluator.</div><button class="btn org" onclick="window.print()">🖨️ Print / Save as PDF</button><div style="height:12px"></div></div>
+ <div class="card rep"><h1>${esc(k.name)} — Homeschool Report</h1><div class="muted">${esc(S.set.name)} · ${k.grade?esc(k.grade)+' · ':''}School year ${nice(f)} – ${nice(t)}</div>
+ <h3>Attendance</h3><table><tr><td>Days present (incl. field trips)</td><td><b>${p}</b> of ${S.set.target} required</td></tr><tr><td>Days absent / sick</td><td>${ab}</td></tr><tr><td>Total instruction hours</td><td><b>${(hr.t/60).toFixed(1)}</b></td></tr></table>
+ <h3>Subjects</h3><table><tr><th>Subject</th><th>Hours</th><th>Lessons done</th><th>Grade</th></tr>${kidSubs(k.id).map(s=>{const a=avg(k.id,s.id);let ln=0;for(const d in S.log){if(d<f||d>t)continue;const l=S.log[d][k.id];if(l&&l.items[s.id]&&l.items[s.id].done)ln++}return`<tr><td>${esc(s.name)}</td><td>${((hr.h[s.id]||0)/60).toFixed(1)}</td><td>${ln}</td><td>${a==null?'—':a+'% ('+letter(a)+')'}</td></tr>`}).join('')}
+ ${o!=null?`<tr><td><b>Overall</b></td><td></td><td></td><td><b>${o}% (${letter(o)})</b></td></tr>`:''}</table>
+ <h3>Books read (${bk.length})</h3>${bk.length?`<table>${bk.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.author)}</td><td>${nice(x.date)}</td></tr>`).join('')}</table>`:'<p class="muted">No books logged</p>'}
+ <h3>Graded work</h3>${S.grades.filter(x=>x.kidId===k.id&&x.date>=f&&x.date<=t).length?`<table><tr><th>Date</th><th>Subject</th><th>Assignment</th><th>Score</th></tr>${S.grades.filter(x=>x.kidId===k.id&&x.date>=f&&x.date<=t).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<tr><td>${nice(x.date)}</td><td>${esc((sub(x.subjId)||{}).name||'')}</td><td>${esc(x.title)}</td><td>${x.score}/${x.max}</td></tr>`).join('')}</table>`:'<p class="muted">No grades logged</p>'}
+ <p class="muted" style="margin-top:18px">Generated ${nice(todayStr())} with Homeschool Planner</p></div>`}
+/* ---------- setup ---------- */
+function vSetup(){let h=`<div class="chips">${[['kids','👧 Children'],['subjects','📘 Subjects'],['rewards','🎁 Rewards'],['year','📅 School year'],['data','💾 Backup']].map(([t,l])=>`<button class="chip ${setTab===t?'on':''}" onclick="setTab='${t}';render()">${l}</button>`).join('')}</div>`;
+ if(setTab==='kids'){h+=`<div class="card"><h2>Children</h2>${S.kids.map(k=>`<div class="row" onclick="editKid('${k.id}')"><span><span class="dot" style="background:${k.color}"></span> <b>${esc(k.name)}</b> <span class="muted">${esc(k.grade||'')}</span></span><span class="muted">${kidSubs(k.id).length} subjects ›</span></div>`).join('')||'<p class="muted">No children yet</p>'}<button class="btn org" onclick="editKid()">+ Add child</button></div>
+ ${!S.kids.length?`<button class="btn sec" onclick="example()">Load example family instead</button>`:''}`}
+ if(setTab==='subjects'){if(!S.kids.length)return h+`<p class="muted">Add a child first.</p>`;if(!kidSel||!kid(kidSel))kidSel=S.kids[0].id;
+  h+=`<div class="chips">${S.kids.map(x=>`<button class="chip ${x.id===kidSel?'on':''}" onclick="kidSel='${x.id}';render()">${esc(x.name)}</button>`).join('')}</div>
+  <div class="card"><h2>${esc(kid(kidSel).name)}'s subjects</h2>${kidSubs(kidSel).map(s=>`<div class="row" onclick="editSub('${s.id}')"><span><span class="dot" style="background:${s.color}"></span> <b>${esc(s.name)}</b><br><span class="muted">${s.loop?'Loop subject':(s.days||[]).map(d=>DN[d]).join(' ')} · ${s.mins||30} min${s.lessons&&s.lessons.length?' · '+(s.pos||0)+'/'+s.lessons.length+' lessons':''}</span></span><span>›</span></div>`).join('')||'<p class="muted">No subjects yet</p>'}
+  <button class="btn org" onclick="editSub()">+ Add subject</button><button class="btn sec" onclick="copySubs()">Copy subjects from another child</button></div>
+  <div class="card"><h2>Loop schedule</h2><p class="muted">Loop subjects don't have fixed days. Each school day shows the next one(s) in the loop, so nothing gets skipped when life happens.</p><label>Loop subjects per day</label><select onchange="kid(kidSel).loopN=+this.value;save();toast('Saved')">${[1,2,3].map(n=>`<option ${((kid(kidSel).loopN||1)===n)?'selected':''}>${n}</option>`).join('')}</select></div>`}
+ if(setTab==='rewards'){h+=`<div class="card"><h2>Rewards kids can buy with stars</h2><p class="muted">Every finished lesson = 1 ⭐.</p>${S.rewards.map(r=>`<div class="row" onclick="editRew('${r.id}')"><b>${esc(r.name)}</b><span>⭐ ${r.cost} ›</span></div>`).join('')||'<p class="muted">No rewards</p>'}<button class="btn org" onclick="editRew()">+ Add reward</button></div>
+ <div class="card"><h2>Parent PIN</h2><p class="muted">If set, the PIN is needed to leave Kid Mode and to approve rewards.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="4–6 digits" value="${esc(S.set.pin)}"><button class="btn" onclick="const v=document.getElementById('pin').value.trim();if(v&&!/^\\d{4,6}$/.test(v)){toast('Use 4–6 digits');return}S.set.pin=v;save();toast(v?'PIN saved':'PIN removed')">Save PIN</button></div>
+ <div class="card"><h2>Reward history</h2>${S.spent.slice().reverse().slice(0,20).map(x=>`<div class="row"><span>${esc((kid(x.kidId)||{}).name||'')} — ${esc(x.name)}</span><span class="muted">-${x.cost} ⭐ · ${nice(x.date)}</span></div>`).join('')||'<p class="muted">Nothing redeemed yet</p>'}</div>`}
+ if(setTab==='year'){h+=`<div class="card"><h2>School year</h2><label>Homeschool name</label><input id="y_n" value="${esc(S.set.name)}"><div class="btns"><div><label>First day</label><input id="y_s" type="date" value="${S.set.yearStart}"></div><div><label>Last day</label><input id="y_e" type="date" value="${S.set.yearEnd}"></div></div>
+ <label>Required school days</label><input id="y_t" type="number" inputmode="numeric" value="${S.set.target}"><p class="muted">Check your state or province rules (many use 180 days).</p>
+ <label>School days of the week</label><div class="days" id="y_d">${[1,2,3,4,5,6,0].map(d=>`<span class="${S.set.schoolDays.includes(d)?'on':''}" data-d="${d}" onclick="this.classList.toggle('on')">${DN[d][0]}${DN[d][1]}</span>`).join('')}</div>
+ <button class="btn" onclick="saveYear()">Save</button></div>`}
+ if(setTab==='data'){h+=`<div class="card"><h2>Backup</h2><p class="muted">Your data is saved on this device only. Download a backup file regularly, and use it to move to a new phone or computer.</p><button class="btn" onclick="backup()">⬇️ Download backup</button><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="restore(this)"></div>
+ <div class="card"><h2>Install on your phone</h2><p class="muted"><b>iPhone/iPad:</b> open in Safari → Share → Add to Home Screen.<br><b>Android:</b> open in Chrome → ⋮ menu → Install app / Add to Home screen.<br><b>Computer:</b> Chrome or Edge → install icon in the address bar.</p></div>
+ <div class="card"><h2>Start over</h2><button class="btn sec" onclick="example()">Load example family</button><button class="btn del" onclick="if(confirmReset())resetAll()">Erase everything</button></div>`}
+ return h}
+function confirmReset(){return (prompt('Type ERASE to delete all data on this device')||'').trim().toUpperCase()==='ERASE'}
+function resetAll(){S=blank();save();view='today';render();toast('All data erased')}
+function saveYear(){const s=document.getElementById('y_s').value,e=document.getElementById('y_e').value;if(!s||!e||e<=s){toast('Last day must be after first day');return}
+ const dd=[...document.querySelectorAll('#y_d span.on')].map(x=>+x.dataset.d);if(!dd.length){toast('Pick at least one school day');return}
+ Object.assign(S.set,{name:document.getElementById('y_n').value.trim()||'Our Homeschool',yearStart:s,yearEnd:e,target:+document.getElementById('y_t').value||180,schoolDays:dd});save();render();toast('Saved')}
+function colorPick(id,c){return`<div class="colors" id="${id}">${COLORS.map(x=>`<span style="background:${x}" class="${x===c?'on':''}" data-c="${x}" onclick="[...this.parentNode.children].forEach(e=>e.classList.remove('on'));this.classList.add('on')"></span>`).join('')}</div>`}
+const picked=id=>(document.querySelector('#'+id+' span.on')||{}).dataset?.c||COLORS[0];
+function editKid(id){const k=id?kid(id):{name:'',grade:'',color:COLORS[S.kids.length%COLORS.length]};
+ modal(`<h2 style="margin-top:0">${id?'Edit':'Add'} child</h2><label>Name</label><input id="k_n" value="${esc(k.name)}"><label>Grade / level (optional)</label><input id="k_g" value="${esc(k.grade)}" placeholder="Grade 3"><label>Color</label>${colorPick('k_c',k.color)}
+ <button class="btn" onclick="saveKid('${id||''}')">Save</button>${id?`<button class="btn del" onclick="delKid('${id}')">Delete child and their records</button>`:''}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function saveKid(id){const n=document.getElementById('k_n').value.trim();if(!n){toast('Add a name');return}const o={name:n,grade:document.getElementById('k_g').value.trim(),color:picked('k_c')};
+ if(id)Object.assign(kid(id),o);else{const nk=Object.assign({id:uid(),loopPos:0,loopN:1},o);S.kids.push(nk);kidSel=nk.id}save();closeM();render();if(!id){toast('Added! Now add subjects');setTab='subjects';render()}}
+function delKid(id){if(!confirm('Delete this child and all their records?'))return;S.kids=S.kids.filter(k=>k.id!==id);S.subjects=S.subjects.filter(s=>s.kidId!==id);S.grades=S.grades.filter(g=>g.kidId!==id);S.books=S.books.filter(b=>b.kidId!==id);S.spent=S.spent.filter(x=>x.kidId!==id);for(const d in S.log)delete S.log[d][id];save();closeM();render()}
+function editSub(id){const s=id?sub(id):{name:'',color:COLORS[kidSubs(kidSel).length%COLORS.length],days:[1,2,3,4,5],mins:30,loop:false,lessons:[],pos:0};
+ modal(`<h2 style="margin-top:0">${id?'Edit':'Add'} subject</h2><label>Subject name</label><input id="s_n" value="${esc(s.name)}" placeholder="Math"><label>Color</label>${colorPick('s_c',s.color)}
+ <label>Minutes per lesson</label><input id="s_m" type="number" inputmode="numeric" value="${s.mins||30}">
+ <label><input type="checkbox" id="s_l" style="width:auto" ${s.loop?'checked':''} onchange="document.getElementById('s_dw').style.display=this.checked?'none':'block'"> Loop subject (no fixed days)</label>
+ <div id="s_dw" style="display:${s.loop?'none':'block'}"><label>Days</label><div class="days" id="s_d">${[1,2,3,4,5,6,0].map(d=>`<span class="${(s.days||[]).includes(d)?'on':''}" data-d="${d}" onclick="this.classList.toggle('on')">${DN[d][0]}${DN[d][1]}</span>`).join('')}</div></div>
+ <label>Lesson list (optional, one per line — the next one shows up each time)</label><textarea id="s_ls" placeholder="Lesson 1: Place value&#10;Lesson 2: Adding 3-digit numbers">${esc((s.lessons||[]).join('\n'))}</textarea>
+ <div class="btns"><button class="btn sm sec" onclick="fillNums()">Auto-fill Lesson 1–N</button></div>
+ ${id&&s.lessons&&s.lessons.length?`<label>Next lesson number</label><input id="s_p" type="number" inputmode="numeric" value="${(s.pos||0)+1}">`:''}
+ <button class="btn" onclick="saveSub('${id||''}')">Save</button>${id?`<button class="btn del" onclick="delSub('${id}')">Delete subject</button>`:''}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function fillNums(){const n=parseInt(prompt('How many lessons?','36'));if(!(n>0))return;const nm=document.getElementById('s_n').value.trim()||'Lesson';document.getElementById('s_ls').value=Array.from({length:Math.min(n,400)},(_,i)=>nm+' — Lesson '+(i+1)).join('\n')}
+function saveSub(id){const n=document.getElementById('s_n').value.trim();if(!n){toast('Add a subject name');return}const loop=document.getElementById('s_l').checked;const days=[...document.querySelectorAll('#s_d span.on')].map(x=>+x.dataset.d);
+ if(!loop&&!days.length){toast('Pick days or make it a loop subject');return}
+ const ls=document.getElementById('s_ls').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ const o={name:n,color:picked('s_c'),mins:+document.getElementById('s_m').value||30,loop,days,lessons:ls};
+ const pe=document.getElementById('s_p');
+ if(id){const s=sub(id);Object.assign(s,o);if(pe)s.pos=Math.max(0,Math.min(ls.length,(+pe.value||1)-1));else s.pos=Math.min(s.pos||0,ls.length)}else S.subjects.push(Object.assign({id:uid(),kidId:kidSel,pos:0},o));
+ save();closeM();render()}
+function delSub(id){if(!confirm('Delete this subject? Its grades stay in the report as unnamed.'))return;S.subjects=S.subjects.filter(s=>s.id!==id);save();closeM();render()}
+function copySubs(){const others=S.kids.filter(k=>k.id!==kidSel&&kidSubs(k.id).length);if(!others.length){toast('No other child has subjects yet');return}
+ modal(`<h2 style="margin-top:0">Copy subjects from…</h2>${others.map(k=>`<button class="btn sec" onclick="doCopy('${k.id}')">${esc(k.name)} (${kidSubs(k.id).length})</button>`).join('')}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function doCopy(from){kidSubs(from).forEach(s=>S.subjects.push(Object.assign({},s,{id:uid(),kidId:kidSel,pos:0,lessons:[...(s.lessons||[])],days:[...(s.days||[])]})));save();closeM();render();toast('Copied')}
+function editRew(id){const r=id?S.rewards.find(x=>x.id===id):{name:'',cost:20};
+ modal(`<h2 style="margin-top:0">${id?'Edit':'Add'} reward</h2><label>Reward</label><input id="r_n" value="${esc(r.name)}"><label>Cost in stars</label><input id="r_c" type="number" inputmode="numeric" value="${r.cost}">
+ <button class="btn" onclick="saveRew('${id||''}')">Save</button>${id?`<button class="btn del" onclick="S.rewards=S.rewards.filter(x=>x.id!=='${id}');save();closeM();render()">Delete</button>`:''}<button class="btn sec" onclick="closeM()">Cancel</button>`)}
+function saveRew(id){const n=document.getElementById('r_n').value.trim(),c=+document.getElementById('r_c').value;if(!n||!(c>0)){toast('Add a name and cost');return}if(id)Object.assign(S.rewards.find(x=>x.id===id),{name:n,cost:c});else S.rewards.push({id:uid(),name:n,cost:c});save();closeM();render()}
+function backup(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='homeschool-backup-'+todayStr()+'.json';a.click();toast('Backup downloaded')}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.kids))throw 0;if(!confirm('Replace all data on this device with this backup?'))return;S=o;load2();save();render();toast('Restored')}catch(e){toast('That file is not a Homeschool Planner backup')}};r.readAsText(f)}
+function load2(){S.set=Object.assign(blank().set,S.set||{});['kids','subjects','grades','books','rewards','spent'].forEach(k=>S[k]=S[k]||[]);S.log=S.log||{}}
+/* ---------- modal ---------- */
+function modal(html){closeM();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div class="sheet">${html}</div>`;m.onclick=e=>{if(e.target===m)closeM()};document.body.appendChild(m)}
+function closeM(){const m=document.getElementById('modal');if(m)m.remove()}
+/* ---------- kid mode ---------- */
+let kmKid=null;
+function kidMode(){if(!S.kids.length){toast('Add a child first');return}kmKid=S.kids.length===1?S.kids[0].id:null;document.getElementById('kid').style.display='block';kr()}
+function kr(){const el=document.getElementById('kid');
+ if(!kmKid){el.innerHTML=`<div class="top"><b style="font-size:20px;color:var(--navy)">Who's learning today?</b><button onclick="exitKid()">Exit</button></div><div class="pick">${S.kids.map(k=>`<button style="background:${k.color}" onclick="kmKid='${k.id}';kr()">${esc(k.name)}<div style="font-size:15px;margin-top:6px">⭐ ${starBal(k.id)}</div></button>`).join('')}</div>`;return}
+ const k=kid(kmKid);const d=todayStr();const ls=lessonsFor(k.id,d);const dl=peek(d,k.id)||{items:{}};const done=ls.filter(s=>(dl.items[s.id]||{}).done).length;
+ el.innerHTML=`<div class="top">${S.kids.length>1?`<button onclick="kmKid=null;kr()">‹ Switch</button>`:'<span></span>'}<button onclick="exitKid()">Exit</button></div><div class="kc">
+ <div class="kh"><h2>Hi ${esc(k.name)}! 👋</h2><div class="muted">${nice(d)}</div><div class="stars">⭐ ${starBal(k.id)} stars</div></div>
+ ${ls.length&&done===ls.length?`<div class="alldone">🎉 All done for today! Great job!</div>`:''}
+ ${ls.map(s=>{const it=dl.items[s.id];return`<div class="big ${it&&it.done?'done':''}" style="--c:${s.color}" onclick="ktg(event,'${s.id}')"><div class="ic">${it&&it.done?'⭐':''}</div><div class="t"><b>${esc(s.name)}</b><span>${esc(lessonText(s,d,k.id))}</span></div></div>`}).join('')||'<div class="alldone">No lessons today 🌤️</div>'}
+ <h3 style="color:var(--navy);margin:20px 4px 8px">🎁 Rewards</h3>${S.rewards.map(r=>`<div class="rw"><span><b>${esc(r.name)}</b><br><span class="muted">⭐ ${r.cost}</span></span><button class="btn sm ${starBal(k.id)>=r.cost?'org':'sec'}" onclick="kRedeem('${r.id}')">${starBal(k.id)>=r.cost?'Get it!':'Need '+(r.cost-starBal(k.id))+' more'}</button></div>`).join('')}</div>`}
+function ktg(e,sid){const on=toggleLesson(kmKid,todayStr(),sid,true);if(on){for(let i=0;i<5;i++){const b=document.createElement('div');b.className='burst';b.textContent='⭐';b.style.left=(e.clientX-17+(Math.random()*80-40))+'px';b.style.top=(e.clientY-17)+'px';b.style.animationDelay=(i*.06)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}}kr();render()}
+function askPin(cb){if(!S.set.pin){cb();return}const p=prompt('Parent PIN');if(p===null)return;if(p===S.set.pin)cb();else toast('Wrong PIN')}
+function kRedeem(rid){const r=S.rewards.find(x=>x.id===rid);if(starBal(kmKid)<r.cost){toast('Keep going! You need '+(r.cost-starBal(kmKid))+' more ⭐');return}
+ askPin(()=>{S.spent.push({id:uid(),kidId:kmKid,name:r.name,cost:r.cost,date:todayStr()});save();kr();render();toast('🎁 Enjoy: '+r.name)})}
+function exitKid(){askPin(()=>{document.getElementById('kid').style.display='none';render()})}
+/* ---------- example ---------- */
+function example(){if(S.kids.length&&!confirm('Replace your data with the example family?'))return;
+ S=blank();const t=todayStr();const y=pd(t);const sy=y.getMonth()>=6?y.getFullYear():y.getFullYear()-1;S.set.yearStart=sy+'-08-18';S.set.yearEnd=(sy+1)+'-06-12';S.set.name='The Carter Homeschool';
+ const mk=(n,g,c)=>{const k={id:uid(),name:n,grade:g,color:c,loopPos:0,loopN:1};S.kids.push(k);return k.id};
+ const e=mk('Emma','Grade 5','#3E7CB1'),n=mk('Noah','Grade 3','#E8833A'),l=mk('Lily','Kindergarten','#8E5BB5');
+ const ms=(k,name,c,days,mins,lessons,loop)=>{const s={id:uid(),kidId:k,name,color:c,days,mins,loop:!!loop,lessons:lessons||[],pos:0};S.subjects.push(s);return s};
+ const L=(p,n)=>Array.from({length:n},(_,i)=>p+' '+(i+1));
+ const W=[1,2,3,4,5],MWF=[1,3,5],TT=[2,4];
+ const es=[ms(e,'Math','#3E7CB1',W,45,L('Lesson',140)),ms(e,'Language Arts','#D2453F',W,40,L('Unit 2 · Lesson',90)),ms(e,'Science','#2C8C99',MWF,40,['Plants: parts of a flower','Plants: photosynthesis','Plants: seeds & germination','Plants: experiment day','Animals: vertebrates','Animals: invertebrates','Animals: food chains','Animals: habitats','Earth: rocks & minerals','Earth: the water cycle','Earth: weather','Earth: volcanoes','Space: the solar system','Space: the moon','Space: stars']),ms(e,'History','#C98A12',TT,40,['Ancient Egypt: the Nile','Ancient Egypt: pyramids','Ancient Egypt: daily life','Ancient Greece: city-states','Ancient Greece: the Olympics','Ancient Greece: myths','Rome: the Republic','Rome: the Empire','Rome: roads & aqueducts','Middle Ages: castles']),ms(e,'Art','#B5477F',[],30,[],true),ms(e,'Music','#8E5BB5',[],30,[],true),ms(e,'Spanish','#1F3A5F',[],20,[],true)];
+ const ns=[ms(n,'Math','#E8833A',W,35,L('Lesson',140)),ms(n,'Reading','#D2453F',W,30,L('Reader · Chapter',60)),ms(n,'Spelling','#3E7CB1',[1,2,3,4],15,L('List',36)),ms(n,'Science','#2C8C99',MWF,30,['Magnets: push & pull','Magnets: experiment','Simple machines: levers','Simple machines: pulleys','Weather: clouds','Weather: rain gauge','Our solar system','The moon','Insects: life cycle','Insects: bug hunt','Habitats: forest','Habitats: ocean','Habitats: desert']),ms(n,'Art','#B5477F',[],30,[],true),ms(n,'PE','#C98A12',[],30,[],true)];
+ const ls=[ms(l,'Phonics','#8E5BB5',W,20,L('Lesson',100)),ms(l,'Math','#E8833A',W,20,L('Lesson',100)),ms(l,'Read-aloud','#D2453F',W,15,[]),ms(l,'Nature walk','#2C8C99',[5],30,[])];
+ // past 15 school days of logs
+ let d=t,cnt=0;const notes=['Went well','Needed extra practice','Finished early','Did half, finish tomorrow',''];
+ const days=[];while(days.length<15){d=addD(d,-1);if(isSchoolDay(d))days.push(d)}days.reverse();
+ days.forEach((dd,i)=>{S.kids.forEach(k=>{if(k.id===n&&i===6){dayLog(dd,k.id).att='S';return}const lp=kidSubs(k.id).filter(s=>s.loop);if(lp.length)dayLog(dd,k.id).loop=[lp[(k.loopPos||0)%lp.length].id];lessonsFor(k.id,dd).forEach(s=>{if(Math.random()<0.9){toggleLesson(k.id,dd,s.id);const it=S.log[dd][k.id].items[s.id];it.mins=(s.mins||30)+[-5,0,0,5,10][i%5];it.note=notes[(i+s.name.length)%5]}});const lg=peek(dd,k.id);if(lg){lg.att=i===10&&k.id===e?'F':'P'}})});
+ // rough earlier attendance so totals look like mid-year
+ let d2=S.set.yearStart;while(d2<days[0]){if(isSchoolDay(d2)&&Math.random()<0.93){S.kids.forEach(k=>{S.log[d2]=S.log[d2]||{};S.log[d2][k.id]={att:'P',items:{}};kidSubs(k.id).filter(s=>!s.loop&&s.days.includes(pd(d2).getDay())).forEach(s=>S.log[d2][k.id].items[s.id]={done:true,mins:s.mins,note:'',ns:true});const lp=kidSubs(k.id).filter(s=>s.loop);if(lp.length){const x=lp[Math.floor(Math.random()*lp.length)];S.log[d2][k.id].items[x.id]={done:true,mins:x.mins,note:'',ns:true}}})}d2=addD(d2,1)}
+ // advance lesson pointers to look mid-year
+ S.subjects.forEach(s=>{if(!s.lessons.length)return;let c=0;for(const d in S.log){const l=S.log[d][s.kidId];if(l&&l.items[s.id]&&l.items[s.id].done)c++}s.pos=Math.min(s.lessons.length-3,c)});
+ const g=(k,s,title,sc,mx,dd)=>S.grades.push({id:uid(),kidId:k,subjId:s.id,title,score:sc,max:mx,date:dd});
+ g(e,es[0],'Chapter 4 test',46,50,days[2]);g(e,es[0],'Fractions quiz',18,20,days[8]);g(e,es[0],'Decimals quiz',17,20,days[13]);g(e,es[1],'Book report: Charlotte\'s Web',88,100,days[5]);g(e,es[1],'Spelling test',19,20,days[11]);g(e,es[2],'Flower diagram',9,10,days[4]);g(e,es[3],'Egypt map project',47,50,days[9]);
+ g(n,ns[0],'Addition timed test',27,30,days[3]);g(n,ns[0],'Chapter 3 test',41,50,days[12]);g(n,ns[2],'List 12',9,10,days[7]);g(n,ns[2],'List 13',10,10,days[14]);g(n,ns[3],'Magnet worksheet',8,10,days[6]);
+ g(l,ls[0],'Short vowels check',9,10,days[10]);g(l,ls[1],'Counting to 50',10,10,days[12]);
+ const b=(k,title,author,pages,dd)=>S.books.push({id:uid(),kidId:k,title,author,pages,date:dd});
+ b(e,'Charlotte\'s Web','E. B. White',192,days[4]);b(e,'Hatchet','Gary Paulsen',195,days[12]);b(e,'The Wild Robot','Peter Brown',279,addD(days[0],-20));b(e,'Wonder','R. J. Palacio',310,addD(days[0],-45));
+ b(n,'Magic Tree House #1','Mary Pope Osborne',68,days[6]);b(n,'Frog and Toad Together','Arnold Lobel',64,days[11]);b(n,'Dog Man','Dav Pilkey',240,addD(days[0],-15));
+ b(l,'The Very Hungry Caterpillar','Eric Carle',26,days[9]);b(l,'Goodnight Moon','Margaret Wise Brown',32,days[13]);
+ S.spent.push({id:uid(),kidId:n,name:'Pick the movie',cost:20,date:days[9]});
+ save();cur=todayStr();view='today';render();toast('Example family loaded')}
+load();render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
