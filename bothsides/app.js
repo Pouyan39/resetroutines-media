@@ -785,6 +785,7 @@ function renderWelcome() {
   else h += `<section class="hero">${venn({ p1: 'Both', p2: 'Sides' }, ' ')}<div class="hd"><b>${esc(t('tagline'))}</b></div></section><div class="card"><p class="lead">${t('welcomeTxt')}</p><ul class="feat">${['feat1', 'feat2', 'feat3', 'feat4'].map(k => `<li>${t(k)}</li>`).join('')}</ul><div class="choice"><button class="btn" data-a="w" data-v="new">${t('new')}</button><button class="btn ghost" data-a="w" data-v="key">${t('haveKey')}</button><a class="btn ghost" href="/demo">${t('tryDemo')}</a></div></div>`;
   app.innerHTML = h + '</main>';
 }
+const EVT = { es: ['Ceremonia', 'Recepción'], fr: ['Cérémonie', 'Réception'], it: ['Cerimonia', 'Ricevimento'], pt: ['Cerimônia', 'Recepção'], de: ['Trauung', 'Hochzeitsfeier'], pl: ['Ceremonia', 'Przyjęcie weselne'], zh: ['婚礼仪式', '婚宴'], vi: ['Lễ cưới', 'Tiệc cưới'], hi: ['विवाह समारोह', 'स्वागत समारोह'], ar: ['مراسم الزفاف', 'حفل الاستقبال'], fa: ['مراسم عقد', 'جشن عروسی'] };
 function seedOf(v) {
   const st = { cur: v.cur || 'USD', door: 0, mis: 0, start: todayISO() }, out = [{ s: 'settings', id: 'main', d: st }];
   ['p1', 'p2', 'date', 'l2'].forEach(k => { if (v[k]) st[k] = v[k]; });
@@ -793,7 +794,8 @@ function seedOf(v) {
   MIS.forEach((m, i) => out.push({ s: 'mission', id: 'm' + pad(i), d: { t: m } }));
   PROG.forEach((p, i) => out.push({ s: 'program', id: 'p' + pad(i), d: { time: p[0], t: p[1] } }));
   LISTS.forEach(l => l[2].forEach((x, i) => out.push({ s: 'list', id: l[0] + pad(i), d: { l: l[0], t: x } })));
-  [['e1', 'Ceremony'], ['e2', 'Reception']].forEach(e => out.push({ s: 'event', id: e[0], d: Object.assign({ t: e[1] }, v.date ? { date: v.date } : {}) }));
+  const e2 = EVT[v.l2] || [];
+  [['e1', 'Ceremony'], ['e2', 'Reception']].forEach((e, i) => out.push({ s: 'event', id: e[0], d: Object.assign({ t: e[1] }, e2[i] ? { t2: e2[i] } : {}, v.date ? { date: v.date } : {}) }));
   return out;
 }
 
