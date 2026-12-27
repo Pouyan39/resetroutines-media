@@ -13,10 +13,11 @@ var X = {
   'bod.woff2': [CDN + '@fontsource-variable/bodoni-moda@6.0.0/files/bodoni-moda-latin-wght-normal.woff2', 'font/woff2'],
   'bodx.woff2': [CDN + '@fontsource-variable/bodoni-moda@6.0.0/files/bodoni-moda-latin-ext-wght-normal.woff2', 'font/woff2'],
   'bodi.woff2': [CDN + '@fontsource-variable/bodoni-moda@6.0.0/files/bodoni-moda-latin-wght-italic.woff2', 'font/woff2'],
+  'pin.woff2': [CDN + '@fontsource/pinyon-script@6.0.1/files/pinyon-script-latin-400-normal.woff2', 'font/woff2'],
   'vazir.woff2': [CDN + 'vazirmatn@33.0.3/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2', 'font/woff2']
 };
-var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3b1a3f"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Both Sides"><title>Both Sides \u00b7 Wedding Planner</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/app.css?v=__V__"></head><body><div id="app"><div class="boot"></div></div><div id="modal"></div><div id="toast"></div><div id="print"></div><script src="/x/qr.js"></script><script src="/app.js?v=__V__"></script></body></html>';
-var MANIFEST = JSON.stringify({ name: 'Both Sides \u00b7 Wedding Planner', short_name: 'Both Sides', start_url: '/', display: 'standalone', background_color: '#f7f4f8', theme_color: '#3b1a3f', icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3b312a"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Both Sides"><title>Both Sides \u00b7 Wedding Planner</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/app.css?v=__V__"></head><body><div id="app"><div class="boot"></div></div><div id="modal"></div><div id="toast"></div><div id="print"></div><script src="/x/qr.js"></script><script src="/app.js?v=__V__"></script></body></html>';
+var MANIFEST = JSON.stringify({ name: 'Both Sides \u00b7 Wedding Planner', short_name: 'Both Sides', start_url: '/', display: 'standalone', background_color: '#fbf8f3', theme_color: '#3b312a', icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }] });
 var CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
 function rnd(n) { var b = crypto.getRandomValues(new Uint8Array(n)), s = ''; for (var i = 0; i < n; i++) s += AL[b[i] & 31]; return s; }
@@ -245,9 +246,9 @@ async function frontFile(env, ctx, name) {
   return new Response('missing', { status: 404 });
 }
 async function img(env, name) {
-  if (!/^[a-z0-9-]{1,40}\.png$/.test(name)) return new Response('not found', { status: 404 });
+  if (!/^[a-z0-9-]{1,40}\.(png|jpg)$/.test(name)) return new Response('not found', { status: 404 });
   var r = await fetch(env.ASSET_BASE + 'img/' + name, { cf: { cacheTtl: 604800, cacheEverything: true } });
-  return r.ok ? new Response(r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=604800' } }) : new Response('not found', { status: 404 });
+  return r.ok ? new Response(r.body, { headers: { 'content-type': /jpg$/.test(name) ? 'image/jpeg' : 'image/png', 'cache-control': 'public, max-age=604800' } }) : new Response('not found', { status: 404 });
 }
 async function asset(env, k) {
   var x = X[k]; if (!x) return new Response('not found', { status: 404 });
