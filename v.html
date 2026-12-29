@@ -67,12 +67,12 @@ body.opened .r{opacity:1;transform:none}
 .rsvp{margin-top:22px;padding:20px 16px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 12%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)))}
 .rsvp h3{font:700 22px/1.4 var(--fh),Vazirmatn;color:var(--b)}.rsvp h3 span{font-family:var(--fs),Vazirmatn;color:var(--a);font-size:1.15em}
 .ph{font:700 24px/1.4 var(--fh);color:var(--ink);direction:ltr}
-.by{display:inline-block;margin-top:4px;padding:5px 16px;border-radius:99px;background:var(--flap);color:#fff;font:700 14px/1.4 var(--fh),Vazirmatn}
+.by{display:inline-block;margin-top:4px;padding:5px 16px;border-radius:99px;background:var(--flap);color:var(--onflap,#fff);font:700 14px/1.4 var(--fh),Vazirmatn}
 .rsvp p{font:600 13px/1.6 var(--fb),Vazirmatn;color:color-mix(in srgb,var(--ink) 80%,var(--card));margin:12px 0}
 .rsvp input{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--soft);background:color-mix(in srgb,var(--ink) 7%,var(--card));color:var(--ink);font:600 16px var(--fb),Vazirmatn;outline:none;text-align:center}.rsvp input::placeholder,.rsvp textarea::placeholder{color:color-mix(in srgb,var(--ink) 55%,var(--card))}
 .rsvp input:focus{border-color:var(--a)}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.yes{background:var(--a);color:#fff}
+.yes{background:var(--a);color:var(--ona,#fff)}
 .no{background:#fff}
 .alt{margin-top:10px;font:600 12px/1.6 var(--fb),Vazirmatn;color:color-mix(in srgb,var(--ink) 70%,#fff)}.alt a{color:var(--a);font-weight:800}
 .foot{margin-top:24px;font:700 34px/1.2 var(--fs),Lalezar;color:var(--a)}
@@ -83,14 +83,14 @@ body.opened .r{opacity:1;transform:none}
 .epho img{width:100%;height:100%;object-fit:cover}
 .rq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rq button{min-height:56px;border-radius:18px;border:2px solid var(--soft);background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--c);font:700 16px/1.3 var(--fh),Vazirmatn;cursor:pointer}
-.rq button.on{background:var(--a);border-color:var(--a);color:#fff}
+.rq button.on{background:var(--a);border-color:var(--a);color:var(--ona,#fff)}
 .rq button.off.on{background:var(--c);border-color:var(--c)}
 .cnt{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
 .cnt button{width:46px;height:46px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--a);font:700 24px/1 var(--fh);box-shadow:0 3px 10px #0002;cursor:pointer}
 .cnt b{font:700 30px/1 var(--fh);color:var(--a);min-width:44px}
 .cntl{font:600 13px/1.5 var(--fb),Vazirmatn;color:color-mix(in srgb,var(--ink) 80%,var(--card));margin-top:12px}
 .rsvp textarea{width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;border:2px solid var(--soft);background:color-mix(in srgb,var(--ink) 7%,var(--card));color:var(--ink);font:600 15px var(--fb),Vazirmatn;outline:none;resize:none}
-.sendr{width:100%;margin-top:14px;min-height:58px;border:0;border-radius:18px;background:var(--a);color:#fff;font:700 18px/1.2 var(--fh),Vazirmatn;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 40%,transparent)}
+.sendr{width:100%;margin-top:14px;min-height:58px;border:0;border-radius:18px;background:var(--a);color:var(--ona,#fff);font:700 18px/1.2 var(--fh),Vazirmatn;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 40%,transparent)}
 .sendr:disabled{opacity:.55}
 .rvl{margin:0 0 18px;padding:18px 12px;border-radius:22px;text-align:center;color:#fff;animation:rvp 1.2s ease-out}.rvl.b{background:linear-gradient(135deg,#4a90d9,#7fb6ec)}.rvl.g{background:linear-gradient(135deg,#9b7bd4,#c4a8ec)}.rvl .rk{font:700 12px/1 var(--fb),Vazirmatn;letter-spacing:.25em;opacity:.9}.rvl .rt{font:800 44px/1.15 var(--fh),Vazirmatn;margin-top:8px}.rvl .rt2{font:800 26px/1.3 Vazirmatn}@keyframes rvp{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 .rq.tm button.on:first-child{background:#4a90d9;border-color:#4a90d9;color:#fff}.rq.tm button.on:last-child{background:#9b7bd4;border-color:#9b7bd4;color:#fff}
