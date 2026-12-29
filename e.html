@@ -41,6 +41,7 @@ button.go:disabled{opacity:.6}
 .warn{font-size:13px;color:#7a5a00;background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:6px}
 details summary{cursor:pointer;font-weight:800}
 .lng-en,.lng-fa{display:none}body.en .lng-en,body.both .lng-en,body.fa .lng-fa,body.both .lng-fa{display:block}
+html.intl .fa,html.intl .lng-fa,html.intl #langBox,html.intl #shamsiRow{display:none!important}
 </style></head><body class="en">
 <div class="wrap">
 <div>
@@ -53,7 +54,7 @@ details summary{cursor:pointer;font-weight:800}
 <fieldset id="photoBox"><legend>Photo <small>(optional)</small> · عکس (اختیاری)</legend>
 <div class="phw"><div class="phv" id="phv">📷</div><div><label class="pbtn" for="photo">Add a photo · افزودن عکس</label><input id="photo" type="file" accept="image/*" hidden><button type="button" id="phx" class="pdel" hidden>Remove · حذف</button>
 <div class="hint">A clear photo of the birthday person. Guests will see it. · یک عکس واضح؛ مهمان‌ها آن را می‌بینند.</div></div></div></fieldset>
-<fieldset><legend>Language · زبان کارت</legend>
+<fieldset id="langBox"><legend>Language · زبان کارت</legend>
 <div class="seg"><label><input type="radio" name="lang" value="en" checked> English</label><label><input type="radio" name="lang" value="fa"> فارسی</label><label><input type="radio" name="lang" value="both"> English + فارسی</label></div></fieldset>
 <fieldset><legend>Names · اسم‌ها</legend>
 <div class="lng-en"><div class="two"><div><label for="en_name1">Name 1</label><input id="en_name1" maxlength="40"></div><div><label for="en_name2">Name 2 <small>(optional)</small></label><input id="en_name2" maxlength="40"></div></div></div>
@@ -71,7 +72,7 @@ details summary{cursor:pointer;font-weight:800}
 </fieldset>
 <fieldset><legend>When · زمان</legend>
 <div class="three"><div><label for="date">Date · تاریخ</label><input id="date" type="date" required></div><div><label for="start">Start · شروع</label><input id="start" type="time" required></div><div><label for="end">End · پایان <small>(optional)</small></label><input id="end" type="time"></div></div>
-<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="shamsi" style="width:auto"> Also show the Persian (Shamsi) date · تاریخ شمسی هم نوشته شود</label>
+<label id="shamsiRow" style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="shamsi" style="width:auto"> Also show the Persian (Shamsi) date · تاریخ شمسی هم نوشته شود</label>
 <label for="tz">Time zone · منطقهٔ زمانی</label><select id="tz"></select></fieldset>
 <fieldset><legend>Where · مکان</legend>
 <label for="venue">Place name · اسم مکان</label><input id="venue" maxlength="60">
@@ -101,6 +102,12 @@ details summary{cursor:pointer;font-weight:800}
 <script>
 {
 const ED=window.ED||{},$=s=>document.getElementById(s);
+// ?l=en : English-only page for the international listings
+const INTL=new URLSearchParams(location.search).get('l')==='en';
+if(INTL){document.documentElement.classList.add('intl');const P=/[\u0600-\u06FF]/;
+const fix=n=>{const t=n.nodeValue;if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))return;let u=t;if(P.test(t))u=t.replace(/\s*·\s*[\u0600-\u06FF\u200c\s]+(?=:\s)/,'').replace(/\s*·\s*[\u0600-\u06FF][\s\S]*$/,/\s$/.test(t)?' ':'');else if(/ · $/.test(t))u=t.replace(/ · $/,'');if(u!==t)n.nodeValue=u};
+const walk=r=>{if(r.nodeType===3)return fix(r);const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())fix(n)};walk(document.body);
+new MutationObserver(m=>m.forEach(x=>x.type==='characterData'?fix(x.target):x.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true})}
 let D=(ED.designs||[]).find(d=>d.id==ED.design)||(ED.designs||[])[0];
 const T=['name1','name2','big','sub','kicker','note','joiner','seal','letter','foot'];
 const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC']);const my=Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -121,7 +128,7 @@ let tmr;function send(){document.body.className=lang();if(!ready)return;clearTim
 $('f').addEventListener('input',send);$('f').addEventListener('change',send);
 if(ED.id){$('codeBox').style.display='none';$('code').required=false;$('go').textContent='Save changes · ذخیرهٔ تغییرات';fetch('/api/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})}).then(r=>r.json()).then(j=>{if(j.data){fill(j.data);if(j.data.photoUrl)phShow(j.data.photoUrl);send();show(ED.id,ED.key,true);loadR()}else $('err').textContent=j.error||'Not found'})}
 else{const pre=new URLSearchParams(location.search).get('code');if(pre)$('code').value=pre}
-function show(id,key,quiet){const s=location.origin+'/i/'+id;$('share').value=s;$('edit').value=location.origin+'/e/'+id+'?k='+key;$('sSms').href='sms:?&body='+encodeURIComponent(s);$('sWa').href='https://wa.me/?text='+encodeURIComponent(s);$('sNat').onclick=async()=>{try{await navigator.share({url:s})}catch(x){}};if(!navigator.share)$('sNat').style.display='none';const d=$('done');d.style.display='block';if(quiet){d.remove();$('f').before(d)}else d.scrollIntoView({behavior:'smooth'})}
+function show(id,key,quiet){const s=location.origin+'/i/'+id;$('share').value=s;$('edit').value=location.origin+'/e/'+id+'?k='+key+(INTL?'&l=en':'');$('sSms').href='sms:?&body='+encodeURIComponent(s);$('sWa').href='https://wa.me/?text='+encodeURIComponent(s);$('sNat').onclick=async()=>{try{await navigator.share({url:s})}catch(x){}};if(!navigator.share)$('sNat').style.display='none';const d=$('done');d.style.display='block';if(quiet){d.remove();$('f').before(d)}else d.scrollIntoView({behavior:'smooth'})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let RL=[];
 async function loadR(){if(!ED.id)return;try{const r=await fetch('/api/rsvps',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ED.id,key:ED.key})});const j=await r.json();RL=j.list||[]}catch(x){return}
  const y=RL.filter(x=>x.att),n=RL.filter(x=>!x.att),ppl=y.reduce((s,x)=>s+(x.cnt||1),0);
