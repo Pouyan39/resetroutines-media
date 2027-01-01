@@ -16,7 +16,7 @@ var X = {
   'pin.woff2': [CDN + '@fontsource/pinyon-script@6.0.1/files/pinyon-script-latin-400-normal.woff2', 'font/woff2'],
   'vazir.woff2': [CDN + 'vazirmatn@33.0.3/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2', 'font/woff2']
 };
-var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3b312a"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Both Sides"><title>Both Sides \u00b7 Wedding Planner</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/app.css?v=__V__"></head><body><div id="app"><div class="boot"></div></div><div id="modal"></div><div id="toast"></div><div id="print"></div><script src="/x/qr.js"></script><script src="/app.js?v=__V__"></script></body></html>';
+var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#3b312a"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Both Sides"><title>Both Sides \u00b7 Wedding Planner</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="stylesheet" href="/app.css?v=__V__"><style>a[href="/demo"]{display:none!important}</style></head><body><div id="app"><div class="boot"></div></div><div id="modal"></div><div id="toast"></div><div id="print"></div><script src="/x/qr.js"></script><script src="/app.js?v=__V__"></script></body></html>';
 var MANIFEST = JSON.stringify({ name: 'Both Sides \u00b7 Wedding Planner', short_name: 'Both Sides', start_url: '/', display: 'standalone', background_color: '#fbf8f3', theme_color: '#3b312a', icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }] });
 var CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
@@ -289,7 +289,8 @@ export default {
       if (p.indexOf('/x/') === 0) return await asset(env, p.slice(3));
       if (p === '/app.js' || p === '/app.css') return await frontFile(env, ctx, p.slice(1));
       if (p === '/manifest.json') return new Response(MANIFEST, { headers: { 'content-type': 'application/manifest+json', 'cache-control': 'public, max-age=3600' } });
-      if (p === '/' || p === '/demo' || /^\/[ihtdcm]\/[A-Z2-9]{16}$/.test(p)) return new Response(HTML.replace(/__V__/g, env.V || '1'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'content-security-policy': CSP, 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' } });
+      if (p === '/demo' || /^\/[ihtdcm]\/DEMODEMO/.test(p)) return new Response(null, { status: 302, headers: { location: 'https://www.etsy.com/listing/4649806208', 'cache-control': 'no-store' } });
+      if (p === '/' || /^\/[ihtdcm]\/[A-Z2-9]{16}$/.test(p)) return new Response(HTML.replace(/__V__/g, env.V || '1'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'content-security-policy': CSP, 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' } });
       return new Response('Not found', { status: 404 });
     } catch (e) {
       return J({ e: 'server' }, 500);
