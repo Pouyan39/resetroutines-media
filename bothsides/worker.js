@@ -56,7 +56,7 @@ function many(env, w, s, rows, t, merge) {
 // Guests for the Wedding Suite (signs and place cards). Read only: names, table, count and answer. No phone, allergies, notes or messages.
 async function suiteData(env, w, set) {
   var tn = {}; (await list(env, w, 'table')).forEach(function (x) { tn[x.id] = x.name || ''; });
-  var g = (await list(env, w, 'guest')).map(function (x) { return { n: x.name || '', t: tn[x.table] || '', r: x.rsvp || '', c: x.rsvp === 'y' && x.rc ? x.rc : (x.inv || 1), nm: x.nm || '' }; });
+  var g = (await list(env, w, 'guest')).map(function (x) { return { n: x.name || '', t: tn[x.table] || '', r: x.rsvp || '', c: x.rsvp === 'y' && x.rc ? x.rc : (x.inv || 1), nm: x.nm || '', a: x.rt || 0 }; });
   return { set: { p1: set.p1 || '', p2: set.p2 || '', date: set.date || '', venue: set.venue || '' }, g: g };
 }
 async function board(env, w) {
